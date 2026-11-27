@@ -107,7 +107,7 @@ const Option = ({type, option, closeDropdown, onClick})=> {
     )
 }
 
-export const Dropdown = ({type= 'status',disabled, selected, options, onClick})=> {
+const Dropdown = ({type= 'status',disabled, selected, options, onClick})=> {
     const [openDropdown, setOpenDropdown] = useState(false)
     let initIcon = 'filter'
     if(type == 'status'){

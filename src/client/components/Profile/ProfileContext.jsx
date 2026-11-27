@@ -10,13 +10,11 @@ export const ProfileProvider = ({children}) => {
     const [filtersStatus, setFiltersStatus] = useState([])
     const [filtersCountry, setFiltersCountry] = useState([])
     const [filtersOrder, setFiltersOrder] = useState([])
-    const [order, setOrder] = useState('descendant')
+    const [order, setOrder] = useState('desc')
     let filteredMedia = userMedia
-    const changeOrder = ()=>{
-        if(order == 'ascendant'){
-            setOrder('descendant')
-        }else{
-            setOrder('ascendant')
+    const changeOrder = (o)=>{
+        if(o == 'asc' || o == 'desc'){
+            setOrder(o)
         }
     }
 
@@ -30,23 +28,30 @@ export const ProfileProvider = ({children}) => {
         filteredMedia = filteredMedia.filter(media => filtersCountry.includes(media.media.originCountry)) 
         
     }
-    if(filtersOrder.length > 0){
-        filtersOrder.forEach((filter)=>{
-            switch (filter){
-                case 'a-z':
-                    filteredMedia.sort((a,b)=> {
-                        if(order == 'ascendant'){
-                            return b.media.title.localeCompare(a.media.title)
-                        }else {
-                            return a.media.title.localeCompare(b.media.title)
-                        } 
-                    })
-                    
-                    break
-                    
-            }
+    if(filtersOrder[0]){
+        switch (filtersOrder[0]){
+            case 'a-z':
+                filteredMedia.sort((a,b)=> {
+            
+                    if(order == 'asc'){
+                        return b?.media?.title?.localeCompare(a?.media?.title)
+                    }else {
+                        return  a?.media?.title?.localeCompare(b?.media?.title) 
+                    } 
+                })
+                break 
+            case 'rating':
+                filteredMedia.sort((a,b)=> {
+            
+                    if(order == 'asc' && Object.hasOwn(b, 'userRating') && Object.hasOwn(a, 'userRating')){
+                        return a?.userRating - b?.userRating
+                    }else {
+                        return b?.userRating - a?.userRating
+                    } 
+                })
+                break   
+        }
 
-        })
     }
     
     return (

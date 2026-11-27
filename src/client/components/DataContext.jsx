@@ -5,6 +5,7 @@ import { getUserMedia } from "../services/user"
 import { getAllGenres } from "../services/genre"
 import { useContext } from "react"
 import { useAuth } from "./AuthContext"
+import { useLocation } from "react-router-dom"
 
 const DataContext = createContext(null)
 
@@ -14,13 +15,17 @@ export const DataProvider = ({children}) => {
     const [genres, setGenres] = useState(null)
     const [countries, setCountries] = useState(null)
     const {user} = useAuth()
+    const location = useLocation()
     const fetchUserMedia = async() => {    
         const media= await getUserMedia()
         setUserMedia(media)
     }
     useEffect(()=> {
         if(user){
-            fetchUserMedia()
+            if(location.pathname !== '/profile'){
+                fetchUserMedia()
+                
+            }
             const getGenres = async() => {
                 const genresObj = await getAllGenres()
                 const genresName = genresObj.map((g) => g.name)

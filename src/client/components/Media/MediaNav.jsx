@@ -19,7 +19,7 @@ const Cast = ({data}) => {
     return (
         <>
         {data.sort((a,b)=> a.order - b.order).map((cast)=> 
-            <Link to={`/actor/${cast.id}`}>
+            <Link to={`/actor/${cast.id}`} key={cast.id}>
                 <div title={cast.name} className="h-fit relative  w-35 sm:w-45 flex justify-between 
                     items-center flex-col hover:scale-[1.1] transition-transform duration-300">
                     {
@@ -74,7 +74,8 @@ export const MediaNav = () => {
                 )}
             </nav>
             <div className="mx-5 sm:mx-20 ">
-                <div className="flex flex-wrap justify-center gap-8 py-5 w-full">
+                <div className="flex flex-wrap justify-center md:gap-8 py-5 w-full
+                    gap-x-3 gap-y-5">
                     
                     {blocks[block]}
                 </div>
