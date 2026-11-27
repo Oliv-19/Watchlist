@@ -86,8 +86,19 @@ export function Icon({title, style}){
         countries: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <title>map-marker</title>
             <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z" />
-        </svg>
-        
+        </svg>,
+        asc: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <title>sort-ascendant</title>
+            <path d="M3 11H15V13H3M3 18V16H21V18M3 6H9V8H3Z" />
+        </svg>,
+        desc: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <title>sort-descendant</title>
+            <path d="M3,13H15V11H3M3,6V8H21V6M3,18H9V16H3V18Z" />
+        </svg>,
+        order:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <title>reorder-horizontal</title>
+            <path d="M3,15H21V13H3V15M3,19H21V17H3V19M3,11H21V9H3V11M3,5V7H21V5H3Z" />
+        </svg>,
     }
     
     return (

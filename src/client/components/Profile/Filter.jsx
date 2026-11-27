@@ -4,10 +4,11 @@ import { useDataInfo } from "../DataContext"
 
 export const Filter = ()=> {
     const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
-        setFiltersCountry, filtersOrder, setFiltersOrder, changeOrder, order} = useProfileData()
+        setFiltersCountry, filtersOrder, setFiltersOrder, filter} = useProfileData()
     const {genres, countries}= useDataInfo()
     const options = ['watchlist', 'finished', 'dropped']
-    const orderOptions = ['a-z', 'release date', 'most audience rating', 'least audience rating']
+    const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
+    
     return (
         <>
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end 
@@ -19,13 +20,9 @@ export const Filter = ()=> {
                 <Dropdown options={options} title={'Status'}
                     filters={filtersStatus} setFilters={setFiltersStatus}
                     />
-                <Dropdown options={orderOptions} title={'Order'}
-                    filters={filtersOrder} setFilters={setFiltersOrder}
+                <Dropdown options={orderOptions} title={'Order'} type="order"
+                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'}
                     />
-                <button className="first-letter:uppercase text-white"
-                    onClick={changeOrder}>
-                    {order}
-                </button>
             </div>
 
         </>
