@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { createContext, useContext } from 'react';
+import { useState, createContext, useContext, useMemo} from 'react';
 import { useDataInfo } from '../DataContext';
 
 const ProfileContext = createContext(null)
@@ -11,48 +10,60 @@ export const ProfileProvider = ({children}) => {
     const [filtersCountry, setFiltersCountry] = useState([])
     const [filtersOrder, setFiltersOrder] = useState([])
     const [order, setOrder] = useState('desc')
-    let filteredMedia = userMedia
     const changeOrder = (o)=>{
         if(o == 'asc' || o == 'desc'){
             setOrder(o)
         }
     }
 
-    if(filtersStatus.length > 0){
-        filteredMedia = filteredMedia.filter(media => filtersStatus.includes(media.status))
-    }
-    if(filtersGenre.length > 0){
-        filteredMedia = filteredMedia.filter(media => filtersGenre.every((g => media.media.genres.includes(g)) )) 
-    }
-    if(filtersCountry.length > 0){
-        filteredMedia = filteredMedia.filter(media => filtersCountry.includes(media.media.originCountry)) 
-        
-    }
-    if(filtersOrder[0]){
-        switch (filtersOrder[0]){
-            case 'a-z':
-                filteredMedia.sort((a,b)=> {
-            
-                    if(order == 'asc'){
-                        return b?.media?.title?.localeCompare(a?.media?.title)
-                    }else {
-                        return  a?.media?.title?.localeCompare(b?.media?.title) 
-                    } 
-                })
-                break 
-            case 'rating':
-                filteredMedia.sort((a,b)=> {
-            
-                    if(order == 'asc' && Object.hasOwn(b, 'userRating') && Object.hasOwn(a, 'userRating')){
-                        return a?.userRating - b?.userRating
-                    }else {
-                        return b?.userRating - a?.userRating
-                    } 
-                })
-                break   
-        }
+    const filteredMedia = useMemo(() => {
+        if(!userMedia) return []
+        let result = [...userMedia]
 
-    }
+        if(filtersStatus.length > 0){
+            result = result.filter(media => filtersStatus.includes(media.status))
+        }
+        if(filtersGenre.length > 0){
+            result = result.filter(media => filtersGenre.every((g => media.media.genres.includes(g)) )) 
+        }
+        if(filtersCountry.length > 0){
+            result = result.filter(media => filtersCountry.includes(media.media.originCountry)) 
+            
+        }
+        if(filtersOrder[0]){
+            result.sort((a,b)=> {
+                switch (filtersOrder[0]){
+                    case 'a-z': {
+                        return order == 'asc' 
+                        ? a?.media?.title?.localeCompare(b?.media?.title)
+                        : b?.media?.title?.localeCompare(a?.media?.title)
+
+                    }
+                    case 'release date' : {
+                        const dateA = a?.media?.releaseDate ? new Date(a.media.releaseDate).getTime() : 0
+                        const dateB = b?.media?.releaseDate ? new Date(b.media.releaseDate).getTime() : 0
+                        return (order == 'asc')
+                        ? dateA - dateB
+                        : dateB - dateA
+                    }
+                    case 'audience rating' : {
+                        return (order == 'asc' && Object.hasOwn(b.media, 'rating') && Object.hasOwn(a.media, 'rating'))
+                        ? a?.media?.rating - b?.media?.rating
+                        : b?.media?.rating - a?.media?.rating  
+                    }
+                    case 'rating':{
+                        return (order == 'asc' && Object.hasOwn(b, 'userRating') && Object.hasOwn(a, 'userRating'))
+                        ? a?.userRating - b?.userRating
+                        : b?.userRating - a?.userRating  
+                    }
+                
+                }
+            })
+    
+        }
+        return result
+    }, [order, userMedia, filtersCountry, filtersGenre, filtersStatus, filtersOrder])
+
     
     return (
         <ProfileContext value={{

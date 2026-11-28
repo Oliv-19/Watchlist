@@ -31,10 +31,8 @@ const Checkbox = ({option, checked, filters, setChecked, setFilters, type}) => {
 }
 
 const Radio = ({option, checked, setChecked, setFilters}) => {
-    const clickHandler= (e)=> {
-        console.log(e.target.checked, checked);
-        
-        setFilters(checked ? [e.target.value] : []) 
+    const clickHandler= (e)=> { 
+        setFilters(e.target.checked ? [e.target.value] : []) 
         setChecked(prev => !prev) 
         
     }
@@ -44,7 +42,7 @@ const Radio = ({option, checked, setChecked, setFilters}) => {
             onClick={clickHandler} value={option}
             className={`appearance-none w-4 h-4 border-2 border-(--color-bg-light) cursor-pointer 
                 shrink-0 rounded-4xl hover:bg-(--color-bg-light)/50 
-                ${checked && 'checked:border-5 checked:bg-(--color-bg)'}`}
+                checked:border-5 checked:bg-(--color-bg)`}
             />
         <p className="first-letter:uppercase lowercase font-medium ">
             {option}
@@ -53,19 +51,21 @@ const Radio = ({option, checked, setChecked, setFilters}) => {
     )
 }
 
-const Option = ({type, option, filters, setFilters, inputType = 'checkbox'})=> {
-    const [checked, setChecked]= useState(filters.includes(option == 'watchlist'? 'saved': 
+const Option = ({type, option, filters, setFilters})=> {
+    const [checkedCheckbox, setCheckedCheckbox]= useState(filters.includes(option == 'watchlist'? 'saved': 
         (type == 'countries' ? option.code : option)) ? true : false )
+    const [checkedRadio, setCheckedRadio]= useState(filters[0] == option ? true : false)
     return (
         <>
         <div className="h-fit py-1 w-full cursor-pointer px-5 hover:bg-(--color-focus)">
             <label className="flex w-full h-full justify-start gap-2 items-center
                 cursor-pointer relative">
-                    {inputType == 'checkbox' ? <>
-                        <Checkbox option={option} checked={checked} type={type} setChecked={setChecked} 
-                            setFilters={setFilters} filters={filters}/>
+                    {type == 'order' ? <>
+                        <Radio option={option} checked={checkedRadio} setChecked={setCheckedRadio} 
+                            setFilters={setFilters} />
                     </> : <>
-                        <Radio option={option} checked={checked} setChecked={setChecked} setFilters={setFilters} />
+                        <Checkbox option={option} checked={checkedCheckbox} type={type} 
+                            setChecked={setCheckedCheckbox} setFilters={setFilters} filters={filters}/>
                     </>}
             </label>
         </div>
@@ -73,23 +73,30 @@ const Option = ({type, option, filters, setFilters, inputType = 'checkbox'})=> {
     )
 }
 
-const Sort = ({type}) => {
+const Sort = ({type, order, setOrder}) => {
     const {changeOrder} = useProfileData()
+    const onClick = () =>{
+        const newOrder = order == 'desc' ? 'asc' : 'desc'
+        changeOrder(newOrder)
+        setOrder(newOrder)
+    }
     return (
         <>
-        <div className={`h-fit w-full ${type == 'order' ? 'flex' : 'hidden'} font-medium `}>
-            <button className="first-letter:uppercase text-white w-full h-10 cursor-pointer flex 
-                border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center"
-                onClick={() => {changeOrder('desc')}}>
+        <div className={`h-fit w-full ${type == 'order' ? 'flex' : 'hidden'} font-medium mb-2`}>
+            <button className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
+                border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center rounded-lg
+                ${order == 'desc' ? 'bg-(--color-bg-light) text-(--color-bg)' : 'text-white bg-transparent'}`}
+                onClick={onClick}>
                     Desc
-                    <Icon title={'desc'} style={'w-5 fill-white'}/>
+                    <Icon title={'desc'} style={`w-5 ${order == 'desc' ? 'fill-(--color-bg)': 'fill-white'}`}/>
                     
             </button>
-            <button className="first-letter:uppercase text-white w-full h-10 cursor-pointer flex 
-                border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center"
-                onClick={() => {changeOrder('asc')}}>
+            <button className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
+                border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center rounded-lg
+                ${order == 'asc' ? 'bg-(--color-bg-light) text-(--color-bg)' : 'text-white bg-transparent'}`}
+                onClick={onClick}>
                     Asc
-                    <Icon title={'asc'} style={'w-5 fill-white'}/>
+                    <Icon title={'asc'} style={`w-5 ${order == 'asc' ? 'fill-(--color-bg)': 'fill-white'}`}/>
                     
             </button>
         </div>
@@ -97,7 +104,8 @@ const Sort = ({type}) => {
     )
 }
 
-const Options = ({options, setOpenDropdown, filters, setFilters, type, inputType}) =>{
+const Options = ({options, setOpenDropdown, filters, setFilters, type}) =>{
+    const [order, setOrder] = useState('desc')
     return (
         <>
             <div 
@@ -111,15 +119,15 @@ const Options = ({options, setOpenDropdown, filters, setFilters, type, inputType
                 [&::-webkit-scrollbar-thumb]:rounded-full
                 dark:[&::-webkit-scrollbar-track]:bg-neutral-700
                 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
-                <Sort type={type}/>
+                <Sort type={type} order={order} setOrder={setOrder}/>
                 {options.map((opt)=> <Option type={type} key={type == 'countries' ? opt.code : opt} 
                     option={opt} filters={filters}
-                    setFilters={setFilters} inputType={inputType}/>)}
+                    setFilters={setFilters}/>)}
             </div>
         </>
     )
 }
-export const Dropdown = ({type= 'status',disabled, title, options, filters, setFilters, inputType})=> {
+export const Dropdown = ({type= 'status',disabled, title, options, filters, setFilters})=> {
     const [openDropdown, setOpenDropdown] = useState(false)
     
     return (
@@ -146,7 +154,7 @@ export const Dropdown = ({type= 'status',disabled, title, options, filters, setF
                 </button>
                 {openDropdown && <Options type={type} filters={filters} setFilters={setFilters} 
                     options={options} 
-                    setOpenDropdown={setOpenDropdown} inputType={inputType}/>}
+                    setOpenDropdown={setOpenDropdown}/>}
             </div>
         </>
     )
