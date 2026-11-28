@@ -16,7 +16,7 @@ userApi.get('/api/user/media', auth, async(c)=> {
             where: eq(schema.userMedia.userId, user.sub),
             with: {
                 media: {
-                    columns:{id:true, title:true, posterPath:true, originCountry: true},
+                    columns:{id:true, title:true, posterPath:true, originCountry: true, releaseDate: true, rating: true},
                     with: {
                         mediaGenres: {
                             with:{genre:{
