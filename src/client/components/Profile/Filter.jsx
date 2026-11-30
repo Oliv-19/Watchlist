@@ -3,9 +3,9 @@ import { useProfileData } from "./ProfileContext"
 import { useDataInfo } from "../DataContext"
 
 export const Filter = ()=> {
-    const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
-        setFiltersCountry, filtersOrder, setFiltersOrder, filter} = useProfileData()
     const {genres, countries}= useDataInfo()
+    const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
+        setFiltersCountry, filtersOrder, setFiltersOrder, changeOrder} = useProfileData()
     const options = ['watchlist', 'finished', 'dropped']
     const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
     
@@ -14,14 +14,14 @@ export const Filter = ()=> {
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end 
                 md:gap-8 lg:py-2 flex-wrap">
                 <Dropdown options={countries} type="countries" title={'Countries'} filters={filtersCountry}
-                    setFilters={setFiltersCountry}/>
+                    setFilters={setFiltersCountry} />
                 <Dropdown options={genres} type="genre" title={'Genres'} filters={filtersGenre}
-                    setFilters={setFiltersGenre}/>
+                    setFilters={setFiltersGenre} />
                 <Dropdown options={options} title={'Status'}
-                    filters={filtersStatus} setFilters={setFiltersStatus}
+                    filters={filtersStatus} setFilters={setFiltersStatus} 
                     />
-                <Dropdown options={orderOptions} title={'Order'} type="order"
-                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'}
+                <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
+                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} 
                     />
             </div>
 

@@ -15,7 +15,9 @@ const BG_SIZE = "original"
 
 const Cast = ({data}) => { 
     
-    if(data.length == 0) return <ErrorMessage message='No data found'/>
+    if(data == undefined || data.length == 0){
+         return <ErrorMessage message='No data found'/>
+    }
     return (
         <>
         {data.sort((a,b)=> a.order - b.order).map((cast)=> 
@@ -48,7 +50,6 @@ const Similar = ({data}) => {
 }
 
 export const MediaNav = () => {
-    const {user} = useAuth()
     const [block, setBlock] = useState('Cast')
     const {data} = useMediaData()
     if(data == null){

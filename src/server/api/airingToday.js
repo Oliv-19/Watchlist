@@ -1,6 +1,4 @@
-import { drizzle } from "drizzle-orm/d1"
 import { Hono } from "hono"
-import * as schema from '../db/schema'
 import { fetchAiringToday, fetchOnAir } from "./onAirHelper"
 
 const todayApi = new Hono()
@@ -25,7 +23,6 @@ todayApi.get('/api/today', async(c)=> {
         await KV.put('airing_today', JSON.stringify(airingToday), {expirationTtl: 86400})
         return c.json(airingToday, 200)
 
-        return c.json(result, 200)
     } catch (error){
         console.error(error)
         return c.json({success:false}, 400)
