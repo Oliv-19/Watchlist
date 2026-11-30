@@ -1,11 +1,12 @@
 import { Dropdown } from "../Dropdown"
 import { useProfileData } from "./ProfileContext"
 import { useDataInfo } from "../DataContext"
+import { useFilterMedia } from "../hooks/filterMedia"
 
 export const Filter = ()=> {
-    const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
-        setFiltersCountry, filtersOrder, setFiltersOrder, filter} = useProfileData()
     const {genres, countries}= useDataInfo()
+    const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
+        setFiltersCountry, filtersOrder, setFiltersOrder} = useProfileData()
     const options = ['watchlist', 'finished', 'dropped']
     const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
     
