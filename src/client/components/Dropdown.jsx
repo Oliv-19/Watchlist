@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Icon } from "./Icons"
 import { useProfileData } from "./Profile/ProfileContext"
+import { useFilterMedia } from "./hooks/filterMedia"
 
 const Checkbox = ({option, checked, filters, setChecked, setFilters, type}) => {
     const clickHandler= (e)=> {
@@ -73,8 +74,7 @@ const Option = ({type, option, filters, setFilters})=> {
     )
 }
 
-const Sort = ({type, order, setOrder}) => {
-    const {changeOrder} = useProfileData()
+const Sort = ({type, order, setOrder, changeOrder}) => {
     const onClick = () =>{
         const newOrder = order == 'desc' ? 'asc' : 'desc'
         changeOrder(newOrder)
@@ -104,7 +104,7 @@ const Sort = ({type, order, setOrder}) => {
     )
 }
 
-const Options = ({options, setOpenDropdown, filters, setFilters, type}) =>{
+const Options = ({options, setOpenDropdown, filters, setFilters, type, changeOrder}) =>{
     const [order, setOrder] = useState('desc')
     return (
         <>
@@ -119,7 +119,7 @@ const Options = ({options, setOpenDropdown, filters, setFilters, type}) =>{
                 [&::-webkit-scrollbar-thumb]:rounded-full
                 dark:[&::-webkit-scrollbar-track]:bg-neutral-700
                 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
-                <Sort type={type} order={order} setOrder={setOrder}/>
+                <Sort type={type} order={order} setOrder={setOrder} changeOrder={changeOrder}/>
                 {options.map((opt)=> <Option type={type} key={type == 'countries' ? opt.code : opt} 
                     option={opt} filters={filters}
                     setFilters={setFilters}/>)}
@@ -127,7 +127,7 @@ const Options = ({options, setOpenDropdown, filters, setFilters, type}) =>{
         </>
     )
 }
-export const Dropdown = ({type= 'status',disabled, title, options, filters, setFilters})=> {
+export const Dropdown = ({type= 'status',disabled, title, options, filters, setFilters, changeOrder})=> {
     const [openDropdown, setOpenDropdown] = useState(false)
     
     return (
@@ -154,7 +154,7 @@ export const Dropdown = ({type= 'status',disabled, title, options, filters, setF
                     <Icon title={'dropdown'} style={`w-4 fill-(--color-text) `}/> 
                 </button>
                 {openDropdown && <Options type={type} filters={filters} setFilters={setFilters} 
-                    options={options} 
+                    options={options} changeOrder={changeOrder}
                     setOpenDropdown={setOpenDropdown}/>}
             </div>
         </>

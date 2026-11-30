@@ -1,8 +1,11 @@
 import { useParams } from "react-router-dom"
-import { format, parseISO } from "date-fns"
+import { format, parseISO, set } from "date-fns"
 import Card from "./Card"
 import { useData } from "./hooks"
 import { PersonLoading } from "./Loading"
+import { Filter } from "./Profile/Filter"
+import { useFilterMedia } from "./hooks/filterMedia"
+import { Dropdown } from "./Dropdown"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
@@ -56,13 +59,38 @@ function BasicInfo({data}){
 }
 
 function Filmography({data}){
+    if(!data) return <div className=""></div>
+    const seen = new Set()
+    const mediaObj = data.media
+    .filter((m) => {
+        const isDuplicate = seen.has(m.id)
+        seen.add(m.id)
+        return !isDuplicate
+    })
+    .map((m) => ({
+        media: {
+            id: m.id,
+            rating: m.voteAverage,
+            posterPath: m.poster_path,
+            character : m.character,
+            releaseDate: m.first_air_date && format(parseISO(m.first_air_date), 'PP'),
+            title: m.name
+        }
+        })
+    )
+    const {filtersOrder, setFiltersOrder, changeOrder, media} = useFilterMedia(mediaObj)
+    const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
+    
     return (
-        <div className="w-full flex justify-center">
+        <div className="w-full flex flex-col justify-center items-center mt-5">
+                <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
+                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'}
+                    />
             <div className="w-290 flex flex-row flex-wrap justify-start gap-5 sm:gap-8 px-2.5 py-10">
-                {data?.map((serie)=> {
-                    const string = serie.character
+                {media?.map((serie)=> {
+                    const string = serie.media.character
                     if(!string.includes('Self'))
-                     return <Card key={serie.credit_id} data={serie}/> 
+                        return <Card key={serie.media.id+serie.media.title} data={serie.media}/> 
                     }
                 )}
             </div>

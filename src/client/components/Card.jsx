@@ -38,7 +38,7 @@ function Card({data}) {
             </>
           )
           }
-          <p  className='truncate w-full text-(--color-text) font-medium'>{data.name}</p>
+          <p  className='truncate w-full text-(--color-text) font-medium'>{data.name || data.title}</p>
       </div>
     </Link>
   )
