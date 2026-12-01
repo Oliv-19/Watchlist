@@ -1,9 +1,8 @@
 import { useParams } from "react-router-dom"
-import { format, parseISO, set } from "date-fns"
+import { format, parseISO } from "date-fns"
 import Card from "./Card"
 import { useData } from "./hooks"
 import { PersonLoading } from "./Loading"
-import { Filter } from "./Profile/Filter"
 import { useFilterMedia } from "./hooks/filterMedia"
 import { Dropdown } from "./Dropdown"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
@@ -61,8 +60,7 @@ function BasicInfo({data}){
 function Filmography({data}){
     if(!data) return <div className=""></div>
     const seen = new Set()
-    const mediaObj = data.media
-    .filter((m) => {
+    const mediaObj = data.filter((m) => {
         const isDuplicate = seen.has(m.id)
         seen.add(m.id)
         return !isDuplicate
@@ -78,15 +76,15 @@ function Filmography({data}){
         }
         })
     )
-    const {filtersOrder, setFiltersOrder, changeOrder, media} = useFilterMedia(mediaObj)
+    const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj)
     const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
     
     return (
         <div className="w-full flex flex-col justify-center items-center mt-5">
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
-                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'}
+                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />
-            <div className="w-290 flex flex-row flex-wrap justify-start gap-5 sm:gap-8 px-2.5 py-10">
+            <div className="w-fit md:w-290 flex flex-row flex-wrap justify-center md:justify-start gap-5 sm:gap-8 px-2.5 py-10">
                 {media?.map((serie)=> {
                     const string = serie.media.character
                     if(!string.includes('Self'))
@@ -101,6 +99,8 @@ function Filmography({data}){
 function Person() {
     const {id} = useParams()
     const data = useData({type: 'person', id})
+    console.log(data);
+    
     if(data == null){
         return <PersonLoading/>
     }

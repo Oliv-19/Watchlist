@@ -1,11 +1,7 @@
-import { useState, useEffect } from "react"
-import { useAuth } from "../AuthContext"
-import { updateUserMedia } from "../../services/user"
-import { Icon } from "../Icons"
+import { useState } from "react"
 import { Link } from "react-router-dom"
 import { ErrorMessage } from "../ErrorPage"
 import { useMediaData } from "./MediaContext"
-import { MediaReview } from "./MediaReview"
 import Card from "../Card"
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
@@ -22,12 +18,12 @@ const Cast = ({data}) => {
         <>
         {data.sort((a,b)=> a.order - b.order).map((cast)=> 
             <Link to={`/actor/${cast.id}`} key={cast.id}>
-                <div title={cast.name} className="h-fit relative  w-35 sm:w-45 flex justify-between 
+                <div title={cast.name} className="h-65 relative  w-40 sm:w-45 flex justify-between 
                     items-center flex-col hover:scale-[1.1] transition-transform duration-300">
                     {
                         <>
                         <img src={`${IMAGE_BASE_URL}${POSTER_SIZE}${cast.profilePath}`} alt={cast.name}
-                        className=' h-65 rounded border border-(--color-bg-light)/30'/>
+                        className=' h-80 w-full rounded border border-(--color-bg-light)/30'/>
                         </>
                     }
                     <p className="text-[0.8rem] sm:text-[1rem]  sm:font-bold text-(--color-text)">{cast.name} </p>

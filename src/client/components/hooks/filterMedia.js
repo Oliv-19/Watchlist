@@ -37,8 +37,9 @@ export const useFilterMedia = (initialData = []) => {
     
                         }
                         case 'release date' : {
-                            const dateA = a?.media?.releaseDate ? new Date(a.media.releaseDate).getTime() : 0
-                            const dateB = b?.media?.releaseDate ? new Date(b.media.releaseDate).getTime() : 0
+                            const dateA = a?.media?.releaseDate ? new Date(a.media.releaseDate).getTime() : 10000000000000
+                            const dateB = b?.media?.releaseDate ? new Date(b.media.releaseDate).getTime() : 10000000000000
+                            
                             return (order == 'asc')
                             ? dateA - dateB
                             : dateB - dateA
