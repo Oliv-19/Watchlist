@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { getAiringToday, getMedia, getOnAir, search } from "../../services/media";
+import { discoverSeries, getAiringToday, getMedia, getOnAir, search } from "../../services/media";
 import { getPerson } from "../../services/people";
 
 export const useData = (payload)=>{
     const type = payload.type
     const query = payload.query
+    const filters = payload.filters
     const page = payload.page
     const id = payload.id
     const [data, setData] = useState(null) 
@@ -27,6 +28,9 @@ export const useData = (payload)=>{
                         case 'search':
                             response = await search(query, page)
                             break
+                        case 'discoverSeries':
+                            response = await discoverSeries(filters, page)
+                            break
                     }
                     setData(response)
                 }catch (error){
@@ -34,6 +38,6 @@ export const useData = (payload)=>{
                 }
             }
             fetchData()
-        },[type, id, query, page])
+        },[type, id, query, filters, page])
     return data
 }

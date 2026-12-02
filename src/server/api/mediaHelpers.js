@@ -114,3 +114,12 @@ export const searchMedia= async(query, page, options)=> {
     
     return search
 }
+
+export const discoverMedia= async(options, filters = {})=> {
+    const {page, sortBy, genres , country} = filters
+    
+    const result = await fetch(`https://api.themoviedb.org/3/discover/tv?language=en-US&page=${page}&sort_by=${sortBy}${genres && `&with_genres=${genres}`}${country && `&with_origin_country=${country}`} `, options)
+    const data = await result.json()
+    
+    return data
+}

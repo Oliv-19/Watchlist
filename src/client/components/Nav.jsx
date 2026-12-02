@@ -27,9 +27,17 @@ function Menu(){
             Log Out
           </button>
           <Link onClick={onClose} to={'/profile'} className="flex w-full gap-2">
-              <Icon title={'watchList'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
-              Watchlist
-            </Link>
+            <Icon title={'watchList'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
+            Watchlist
+          </Link>
+          <Link onClick={onClose} to={'/profile'} className="flex w-full gap-2">
+            <Icon title={'series'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
+            Series
+          </Link>
+          <Link onClick={onClose} to={'/profile'} className="flex w-full gap-2">
+            <Icon title={'movie'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
+            Movies
+          </Link>
         </div> 
 
     </div>
@@ -46,15 +54,29 @@ function Nav() {
       sm:justify-items-center gap-2 w-full p-3 items-center bg-white">
         <Link to={`/`} className="flex items-center">
           <Icon title={'tv'}  style={'fill-(--color-bg) w-8 sm:w-10'}/>
-          <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2">Watch List</h1>
+          <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2 focus:outline-none">Watch List</h1>
         </Link>
-        <Search></Search>
+        <div className="[grid-area:1/2/2/3] text-[1rem] hidden sm:flex justify-start w-full px-2 items-end gap-2 h-full
+          font-medium text-(--color-bg) ">
+          <Link to={`/series`} >
+            Series
+          </Link>
+          <Link to={`/movies`}>
+            Movies
+          </Link>
+
+        </div>
+
+        <div className="w-160 flex items-center justify-center sm:block">
+          <Search/>
+        </div>
+
         {user ? (
           <>
-            <Link to={'/profile'} className="hidden sm:block [grid-area:1/3/2/4]">
+            <Link to={'/profile'} className="hidden sm:block [grid-area:1/4/2/5]">
               <Icon title={'watchList'} style={'fill-(--color-bg) w-6 sm:w-8 '} /> 
             </Link>
-            <button className="hidden sm:block cursor-pointer [grid-area:1/4/2/5]"  
+            <button className="hidden sm:block cursor-pointer [grid-area:1/5/2/6]"  
               onClick={userLogout}>
                 <Icon title={'logout'} style={'fill-(--color-bg) w-6 sm:w-8 '} />  
             </button>

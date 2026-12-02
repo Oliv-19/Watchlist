@@ -5,9 +5,7 @@ import { useDataInfo } from "../DataContext"
 export const Filter = ()=> {
     const {genres, countries}= useDataInfo()
     const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
-        setFiltersCountry, filtersOrder, setFiltersOrder, changeOrder, order} = useProfileData()
-    const options = ['watchlist', 'finished', 'dropped']
-    const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
+        setFiltersCountry, filtersOrder, setFiltersOrder, changeOrder, order, statusOptions, orderOptions} = useProfileData()
     
     return (
         <>
@@ -17,7 +15,7 @@ export const Filter = ()=> {
                     setFilters={setFiltersCountry} />
                 <Dropdown options={genres} type="genre" title={'Genres'} filters={filtersGenre}
                     setFilters={setFiltersGenre} />
-                <Dropdown options={options} title={'Status'}
+                <Dropdown options={statusOptions} title={'Status'}
                     filters={filtersStatus} setFilters={setFiltersStatus} 
                     />
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}

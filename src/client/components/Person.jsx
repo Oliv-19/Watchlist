@@ -77,7 +77,7 @@ function Filmography({data}){
         })
     )
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj)
-    const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
+    const orderOptions = ['a-z', 'release date', 'audience rating']
     
     return (
         <div className="w-full flex flex-col justify-center items-center mt-5">
@@ -99,7 +99,6 @@ function Filmography({data}){
 function Person() {
     const {id} = useParams()
     const data = useData({type: 'person', id})
-    console.log(data);
     
     if(data == null){
         return <PersonLoading/>

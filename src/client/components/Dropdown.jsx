@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Icon } from "./Icons"
 
-const Checkbox = ({option, checked, filters, setChecked, setFilters, type}) => {
+const Checkbox = ({option, checked, filters = [], setChecked, setFilters, type}) => {
     const clickHandler= (e)=> {
         let f = filters
         if(e.target.checked){
@@ -13,17 +13,18 @@ const Checkbox = ({option, checked, filters, setChecked, setFilters, type}) => {
         setChecked(prev => !prev) 
        
     }
+    const value = option == 'watchlist'? 'saved': (type == 'countries' ? option.code : (type == 'genres'?  option.name : option))
     return (
         <>
-        <input  type='checkbox' name={option} id={option} checked={checked} onChange={clickHandler}
-            value={option == 'watchlist'? 'saved': (type == 'countries' ? option.code : option)}
+        <input  type='checkbox' name={option || option.name} id={option || option.name} checked={checked} onChange={clickHandler}
+            value={value}
             className={`appearance-none w-4 h-4 border-2 border-(--color-bg-light) cursor-pointer 
                 peer checked:bg-(--color-bg-light) shrink-0 
                 hover:bg-(--color-bg-light)/50 `}
             />
         <Icon title={'check'} style={` w-4 peer-checked:fill-(--color-bg) fill-transparent peer-hover:fill-white absolute z-2`}/>
         <p className="first-letter:uppercase lowercase font-medium ">
-            {type == 'countries' ? option.name : option}
+            {type == 'countries' || type == 'genres' ? option.name : option}
         </p>
         </>
     )
@@ -51,9 +52,9 @@ const Radio = ({option, checked, setChecked, setFilters}) => {
 }
 
 const Option = ({type, option, filters, setFilters})=> {
-    const [checkedCheckbox, setCheckedCheckbox]= useState(filters.includes(option == 'watchlist'? 'saved': 
+    const [checkedCheckbox, setCheckedCheckbox]= useState(filters?.includes(option == 'watchlist'? 'saved': 
         (type == 'countries' ? option.code : option)) ? true : false )
-    const [checkedRadio, setCheckedRadio]= useState(filters[0] == option ? true : false)
+    const [checkedRadio, setCheckedRadio]= useState(filters?.[0] == option ? true : false)
     return (
         <>
         <div className="h-fit py-1 w-full cursor-pointer px-5 hover:bg-(--color-focus)">
@@ -102,6 +103,7 @@ const Sort = ({type, order, changeOrder}) => {
 }
 
 const Options = ({options, setOpenDropdown, filters, setFilters, type, changeOrder, order}) =>{
+    
     return (
         <>
             <div 
@@ -116,7 +118,7 @@ const Options = ({options, setOpenDropdown, filters, setFilters, type, changeOrd
                 dark:[&::-webkit-scrollbar-track]:bg-neutral-700
                 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
                 <Sort type={type} order={order} changeOrder={changeOrder}/>
-                {options.map((opt)=> <Option type={type} key={type == 'countries' ? opt.code : opt} 
+                {options.map((opt)=> <Option type={type} key={type == 'countries' ? opt.code : (type == 'genres' ? opt.id : opt)} 
                     option={opt} filters={filters}
                     setFilters={setFilters}/>)}
             </div>
@@ -140,9 +142,9 @@ export const Dropdown = ({type= 'status',disabled, title, options, filters, setF
                     justify-center gap-1.5 mx-2 cursor-pointer font-medium">
                     <Icon title={type == 'status'? 'filter': type} style={'w-4 fill-(--color-text)'}/>
                    
-                    <span className={`${(type != 'order' && filters.length > 0) ? 'flex' : 'hidden'} 
+                    <span className={`${(type != 'order' && filters?.length > 0) ? 'flex' : 'hidden'} 
                         bg-purple-500/75 w-4 h-5 flex items-center justify-center rounded-4xl text-[0.9rem]`}>
-                        {filters.length}
+                        {filters?.length}
                     </span>
                     
                     {title}

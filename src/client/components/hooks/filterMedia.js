@@ -7,6 +7,8 @@ export const useFilterMedia = (initialData = []) => {
         const [filtersCountry, setFiltersCountry] = useState([])
         const [filtersOrder, setFiltersOrder] = useState([])
         const [order, setOrder] = useState('desc')
+        const statusOptions = ['watchlist', 'finished', 'dropped']
+        const orderOptions = ['a-z', 'release date', 'audience rating', 'rating']
         const changeOrder = (o)=>{
             if(o == 'asc' || o == 'desc'){
                 setOrder(o)
@@ -73,7 +75,9 @@ export const useFilterMedia = (initialData = []) => {
         setFiltersCountry,
         setFiltersOrder,
         changeOrder,
-        order
+        order,
+        statusOptions,
+        orderOptions
     }
         
 }

@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import { fetchAiringToday, fetchOnAir } from "./onAirHelper"
+import { discoverMedia } from "./mediaHelpers"
 
 const todayApi = new Hono()
 todayApi.get('/api/today', async(c)=> {
@@ -53,6 +54,26 @@ todayApi.get('/api/onAir', async(c)=> {
         
     } catch (error){
         console.error(error.cause);
+        return c.json({success:false}, 400)
+    }
+})
+todayApi.get('/api/discoverSeries', async(c)=> {
+    const filters = c.req.query()
+    console.log(filters);
+    
+    const options = {
+        method: 'GET',
+        headers: {
+            accept: 'application/json',
+            Authorization: `Bearer ${c.env.TMDB_API_KEY}`
+        }
+    }
+    try{
+        const media = await discoverMedia(options, filters)
+        return c.json(media, 200)
+        
+    } catch (error){
+        console.error(error);
         return c.json({success:false}, 400)
     }
 })
