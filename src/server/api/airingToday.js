@@ -68,13 +68,16 @@ todayApi.get('/api/discoverSeries', async(c)=> {
             Authorization: `Bearer ${c.env.TMDB_API_KEY}`
         }
     }
-    try{
-        const media = await discoverMedia(options, filters)
-        return c.json(media, 200)
-        
-    } catch (error){
-        console.error(error);
-        return c.json({success:false}, 400)
+    if(filters){
+        try{
+            const media = await discoverMedia(options, filters)
+            return c.json(media, 200)
+            
+        } catch (error){
+            console.error(error);
+            return c.json({success:false}, 400)
+        }
+
     }
 })
 

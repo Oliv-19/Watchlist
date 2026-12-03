@@ -35,7 +35,7 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
             <PagButton direction={'prev'} changePage={changePage}/>
             <input name="page" type="text" placeholder={`${actualPage} of ${length}`} 
                 className="inline-flex text-sm items-center justify-center box-border 
-                outline outline-(--color-bg-light) px-3 h-9 w-[4.3rem] placeholder:text-(--color-text)"/>
+                outline outline-(--color-bg-light) px-3 h-9 w-20 placeholder:text-(--color-text)"/>
             <button type="submit" form="page" className="invisible"></button>
             <PagButton direction={'next'} changePage={changePage}/>
         </form>

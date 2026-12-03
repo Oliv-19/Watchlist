@@ -25,16 +25,15 @@ const genresObj = {
     "War & Politics" :10768,
 }
 
-function Series() {
-    const [pageNum, setPageNum] = useState(1)
-    const [filters, setFilters] = useState({sortBy: 'first_air_date.desc', genres: '', country: ''})
+function Series({ series, setFilters}) {
     
     const {genres, countries}= useDataInfo()
     const {orderOptions} = useFilterMedia()
-    const series = useData({type: 'discoverSeries', filters, page: pageNum})
     
     const addToFilters = (f, type) =>{
         const filter = f()
+        console.log(filter);
+        
         setFilters(prev => ({...prev, [type]: type == 'genres' ? genresObj[filter] : filter}))
     }
     if(series?.results == null){
@@ -56,9 +55,6 @@ function Series() {
 
             <div className="w-full min-h-130 h-fit flex flex-row flex-wrap justify-evenly gap-5 p-2.5">
             {series?.results?.map((serie) => <Card data={serie} key={serie.id}></Card>)}
-            </div>
-            <div className="p-6">
-                <Pagination actualPage={pageNum} setPageNum={setPageNum} length={series.totalPages || series.total_pages}/>
             </div>
         </>
     )

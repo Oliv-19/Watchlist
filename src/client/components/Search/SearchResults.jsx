@@ -9,7 +9,9 @@ import Series from "./Series";
 function SearchResults({type}) {
     const {query} = useParams()
     const [pageNum, setPageNum] = useState(1)
-    const series = type == 'search' && useData({type: type, query, page: pageNum})
+    const [filters, setFilters] = useState({sortBy: 'vote_count.desc', genres: '', country: ''})
+    const series = type == 'search' ? useData({type: type, query, page: pageNum}) 
+    : useData({type: 'discoverSeries', filters, page: pageNum})
     
     if(series == null){
         return <LoadingSearchResults />
@@ -20,16 +22,16 @@ function SearchResults({type}) {
             {type == 'search' ? (
                 <>
                     <div className="w-full min-h-130 h-fit flex flex-row flex-wrap justify-evenly gap-5 p-2.5">
-                    {series.map((serie) => <Card data={serie} key={serie.id}></Card>)}
-                    </div>
-                    <div className="p-6">
-                        <Pagination actualPage={pageNum} setPageNum={setPageNum} length={series.totalPages}/>
+                    {series?.data?.map((serie) => <Card data={serie} key={serie.id}></Card>)}
                     </div>
                 </>
             ) : (
-                <Series />
+                <Series series={series} setFilters={setFilters}/>
             )
             }
+            <div className="p-6">
+                <Pagination actualPage={pageNum} setPageNum={setPageNum} length={series.totalPages || series.total_pages}/>
+            </div>
 
         </div>
     )
