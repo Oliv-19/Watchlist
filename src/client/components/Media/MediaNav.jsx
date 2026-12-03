@@ -6,29 +6,37 @@ import Card from "../Card"
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
-const BG_SIZE = "original"
 
 
 const Cast = ({data}) => { 
     
     if(data == undefined || data.length == 0){
-         return <ErrorMessage message='No data found'/>
+        return <ErrorMessage message='No data found'/>
     }
     return (
         <>
         {data.sort((a,b)=> a.order - b.order).map((cast)=> 
             <Link to={`/actor/${cast.id}`} key={cast.id}>
-                <div title={cast.name} className="h-65 relative  w-40 sm:w-45 flex justify-between 
+                <div title={cast.name} className="h-65 sm:h-87.5 relative w-40 sm:w-50 flex justify-between 
                     items-center flex-col hover:scale-[1.1] transition-transform duration-300">
-                    {
-                        <>
-                        <img src={`${IMAGE_BASE_URL}${POSTER_SIZE}${cast.profilePath}`} alt={cast.name}
-                        className=' h-80 w-full rounded border border-(--color-bg-light)/30'/>
-                        </>
-                    }
-                    <p className="text-[0.8rem] sm:text-[1rem]  sm:font-bold text-(--color-text)">{cast.name} </p>
-                    <p className="text-[0.6rem] sm:text-[0.9rem] text-gray-300">{cast.character} </p>
-                </div>
+                          {cast.profilePath ? 
+                          (
+                            <>
+                            <img src={`${IMAGE_BASE_URL}${POSTER_SIZE}${cast.profilePath}`} alt={cast.name}
+                            className='w-full h-80 rounded border border-(--color-bg-light)/30'/>
+                            </>
+                          ): (
+                            <>
+                            <div className='w-full h-80 rounded border-3 border-(--color-bg-light)/30 
+                              relative flex justify-center items-center bg-(--color-bg)'>
+                              <Icon title={'brokenImage'} style={'w-40 fill-(--color-bg-light)/50'}/>
+                            </div>
+                            </>
+                          )
+                          }
+                          <p  className='text-[0.8rem] sm:text-[1rem]  sm:font-bold text-(--color-text)'>{cast.name}</p>
+                          <p className="text-[0.6rem] sm:text-[0.9rem] text-gray-300">{cast.character} </p>
+                      </div>
             </Link>
         )}
         </>
