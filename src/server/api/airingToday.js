@@ -59,7 +59,6 @@ todayApi.get('/api/onAir', async(c)=> {
 })
 todayApi.get('/api/discoverSeries', async(c)=> {
     const filters = c.req.query()
-    console.log(filters);
     
     const options = {
         method: 'GET',

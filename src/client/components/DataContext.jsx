@@ -27,9 +27,17 @@ export const DataProvider = ({children}) => {
                 
             }
             const getGenres = async() => {
-                const genresObj = await getAllGenres()
-                const genresName = genresObj.map((g) => g.name)
-                setGenres(genresName)  
+                const genresLS = JSON.parse(localStorage.getItem('genres'))
+                if(genresLS){
+                    setGenres(genresLS) 
+                    
+                }else{
+                    const genresObj = await getAllGenres()
+                    const genresName = genresObj.map((g) => g.name)
+                    localStorage.setItem('genres', JSON.stringify(genresName))
+                    setGenres(genresName)  
+                }
+                
             }
             getGenres()
             setCountries([
