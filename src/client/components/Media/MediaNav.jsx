@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { ErrorMessage } from "../ErrorPage"
 import { useMediaData } from "./MediaContext"
 import Card from "../Card"
+import { Icon } from "../Icons"
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"

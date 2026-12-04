@@ -30,11 +30,11 @@ function Menu(){
             <Icon title={'watchList'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
             Watchlist
           </Link>
-          <Link onClick={onClose} to={'/profile'} className="flex w-full gap-2">
+          <Link onClick={onClose} to={'/series'} className="flex w-full gap-2">
             <Icon title={'series'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
             Series
           </Link>
-          <Link onClick={onClose} to={'/profile'} className="flex w-full gap-2">
+          <Link onClick={onClose} to={'/movies'} className="flex w-full gap-2">
             <Icon title={'movie'} style={'fill-(--color-bg-light) w-6 sm:w-8 '} /> 
             Movies
           </Link>

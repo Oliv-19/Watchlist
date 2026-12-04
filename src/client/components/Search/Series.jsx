@@ -1,40 +1,17 @@
-import { useState } from "react"
-import { useDataInfo } from "../DataContext"
-import { useData } from "../hooks"
 import { useFilterMedia } from "../hooks/filterMedia"
 import { LoadingSearchResults } from "../Loading"
 import { Dropdown } from "../Dropdown"
 import Card from "../Card"
-import { Pagination } from "../Pagination"
-const genresObj = {
-    Animation : 16,
-    Drama : 18,
-    Comedy :35,
-    Western :37,
-    Crime :80,
-    Documentary :99,
-    Mystery :9648,
-    Family: 10751,
-    'Action & Adventure' : 10759,
-    Kids:10762,
-    News :10763,
-    Reality:10764,
-    "Sci-Fi & Fantasy" :10765,
-    Soap : 10766,
-    Talk : 10767,
-    "War & Politics" :10768,
-}
+import { CountryFilter } from "../Filters/CountryFilter"
+import { GenreFilter } from "../Filters/GenreFilter"
 
 function Series({ series, setFilters}) {
-    
-    const {genres, countries}= useDataInfo()
     const {orderOptions} = useFilterMedia()
-    
-    const addToFilters = (f, type) =>{
-        const filter = f()
-        console.log(filter);
-        
-        setFilters(prev => ({...prev, [type]: type == 'genres' ? genresObj[filter] : filter}))
+    const addToFilters = (setter, filters, type) =>{
+        if(filters && filters.length > 0  ){
+            setter(type == 'genres'? filters.map(f=> f.name) : filters)
+            setFilters(prev => ({...prev, [type]: type == 'genres'? filters.map(f => f.id) : filters}))
+        }
     }
     if(series?.results == null){
         return <LoadingSearchResults />
@@ -44,10 +21,8 @@ function Series({ series, setFilters}) {
         <>
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end gap-x-5
             md:gap-8 lg:py-2 flex-wrap">
-                <Dropdown options={countries} type="countries" title={'Countries'} 
-                    setFilters={(f) => {addToFilters(f, 'country')}} />
-                <Dropdown options={genres} type="genre" title={'Genres'} 
-                    setFilters={(f) => {addToFilters(f, 'genres')}} />
+                <CountryFilter onSelect={addToFilters} />
+                <GenreFilter onSelect={addToFilters} />
                 <Dropdown options={orderOptions} title={'Order'} type="order" 
                     setFilters={(f) => {addToFilters(f, 'sortBy')}} inputType={'radio'} 
                     />

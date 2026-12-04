@@ -19,7 +19,8 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
     const inputChangePage = (e)=> {
         e.preventDefault()
         const form = new FormData(e.target)
-        changePage(form.get('page'))
+        const page =form.get('page')
+        page <= length ? changePage(page) : null
     }
     const changePage = (dir) => {
         if(dir == 'prev'){
@@ -29,13 +30,16 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
         }else {
             setPageNum(dir)
         }
+        window.scrollTo({top: 0, behavior:'smooth'})
     }
     return (
         <form id="page" className="flex justify-center text-(--color-text)" role="group" onSubmit={inputChangePage}>
             <PagButton direction={'prev'} changePage={changePage}/>
-            <input name="page" type="text" placeholder={`${actualPage} of ${length}`} 
+            <input name="page" type="number" placeholder={`${actualPage} of ${length}`} min={1} max={length}
                 className="inline-flex text-sm items-center justify-center box-border 
-                outline outline-(--color-bg-light) px-3 h-9 w-20 placeholder:text-(--color-text)"/>
+                outline outline-(--color-bg-light) px-3 h-9 w-20 placeholder:text-(--color-text)
+                [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none 
+                [&::-webkit-inner-spin-button]:appearance-none"/>
             <button type="submit" form="page" className="invisible"></button>
             <PagButton direction={'next'} changePage={changePage}/>
         </form>
