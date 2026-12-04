@@ -74,14 +74,15 @@ const Option = ({type, option, filters, setFilters})=> {
 }
 
 const Sort = ({type, order, changeOrder}) => {
-    const onClick = () =>{
-        const newOrder = order == 'desc' ? 'asc' : 'desc'
-        changeOrder(newOrder)
+    const onClick = (e) =>{
+        console.log(e.target.name);
+        
+        changeOrder(e.target.name)
     }
     return (
         <>
         <div className={`h-fit w-full ${type == 'order' ? 'flex' : 'hidden'} font-medium mb-2`}>
-            <button className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
+            <button name="desc" className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
                 border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center rounded-lg
                 ${order == 'desc' ? 'bg-(--color-bg-light) text-(--color-bg)' : 'text-white bg-transparent'}`}
                 onClick={onClick}>
@@ -89,7 +90,7 @@ const Sort = ({type, order, changeOrder}) => {
                     <Icon title={'desc'} style={`w-5 ${order == 'desc' ? 'fill-(--color-bg)': 'fill-white'}`}/>
                     
             </button>
-            <button className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
+            <button name="asc" className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
                 border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center rounded-lg
                 ${order == 'asc' ? 'bg-(--color-bg-light) text-(--color-bg)' : 'text-white bg-transparent'}`}
                 onClick={onClick}>

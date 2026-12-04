@@ -1,12 +1,10 @@
-import { useFilterMedia } from "../hooks/filterMedia"
 import { LoadingSearchResults } from "../Loading"
-import { Dropdown } from "../Dropdown"
 import Card from "../Card"
 import { CountryFilter } from "../Filters/CountryFilter"
 import { GenreFilter } from "../Filters/GenreFilter"
+import { OrderFilter } from "../Filters/OrderFilter"
 
 function Series({ series, setFilters}) {
-    const {orderOptions} = useFilterMedia()
     const addToFilters = (setter, filters, type) =>{
         if(filters && filters.length > 0  ){
             setter(type == 'genres'? filters.map(f=> f.name) : filters)
@@ -23,9 +21,7 @@ function Series({ series, setFilters}) {
             md:gap-8 lg:py-2 flex-wrap">
                 <CountryFilter onSelect={addToFilters} />
                 <GenreFilter onSelect={addToFilters} />
-                <Dropdown options={orderOptions} title={'Order'} type="order" 
-                    setFilters={(f) => {addToFilters(f, 'sortBy')}} inputType={'radio'} 
-                    />
+                <OrderFilter setFilters={setFilters}/>
             </div>
 
             <div className="w-full min-h-130 h-fit flex flex-row flex-wrap justify-evenly gap-5 p-2.5">

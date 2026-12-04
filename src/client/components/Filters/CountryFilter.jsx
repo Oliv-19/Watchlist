@@ -8,7 +8,7 @@ export const CountryFilter = ({onSelect}) => {
     return (
         <> 
         <Dropdown options={countries} type="countries" title={'Countries'} 
-            setFilters={(f)=> {onSelect(setFiltersCountry, f, 'country')}} filters={filtersCountry} />
+            setFilters={(f)=> {onSelect(setFiltersCountry, f(), 'country')}} filters={filtersCountry} />
         </>
     )
 }
