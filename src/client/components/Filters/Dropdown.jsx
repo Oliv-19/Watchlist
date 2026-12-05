@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { Icon } from "./Icons"
+import { Icon } from "../Icons"
 
-const Checkbox = ({option, checked, filters = [], setChecked, setFilters, type}) => {
+const Checkbox = ({option, checked, filters = [], setChecked, setFilters}) => {
     const clickHandler= (e)=> {
         let f = filters
         if(e.target.checked){
@@ -13,7 +13,7 @@ const Checkbox = ({option, checked, filters = [], setChecked, setFilters, type})
         setChecked(prev => !prev) 
        
     }
-    const value = option == 'watchlist'? 'saved': (type == 'countries' ? option.code : (type == 'genres'?  option.name : option))
+    const value = option == 'watchlist'? 'saved': (option.code || option.name || option)
     return (
         <>
         <input  type='checkbox' name={option || option.name} id={option || option.name} checked={checked} onChange={clickHandler}
@@ -24,7 +24,7 @@ const Checkbox = ({option, checked, filters = [], setChecked, setFilters, type})
             />
         <Icon title={'check'} style={` w-4 peer-checked:fill-(--color-bg) fill-transparent peer-hover:fill-white absolute z-2`}/>
         <p className="first-letter:uppercase lowercase font-medium ">
-            {type == 'countries' || type == 'genres' ? option.name : option}
+            {option.name || option}
         </p>
         </>
     )
@@ -51,20 +51,20 @@ const Radio = ({option, checked, setChecked, setFilters}) => {
     )
 }
 
-const Option = ({type, option, filters, setFilters})=> {
+const Option = ({option, filters, setFilters, title})=> {
     const [checkedCheckbox, setCheckedCheckbox]= useState(filters?.includes(option == 'watchlist'? 'saved': 
-        (type == 'countries' ? option.code : option)) ? true : false )
+        ( option.code || option)) ? true : false )
     const [checkedRadio, setCheckedRadio]= useState(filters?.[0] == option ? true : false)
     return (
         <>
         <div className="h-fit py-1 w-full cursor-pointer px-5 hover:bg-(--color-focus)">
             <label className="flex w-full h-full justify-start gap-2 items-center
                 cursor-pointer relative">
-                    {type == 'order' ? <>
+                    {title == 'Order' ? <>
                         <Radio option={option} checked={checkedRadio} setChecked={setCheckedRadio} 
                             setFilters={setFilters} />
                     </> : <>
-                        <Checkbox option={option} checked={checkedCheckbox} type={type} 
+                        <Checkbox option={option} checked={checkedCheckbox}
                             setChecked={setCheckedCheckbox} setFilters={setFilters} filters={filters}/>
                     </>}
             </label>
@@ -73,15 +73,12 @@ const Option = ({type, option, filters, setFilters})=> {
     )
 }
 
-const Sort = ({type, order, changeOrder}) => {
+const Sort = ({ order, changeOrder}) => {
     const onClick = (e) =>{
-        console.log(e.target.name);
-        
         changeOrder(e.target.name)
     }
     return (
         <>
-        <div className={`h-fit w-full ${type == 'order' ? 'flex' : 'hidden'} font-medium mb-2`}>
             <button name="desc" className={`first-letter:uppercase w-full h-10 cursor-pointer flex 
                 border-b-2 mx-2 gap-2 border-(--color-bg-light) items-center justify-center rounded-lg
                 ${order == 'desc' ? 'bg-(--color-bg-light) text-(--color-bg)' : 'text-white bg-transparent'}`}
@@ -98,12 +95,11 @@ const Sort = ({type, order, changeOrder}) => {
                     <Icon title={'asc'} style={`w-5 ${order == 'asc' ? 'fill-(--color-bg)': 'fill-white'}`}/>
                     
             </button>
-        </div>
         </>
     )
 }
 
-const Options = ({options, setOpenDropdown, filters, setFilters, type, changeOrder, order}) =>{
+const Options = ({options, setOpenDropdown, filters, setFilters, title, changeOrder, order}) =>{
     
     return (
         <>
@@ -118,40 +114,52 @@ const Options = ({options, setOpenDropdown, filters, setFilters, type, changeOrd
                 [&::-webkit-scrollbar-thumb]:rounded-full
                 dark:[&::-webkit-scrollbar-track]:bg-neutral-700
                 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
-                <Sort type={type} order={order} changeOrder={changeOrder}/>
-                {options.map((opt)=> <Option type={type} key={type == 'countries' ? opt.code : (type == 'genres' ? opt.id : opt)} 
-                    option={opt} filters={filters}
+                <div className={`h-fit w-full ${title == 'Order' ? 'flex' : 'hidden'} font-medium mb-2`}>
+                    <Sort order={order} changeOrder={changeOrder}/>
+                </div>
+                {options.map((opt)=> <Option key={opt.code || opt.id || opt} 
+                    option={opt} filters={filters} title={title}
                     setFilters={setFilters}/>)}
             </div>
         </>
     )
 }
-export const Dropdown = ({type= 'status',disabled, title, options, filters, setFilters, changeOrder, order})=> {
+
+const DropdownBtn = ({onClick, title, disabled, selectedFilters}) => {
+    
+    return (
+        <>
+        <button 
+            disabled={disabled}
+            onMouseOver={()=>{onClick(true)}}
+            onClick={()=>{onClick(prev =>!prev)}}
+            onMouseLeave={()=>{onClick(false)}}
+            className="w-fit h-10 text-(--color-text) hover:text-purple-500 flex flex-row items-center 
+            justify-center gap-1.5 mx-2 cursor-pointer font-medium">
+            <Icon title={title} style={'w-4 fill-(--color-text)'}/>
+            
+            <span className={`${(title != 'Order' && selectedFilters > 0) ? 'flex' : 'hidden'} 
+                bg-purple-500/75 w-4 h-5 flex items-center justify-center rounded-4xl text-[0.9rem]`}>
+                {selectedFilters}
+            </span>
+            
+            {title}
+            <Icon title={'dropdown'} style={`w-4 fill-(--color-text) `}/> 
+        </button>
+        </>
+    )
+}
+export const Dropdown = ({disabled, title, options, filters, setFilters, changeOrder, order})=> {
     const [openDropdown, setOpenDropdown] = useState(false)
     
     return (
         <>
             <div className="">
-                <div onClick={()=>{setOpenDropdown(false)}} 
-                    className={`${openDropdown? 'block md:hidden': 'hidden'} z-2  fixed inset-0 bg-black/50 transition-opacity` }/>
-                <button 
-                    disabled={disabled}
-                    onMouseOver={()=>{setOpenDropdown(true)}}
-                    onClick={()=>{setOpenDropdown(prev =>!prev)}}
-                    onMouseLeave={()=>{setOpenDropdown(false)}}
-                    className="w-fit h-10 text-(--color-text) hover:text-purple-500 flex flex-row items-center 
-                    justify-center gap-1.5 mx-2 cursor-pointer font-medium">
-                    <Icon title={type == 'status'? 'filter': type} style={'w-4 fill-(--color-text)'}/>
-                   
-                    <span className={`${(type != 'order' && filters?.length > 0) ? 'flex' : 'hidden'} 
-                        bg-purple-500/75 w-4 h-5 flex items-center justify-center rounded-4xl text-[0.9rem]`}>
-                        {filters?.length}
-                    </span>
-                    
-                    {title}
-                    <Icon title={'dropdown'} style={`w-4 fill-(--color-text) `}/> 
-                </button>
-                {openDropdown && <Options type={type} filters={filters} setFilters={setFilters} 
+                <div onClick={()=>{setOpenDropdown(false)}} className={`${openDropdown? 'block md:hidden': 'hidden'} 
+                    z-2  fixed inset-0 bg-black/50 transition-opacity` }/>
+                <DropdownBtn disabled={disabled} selectedFilters={filters?.length}
+                    title={title} onClick={setOpenDropdown} />
+                {openDropdown && <Options title={title} filters={filters} setFilters={setFilters} 
                     options={options} changeOrder={changeOrder} order={order}
                     setOpenDropdown={setOpenDropdown}/>}
             </div>

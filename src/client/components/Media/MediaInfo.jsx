@@ -78,7 +78,7 @@ export const RightInfo = () => {
                     ? (min == max ? `${min} min`:`${min}-${max} min`) 
                     : `${data.episodeRunTime[0]} min`}`}/>}
                 
-                {data.genres?.map((g) => <Details key={g} title='genre' info={g}/>)}
+                {data.genres?.map((g) => <Details key={g} title='Genres' info={g}/>)}
                 <Details title='calendar' info={`${release} - ${finished}`}/>
                 {data.creators?.length >=1  &&
                     <div className="text-(--color-text) flex justify-evenly w-full flex-wrap">

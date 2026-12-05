@@ -4,7 +4,7 @@ import Card from "./Card"
 import { useData } from "./hooks"
 import { PersonLoading } from "./Loading"
 import { useFilterMedia } from "./hooks/filterMedia"
-import { Dropdown } from "./Dropdown"
+import { Dropdown } from "./Filters/Dropdown"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 

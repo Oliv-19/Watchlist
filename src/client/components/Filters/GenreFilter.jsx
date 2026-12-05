@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Dropdown } from "../Dropdown"
 import { useDataInfo } from "../DataContext"
+import { Dropdown } from "./Dropdown"
 
 const genresObj = {
     Animation : 16,
@@ -26,9 +26,8 @@ export const GenreFilter = ({onSelect}) => {
     const [genresCountry, setGenresCountry] = useState([])
     const onClick = (f) => {
         const filters = f()
-        if(filters && filters.length > 0){
-            onSelect(setGenresCountry, filters.map(g => g && {name: g, id:genresObj[g]}), 'genres')
-        }
+        onSelect(setGenresCountry, filters?.map(g => ({name: g, id:genresObj[g]})) || [], 'genres')
+        
     }
     return (
         <> 

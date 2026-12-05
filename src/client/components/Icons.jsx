@@ -11,7 +11,7 @@ export function Icon({title, style}){
                 <path d="M0 0h24v24H0V0z" fill="none"/>
                 <path d="M9 10v8l7-4zm12-4h-7.58l3.29-3.29L16 2l-4 4h-.03l-4-4-.69.71L10.56 6H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 14H3V8h18v12z"/>
             </svg>,
-        genre: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        Genres: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <title>tag</title>
                 <path d="M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.05,2.22 11.55,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.55 2.22,12.05 2.59,12.41L11.58,21.41C11.95,21.77 12.45,22 13,22C13.55,22 14.05,21.77 14.41,21.41L21.41,14.41C21.78,14.05 22,13.55 22,13C22,12.44 21.77,11.94 21.41,11.58Z" />
             </svg>,
@@ -71,7 +71,7 @@ export function Icon({title, style}){
             fill="none" viewBox="0 0 24 24"><path stroke="currentColor" 
             strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" 
             d="m19 9-7 7-7-7"/></svg>,
-        filter: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        Status: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <title>filter</title>
             <path d="M6,13H18V11H6M3,6V8H21V6M10,18H14V16H10V18Z" />
         </svg>,
@@ -83,7 +83,7 @@ export function Icon({title, style}){
             <title>checked</title>
             <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
         </svg>,
-        countries: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        Countries: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <title>map-marker</title>
             <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z" />
         </svg>,
@@ -95,7 +95,7 @@ export function Icon({title, style}){
             <title>sort-descendant</title>
             <path d="M3,13H15V11H3M3,6V8H21V6M3,18H9V16H3V18Z" />
         </svg>,
-        order:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        Order:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <title>reorder-horizontal</title>
             <path d="M3,15H21V13H3V15M3,19H21V17H3V19M3,11H21V9H3V11M3,5V7H21V5H3Z" />
         </svg>,

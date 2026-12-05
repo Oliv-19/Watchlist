@@ -1,23 +1,28 @@
-import { Dropdown } from "../Dropdown"
 import { useProfileData } from "./ProfileContext"
-import { useDataInfo } from "../DataContext"
-
+import { Dropdown } from "../Filters/Dropdown"
+import { CountryFilter } from "../Filters/CountryFilter"
+import { GenreFilter } from "../Filters/GenreFilter"
 export const Filter = ()=> {
-    const {genres, countries}= useDataInfo()
-    const {filtersStatus, setFiltersStatus, filtersGenre, setFiltersGenre, filtersCountry, 
-        setFiltersCountry, filtersOrder, setFiltersOrder, changeOrder, order, statusOptions, orderOptions} = useProfileData()
-    
+    const {filtersStatus, setFiltersStatus, setFiltersGenre, setFiltersCountry, filtersOrder, setFiltersOrder, 
+        changeOrder, order, statusOptions, orderOptions} = useProfileData()
+    const filter = (setter, filters, type) =>{
+        if(type == 'country'){
+            setFiltersCountry(filters)
+            setter(filters)
+        } else if (type == 'genres'){
+            const fg = filters.map((f)=>f.name)
+            setFiltersGenre(fg)
+            setter(fg)
+        }  
+    }
     return (
         <>
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end gap-x-5
                 md:gap-8 lg:py-2 flex-wrap">
-                <Dropdown options={countries} type="countries" title={'Countries'} filters={filtersCountry}
-                    setFilters={setFiltersCountry} />
-                <Dropdown options={genres} type="genre" title={'Genres'} filters={filtersGenre}
-                    setFilters={setFiltersGenre} />
+                <CountryFilter onSelect={filter} />
+                <GenreFilter onSelect={filter} />
                 <Dropdown options={statusOptions} title={'Status'}
-                    filters={filtersStatus} setFilters={setFiltersStatus} 
-                    />
+                    filters={filtersStatus} setFilters={setFiltersStatus} />
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
                     filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />

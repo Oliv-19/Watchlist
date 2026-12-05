@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Dropdown } from "../Dropdown"
 import { useFilterMedia } from "../hooks/filterMedia"
+import { Dropdown } from "./Dropdown"
 
 export const OrderFilter = ({setFilters}) => {
     const {order, changeOrder} = useFilterMedia()

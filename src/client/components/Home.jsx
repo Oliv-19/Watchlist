@@ -12,10 +12,10 @@ const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const BG_SIZE = "original"
 function Slider({airingToday}){
   
-  const data = useMemo(()=> airingToday.filter(item => item.backdropPath))
+  const data = useMemo(()=> airingToday?.filter(item => item.backdropPath))
 
   const [index, setIndex] = useState(0)
-  const info = data[index]
+  const info = data?.[index]
   if(!info) return null
   
   const fullBGImageUrl = `${IMAGE_BASE_URL}${BG_SIZE}${info.backdropPath}`
@@ -64,7 +64,7 @@ function Slider({airingToday}){
 function Home() {
   const data = useData({type:'onAir'})
   const {onAir, airingToday} = {...data}
-  if(onAir == null){
+  if(onAir == null || airingToday == null){
       return <div>
         <LoadingHome/>
       </div>
