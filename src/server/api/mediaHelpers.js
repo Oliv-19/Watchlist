@@ -4,6 +4,8 @@ export const fetchMedia = async (id, options) => {
         const similarMedia = await fetch(`https://api.themoviedb.org/3/tv/${id}/recommendations?language=en-US&page=1`, options)       
         const body = await fetchedData.json()
         const media = await similarMedia.json()
+        const images = await fetch(`https://api.themoviedb.org/3/tv/${id}/images`, options)       
+        const imagesObj = await images.json()
         
         if(Object.hasOwn(body, 'success') && !body.success ) return null
         const mediaObj = {
@@ -36,7 +38,7 @@ export const fetchMedia = async (id, options) => {
             genreId: Number(genre.id)
         }))
         
-        const response = await apiFormatedResponse(mediaObj, body.genres, media)
+        const response = await apiFormatedResponse(mediaObj, body.genres, media, imagesObj)
         return {mediaObj, genreMedia, response}
     } catch (error) {
         console.error(error);
@@ -50,6 +52,9 @@ export const dbFormatedResponse = async (id, options, data) => {
     const similarMedia = await similar.json()
     const credits = await fetch(`https://api.themoviedb.org/3/tv/${id}/credits?language=en-US`, options)       
     const {cast} = await credits.json()
+    const images = await fetch(`https://api.themoviedb.org/3/tv/${id}/images`, options)       
+    const imagesObj = await images.json()
+    
 
     const response = {
         ...data,
@@ -73,6 +78,7 @@ export const dbFormatedResponse = async (id, options, data) => {
             userReview : data.userMedia[0]?.userReview,
             status: data.userMedia[0]?.status,
         },
+        images: imagesObj,
         userMedia: undefined,
         mediaGenres: undefined,
         peopleMedia: undefined,
@@ -81,7 +87,7 @@ export const dbFormatedResponse = async (id, options, data) => {
     return response
 }
 
-export const apiFormatedResponse = async (data, genres, similarMedia) => {
+export const apiFormatedResponse = async (data, genres, similarMedia, images) => {
     const response = {
         ...data,
         genres: genres.map((g) => g.name),
@@ -93,6 +99,7 @@ export const apiFormatedResponse = async (data, genres, similarMedia) => {
         userInfo :  {
             saved: false
         },
+        images: images,
         mediaGenres: undefined,
         peopleMedia: undefined,
         characters: undefined

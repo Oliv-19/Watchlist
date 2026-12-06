@@ -8,6 +8,21 @@ import { Icon } from "../Icons"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
+const Images = ({data, country}) => { 
+    
+    if(data == undefined || data.length == 0){
+        return <ErrorMessage message='No data found'/>
+    }
+    return (
+        <>
+            {data.filter((e) => e.iso_3166_1 == country || e.iso_3166_1 == 'US')
+            .slice(0,20)
+            .map((element) => <img src={`${IMAGE_BASE_URL}${POSTER_SIZE}${element.file_path}`} key={element.file_path}
+                className='rounded border border-(--color-bg-light)/30'/>)}
+        </>
+    )
+}
+
 
 const Cast = ({data}) => { 
     
@@ -60,9 +75,13 @@ export const MediaNav = () => {
     if(data == null){
         return <div>Loading...</div>
     }
+    const posters = data.images?.posters?.sort((a,b) => a.vote_average - b.vote_average)
+    const backdrops = data.images?.backdrops?.sort((a,b) => a.vote_average - b.vote_average)
     const blocks = {
         Cast: <Cast data={data.cast} />,
-        Similar: <Similar data={data.similar} />
+        Similar: <Similar data={data.similar} />,
+        Backdrops: <Images data={backdrops} country={data.originCountry}/>,
+        Posters: <Images data={posters} country={data.originCountry} />,
     }
     const changeBlock = (e)=> {
         block != e.target.name && setBlock(e.target.name)

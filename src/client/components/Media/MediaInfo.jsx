@@ -56,6 +56,8 @@ export const RightInfo = () => {
             
         }
     }
+    console.log(data);
+    
     return(
         <div className="w-full sm:w-80 flex flex-col justify-center text-(--color-text)">
             <div className="w-full h-20 flex items-center justify-center">
@@ -71,6 +73,7 @@ export const RightInfo = () => {
             </div>
             <div className="text-(--color-text) p-8 sm:p-0 w-full text-center flex flex-row flex-wrap sm:flex-col gap-4 text-[1rem] justify-center sm:items-start">
                 <Details title='rating' info={`${data.rating && data.rating.toFixed(1)}`}/>
+                <Details title={'Countries'} info={data.originCountry}/>
                 <Details title='episodes' info={`${data.seasons && data.seasons} Seasons`}/>
                 <Details title='episodes' info={`${data.episodes && data.episodes} Episodes`}/>
 
