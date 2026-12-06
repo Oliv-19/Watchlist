@@ -21,9 +21,9 @@ const genresObj = {
     "War & Politics" :10768,
 }
 
-export const GenreFilter = ({onSelect}) => {
+export const GenreFilter = ({onSelect, initFilters}) => {
     const {genres}= useDataInfo()
-    const [genresCountry, setGenresCountry] = useState([])
+    const [genresCountry, setGenresCountry] = useState(initFilters || [])
     const onClick = (f) => {
         const filters = f()
         onSelect(setGenresCountry, filters?.map(g => ({name: g, id:genresObj[g]})) || [], 'genres')

@@ -88,7 +88,7 @@ export const MediaNav = () => {
     }
     return (
         <div className="bg-(--color-bg) h-fit w-full ">
-            <nav className="text-center flex justify-evenly gap-5 pt-10">
+            <nav className="text-center flex justify-evenly gap-3 pt-10">
                 {Object.entries(blocks).map(([key,val])=> 
                     <button key={key} name={key} onClick={changeBlock}  
                         className={`${block == key && 'underline'} text-(--color-text) 

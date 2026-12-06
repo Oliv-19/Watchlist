@@ -2,9 +2,9 @@ import { useState } from "react"
 import { useDataInfo } from "../DataContext"
 import { Dropdown } from "./Dropdown"
 
-export const CountryFilter = ({onSelect}) => {
+export const CountryFilter = ({onSelect, initFilters}) => {
     const {countries}= useDataInfo()
-    const [filtersCountry, setFiltersCountry] = useState([])
+    const [filtersCountry, setFiltersCountry] = useState(initFilters || [])
     return (
         <> 
         <Dropdown options={countries} type="countries" title={'Countries'} 

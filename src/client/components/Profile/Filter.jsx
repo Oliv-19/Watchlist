@@ -19,8 +19,8 @@ export const Filter = ()=> {
         <>
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end gap-x-5
                 md:gap-8 lg:py-2 flex-wrap">
-                <CountryFilter onSelect={filter} />
-                <GenreFilter onSelect={filter} />
+                <CountryFilter onSelect={filter} initFilters={JSON.parse(sessionStorage.getItem('filters_country'))} />
+                <GenreFilter onSelect={filter} initFilters={JSON.parse(sessionStorage.getItem('filters_genre'))} />
                 <Dropdown options={statusOptions} title={'Status'}
                     filters={filtersStatus} setFilters={setFiltersStatus} />
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
