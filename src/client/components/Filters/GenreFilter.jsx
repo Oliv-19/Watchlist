@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useDataInfo } from "../DataContext"
 import { Dropdown } from "./Dropdown"
+import { useEffect } from "react"
 
 const genresObj = {
     Animation : 16,
@@ -23,17 +24,23 @@ const genresObj = {
 
 export const GenreFilter = ({onSelect, initFilters}) => {
     const {genres}= useDataInfo()
-    const [genresCountry, setGenresCountry] = useState(initFilters || [])
+    const [filtersGenre, setFiltersGenre] = useState(initFilters || [])
+    useEffect(() => {
+        if(initFilters.length == 0 && filtersGenre.length > 0){
+            setFiltersGenre([])
+        }
+    }, [initFilters])
+
     const onClick = (f) => {
         const filters = f()
-        onSelect(setGenresCountry, filters?.map(g => ({name: g, id:genresObj[g]})) || [], 'genres')
+        onSelect(setFiltersGenre, filters?.map(g => ({name: g, id:genresObj[g]})) || [], 'genres')
         
     }
     return (
         <> 
         <Dropdown options={genres} type="genre" title={'Genres'} 
             setFilters={onClick} 
-            filters={genresCountry} />
+            filters={filtersGenre} />
         </>
     )
 }

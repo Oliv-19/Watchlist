@@ -15,6 +15,12 @@ export const useFilterMedia = (initialData = []) => {
             setOrder(o)
         }
     }
+    const clearFilters = () => {
+        setFiltersCountry([])
+        setFiltersGenre([])
+        setFiltersOrder([])
+        setFiltersStatus([])
+    }
     useEffect(()=> {
         filtersCountry && sessionStorage.setItem('filters_country', JSON.stringify(filtersCountry))
     }, [filtersCountry])
@@ -93,7 +99,8 @@ export const useFilterMedia = (initialData = []) => {
         changeOrder,
         order,
         statusOptions,
-        orderOptions
+        orderOptions,
+        clearFilters
     }
         
 }

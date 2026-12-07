@@ -4,7 +4,7 @@ import { CountryFilter } from "../Filters/CountryFilter"
 import { GenreFilter } from "../Filters/GenreFilter"
 export const Filter = ()=> {
     const {filtersStatus, setFiltersStatus, setFiltersGenre, setFiltersCountry, filtersOrder, setFiltersOrder, 
-        changeOrder, order, statusOptions, orderOptions} = useProfileData()
+        changeOrder, order, statusOptions, orderOptions, clearFilters, filtersGenre, filtersCountry} = useProfileData()
     const filter = (setter, filters, type) =>{
         if(type == 'country'){
             setFiltersCountry(filters)
@@ -19,13 +19,16 @@ export const Filter = ()=> {
         <>
             <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end gap-x-5
                 md:gap-8 lg:py-2 flex-wrap">
-                <CountryFilter onSelect={filter} initFilters={JSON.parse(sessionStorage.getItem('filters_country'))} />
-                <GenreFilter onSelect={filter} initFilters={JSON.parse(sessionStorage.getItem('filters_genre'))} />
+                <CountryFilter onSelect={filter} initFilters={filtersCountry} />
+                <GenreFilter onSelect={filter} initFilters={filtersGenre} />
                 <Dropdown options={statusOptions} title={'Status'}
                     filters={filtersStatus} setFilters={setFiltersStatus} />
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
                     filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />
+                <button onClick={clearFilters} className="text-white font-medium bg-purple-500/40 py-1 px-2 rounded-xl">
+                    Clear all
+                </button>
             </div>
 
         </>
