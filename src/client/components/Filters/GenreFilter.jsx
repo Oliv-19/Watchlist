@@ -26,7 +26,7 @@ export const GenreFilter = ({onSelect, initFilters}) => {
     const {genres}= useDataInfo()
     const [filtersGenre, setFiltersGenre] = useState(initFilters || [])
     useEffect(() => {
-        if(initFilters.length == 0 && filtersGenre.length > 0){
+        if(initFilters?.length == 0 && filtersGenre.length > 0){
             setFiltersGenre([])
         }
     }, [initFilters])

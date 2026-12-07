@@ -76,7 +76,7 @@ export const useFilterMedia = (initialData = []) => {
                         : b?.userRating - a?.userRating  
                     }
                     case 'added':{
-                        return initialData
+                        return order == 'asc' ? -1 : 1
                     }
                 
                 }

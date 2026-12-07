@@ -7,7 +7,7 @@ export const CountryFilter = ({onSelect, initFilters}) => {
     const {countries}= useDataInfo()
     const [filtersCountry, setFiltersCountry] = useState(initFilters || [])
     useEffect(() => {
-        if(initFilters.length == 0 && filtersCountry.length > 0){
+        if(initFilters?.length == 0 && filtersCountry.length > 0){
             setFiltersCountry([])
         }
     }, [initFilters])
