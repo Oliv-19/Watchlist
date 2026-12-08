@@ -23,6 +23,8 @@ export const fetchMedia = async (id, options) => {
         releaseDate: body.first_air_date,
         finishedDate: body.last_air_date,
         originCountry: body.origin_country[0],
+        inProduction: body.in_production,
+        status: body.status,
         cast: body.credits.cast.slice(0, 20).map((p) => ({
             id: p.id,
             name: p.original_name,
@@ -39,6 +41,7 @@ export const fetchMedia = async (id, options) => {
         }))
         
         const response = await apiFormatedResponse(mediaObj, body.genres, media, imagesObj)
+        
         return {mediaObj, genreMedia, response}
     } catch (error) {
         console.error(error);

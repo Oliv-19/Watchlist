@@ -50,6 +50,8 @@ export const media = sqliteTable('media', {
         title: text('title').notNull(),
         originalTitle: text('original_title').notNull(),
         overview: text('overview').notNull(),
+        inProduction: text('in_production'),
+        status: text('status'),
         posterPath: text('poster_path'),
         rating: integer('rating'),
         seasons: integer('seasons'),

@@ -72,6 +72,7 @@ export const RightInfo = () => {
                 }
             </div>
             <div className="text-(--color-text) p-8 sm:p-0 w-full text-center flex flex-row flex-wrap sm:flex-col gap-4 text-[1rem] justify-center sm:items-start">
+               
                 <Details title='rating' info={`${data.rating && data.rating.toFixed(1)}`}/>
                 <Details title={'Countries'} info={data.originCountry}/>
                 <Details title='episodes' info={`${data.seasons && data.seasons} Seasons`}/>
@@ -82,7 +83,16 @@ export const RightInfo = () => {
                     : `${data.episodeRunTime[0]} min`}`}/>}
                 
                 {data.genres?.map((g) => <Details key={g} title='Genres' info={g}/>)}
-                <Details title='calendar' info={`${release} - ${finished}`}/>
+                <Details title='calendar' info={`${release} - ${finished}`}/> 
+                {data.status && 
+                <div className="w-full flex items-center">
+                    <div className="sm:ml-25 gap-1.5  text-(--color-bg) bg-(--color-bg-light)
+                    p-3 rounded-xl font-bold min:w-35 tracking-wide">
+                        {data.status}
+                    </div>
+
+                </div>
+                }
                 {data.creators?.length >=1  &&
                     <div className="text-(--color-text) flex justify-evenly w-full flex-wrap">
                         <h1 className="w-full font-bold">{data.creators && (data.creators.length > 1? 'Creators': 'Creator')}</h1>
