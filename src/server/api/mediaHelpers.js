@@ -15,7 +15,7 @@ export const fetchMedia = async (id, options) => {
         title: body.name,
         originalTitle: body.original_name,
         posterPath:  body.poster_path,
-        overview:  body.overview,
+        overview:  body.overview || '',
         rating:  body.vote_average,
         seasons: body.number_of_seasons,
         episodes: body.number_of_episodes,

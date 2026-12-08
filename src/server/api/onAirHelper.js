@@ -1,9 +1,12 @@
 
 export const fetchAiringToday = async(options) => {
-    const today = await fetch('https://api.themoviedb.org/3/tv/airing_today?language=en-US&page=1', options)
+    const todayStr = new Date().toISOString().split('T')[0]
+
+    const url = `https://api.themoviedb.org/3/discover/tv?language=en-US&sort_by=vote_count.desc&air_date.gte=${todayStr}&air_date.lte=${todayStr}&page=1&without_genres=10763,10767,10766`
+    const today = await fetch(url, options)
+
     const resToday = await today.json() 
     const airingTodayObj = resToday.results
-        .filter(item => item?.genre_ids?.some(id => [10763, 10767].includes(id)) == false )
         .map((item)=> ({
             id: item.id,
             name : item.name,

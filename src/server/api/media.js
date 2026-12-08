@@ -69,13 +69,15 @@ mediaApi.get('/api/media/:id', async(c)=> {
             const media = await fetchMedia(id, options)
             if(!media) return c.json({success: false}, 400)
             const {mediaObj, genreMedia, response} = media
-            
-            const result = await db.batch([
-                db.insert(schema.media).values(mediaObj).onConflictDoNothing(),
-                genreMedia?.length > 0 && db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing(),
-            ])
-            
-            return c.json(response, 201)
+            if(mediaObj.overview == ''){
+                return c.json(response, 201)
+            } else {
+                await  db.insert(schema.media).values(mediaObj).onConflictDoNothing()
+                if(genreMedia?.length > 0){
+                    await db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing()
+                }
+                return c.json(response, 201)
+            }
         }
     } catch (error){
         console.error(error)

@@ -17,8 +17,6 @@ function Slider({airingToday}){
   const [index, setIndex] = useState(0)
   const info = data?.[index]
   if(!info) return null
-  
-  const fullBGImageUrl = `${IMAGE_BASE_URL}${BG_SIZE}${info.backdropPath}`
   const style = 'w-10 cursor-pointer fill-[#f7f5f0] hover:hover:scale-[1.1] transition-transform duration-300 '
   const changeInfo = (dir)=> {
     setIndex(prev=> dir == 'L' ? (prev == 0? data.length-1 : prev-1):(prev == data.length-1 ? 0 : prev+1))
@@ -37,7 +35,7 @@ function Slider({airingToday}){
             key={item.id}
             src={`${IMAGE_BASE_URL}${BG_SIZE}${item.backdropPath}`}
             className={` w-full object-cover absolute z-0 h-50 sm:h-100 transition-opacity duration-700 ease-in-out
-              ${i === index ? 'opacity-50' : 'opacity-0'}` }
+              ${i === index ? 'opacity-60' : 'opacity-0'}` }
               />
            
             )}
@@ -74,7 +72,7 @@ function Home() {
       <div className="flex flex-col items-center w-full h-fit justify-center bg-(--color-bg-2)">
         <Slider airingToday={airingToday}/>
 
-        <div className="md:w-[90%] mx-auto flex flex-row flex-wrap justify-start items-center gap-5 p-2.5 pt-10
+        <div className="md:w-[90%] mx-auto flex flex-row flex-wrap justify-start items-center gap-8.5 p-3 pt-10
           ">
           {Object.entries(onAir).map(([key, value]) => <Card key={key} data={value}/>)}
         </div>
