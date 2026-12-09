@@ -66,6 +66,8 @@ function Content(){
 function Media() {
     const {id} = useParams()
     const data = useData({type: 'media', id})
+    console.log(data);
+    
     return (
         <MediaProvider data={data}>
             <Content/>

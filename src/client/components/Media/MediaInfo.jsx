@@ -56,7 +56,6 @@ export const RightInfo = () => {
             
         }
     }
-    console.log(data);
     
     return(
         <div className="w-full sm:w-80 flex flex-col justify-center text-(--color-text)">

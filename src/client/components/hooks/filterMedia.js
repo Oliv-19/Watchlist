@@ -35,7 +35,9 @@ export const useFilterMedia = (initialData = []) => {
     }, [filtersStatus])
     
     const filteredMedia = useMemo(() => {
-        if(!initialData) return []
+        if(!initialData){
+            return []
+        } 
         let result = [...initialData]
 
         if(filtersStatus.length > 0){

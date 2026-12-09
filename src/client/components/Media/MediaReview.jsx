@@ -189,6 +189,7 @@ export const MediaReview = () => {
     const {user} = useAuth()
     const {saved} = useMediaData()
     const reviewData = useMediaReviewData()
+    console.log(saved);
     
     if(!reviewData || !user || !saved) return null
     
