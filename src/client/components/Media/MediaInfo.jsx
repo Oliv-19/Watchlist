@@ -84,7 +84,7 @@ export const RightInfo = () => {
                 {data.genres?.map((g) => <Details key={g} title='Genres' info={g}/>)}
                 <Details title='calendar' info={`${release} - ${finished}`}/> 
                 {data.status && 
-                <div className="w-full flex items-center">
+                <div className="w-full flex items-center justify-center">
                     <div className="sm:ml-25 gap-1.5  text-(--color-bg) bg-(--color-bg-light)
                     p-3 rounded-xl font-bold min:w-35 tracking-wide">
                         {data.status}

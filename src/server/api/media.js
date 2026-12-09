@@ -48,14 +48,14 @@ mediaApi.get('/api/media/:id', async(c)=> {
                 .where(eq(schema.media.id, result.id))
                 return c.json(response, 201)
 
-            } else if(!result.releaseDate || result.inProduction || !result.status){
+            } else if(!result.releaseDate || result.inProduction == 'true' || result.inProduction == '1.0' || !result.status){
                 console.log('update');
                 const media = await fetchMedia(id, options)
                 if(!media) return c.json({success: false}, 400)
-                    const {mediaObj, response} = media
-                if(!mediaObj.releaseDate || mediaObj.inProduction == null || !mediaObj.status) return c.json(response, 200)
+                const {mediaObj, response} = media
+                if(!mediaObj.releaseDate || mediaObj.inProduction == true || !mediaObj.status) return c.json(response, 200)
                 await db.update(schema.media)
-                .set({releaseDate: mediaObj.releaseDate, inProduction: mediaObj.inProduction, status: mediaObj.status})
+                .set({releaseDate: mediaObj.releaseDate, inProduction: `${mediaObj.inProduction}`, status: mediaObj.status})
                 .where(eq(schema.media.id, result.id))
                 
                 return c.json(response, 201)

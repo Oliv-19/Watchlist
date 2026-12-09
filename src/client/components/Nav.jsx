@@ -50,14 +50,13 @@ function Nav() {
     setOpenMenu(true)
   }
   return (
-    <nav className="flex sm:grid  sm:grid-cols-(--grid-nav) justify-center 
-      sm:justify-items-center gap-2 w-full p-3 items-center bg-white">
-        <Link to={`/`} className="flex items-center">
+    <nav className="flex  justify-start gap-2 w-full p-1 sm:p-3 items-center bg-white h-16">
+        <Link to={`/`} className="flex items-center md:w-fit md:min-w-40 lg:ml-15">
           <Icon title={'tv'}  style={'fill-(--color-bg) w-8 sm:w-10'}/>
           <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2 focus:outline-none">Watch List</h1>
         </Link>
-        <div className="[grid-area:1/2/2/3] text-[1rem] hidden sm:flex justify-start w-full px-2 items-end gap-2 h-full
-          font-medium text-(--color-bg) ">
+        <div className="text-[1rem] hidden sm:flex  justify-start px-2 items-end gap-2 h-full w-30
+          font-medium text-(--color-bg) lg:mr-30 ">
           <Link to={`/series`} >
             Series
           </Link>
@@ -73,7 +72,7 @@ function Nav() {
 
         {user ? (
           <>
-            <Link to={'/profile'} className="hidden sm:block [grid-area:1/4/2/5]">
+            <Link to={'/profile'} className="hidden sm:block ">
               <Icon title={'watchList'} style={'fill-(--color-bg) w-6 sm:w-8 '} /> 
             </Link>
             <button className="hidden sm:block cursor-pointer [grid-area:1/5/2/6]"  
@@ -81,7 +80,7 @@ function Nav() {
                 <Icon title={'logout'} style={'fill-(--color-bg) w-6 sm:w-8 '} />  
             </button>
             <div className="block sm:hidden h-full">
-              <button className="cursor-pointer [grid-area:1/4/2/5] h-full"  
+              <button className="cursor-pointer  h-full"  
                 onClick={openMenuModal}>
                   <Icon title={'menu'} style={'fill-(--color-bg) w-6 sm:w-8 '} />  
               </button>
