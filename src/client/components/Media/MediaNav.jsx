@@ -33,17 +33,17 @@ const Cast = ({data}) => {
         <>
         {data.sort((a,b)=> a.order - b.order).map((cast)=> 
             <Link to={`/actor/${cast.id}`} key={cast.id}>
-                <div title={cast.name} className="h-65 sm:h-87.5 relative w-40 sm:w-50 flex justify-between 
+                <div title={cast.name} className="h-60 sm:h-87.5 relative w-35 sm:w-50 flex justify-between 
                     items-center flex-col hover:scale-[1.1] transition-transform duration-300">
                           {cast.profilePath ? 
                           (
                             <>
                             <img src={`${IMAGE_BASE_URL}${POSTER_SIZE}${cast.profilePath}`} alt={cast.name}
-                            className='w-full h-80 rounded border border-(--color-bg-light)/30'/>
+                            className='w-full h-60 sm:h-80 rounded border border-(--color-bg-light)/30'/>
                             </>
                           ): (
                             <>
-                            <div className='w-full h-80 rounded border-3 border-(--color-bg-light)/30 
+                            <div className='w-full h-60 sm:h-80 rounded border-3 border-(--color-bg-light)/30 
                               relative flex justify-center items-center bg-(--color-bg)'>
                               <Icon title={'brokenImage'} style={'w-40 fill-(--color-bg-light)/50'}/>
                             </div>
@@ -98,7 +98,7 @@ export const MediaNav = () => {
                     </button>
                 )}
             </nav>
-            <div className="mx-5 sm:mx-20 ">
+            <div className="sm:mx-20 ">
                 <div className="flex flex-wrap justify-center md:gap-8 py-5 w-full
                     gap-x-3 gap-y-5">
                     

@@ -85,7 +85,7 @@ export const RightInfo = () => {
                 <Details title='calendar' info={`${release} - ${finished}`}/> 
                 {data.status && 
                 <div className="w-full flex items-center justify-center">
-                    <div className="sm:ml-25 gap-1.5  text-(--color-bg) bg-(--color-bg-light)
+                    <div className="gap-1.5  text-(--color-bg) bg-(--color-bg-light)
                     p-3 rounded-xl font-bold min:w-35 tracking-wide">
                         {data.status}
                     </div>

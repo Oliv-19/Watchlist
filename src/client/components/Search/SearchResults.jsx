@@ -21,6 +21,10 @@ function SearchResults({type}) {
         <div className="flex flex-col min-h-fit h-full items-center bg-(--color-bg-2) py-5">
             {type == 'search' ? (
                 <>
+                    <div className="h-fit text-white/70 text-[0.93rem] font-medium">
+                        {series.totalPages || series.total_pages > 0 ? `${series.totalPages || series.total_pages}  ${series.totalPages || series.total_pages > 1 ? 'results' : 'result'}` 
+                            : 'No media found'}
+                    </div>
                     <div className="w-full min-h-130 h-fit flex flex-row flex-wrap justify-evenly gap-5 p-2.5">
                     {series?.data?.map((serie) => <Card data={serie} key={serie.id}></Card>)}
                     </div>
