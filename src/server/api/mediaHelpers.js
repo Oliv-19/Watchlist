@@ -110,6 +110,20 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
     return response
 }
 
+export const updateMedia = (data) => {
+    if(Object.hasOwn(data, 'originCountry') && data.originCountry === 'origin_country') {
+        return 'originCountry'
+    }else if(data.releaseDate == null) {
+        return 'releaseDate'
+    }else if(data.inProduction == null) {
+        return 'inProduction'
+    }else if(data.status == null) {
+        return 'status'
+    }else {
+        return null
+    }
+}
+
 export const searchMedia= async(query, page, options)=> {
     const result = await fetch(`https://api.themoviedb.org/3/search/tv?query=${query}&include_adult=false&language=en-US&page=${page}`, options)
     const data = await result.json()

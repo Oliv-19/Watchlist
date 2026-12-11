@@ -72,7 +72,7 @@ function Home() {
       <div className="flex flex-col items-center w-full h-fit justify-center bg-(--color-bg-2)">
         <Slider airingToday={airingToday}/>
 
-        <div className="md:w-[90%] mx-auto flex flex-row flex-wrap sm:justify-start items-center  gap-4 md:gap-7.5 
+        <div className="md:w-[90%] mx-auto flex flex-row flex-wrap items-center  gap-4 md:gap-7.5 
           p-3 pt-10 justify-center
           ">
           {Object.entries(onAir).map(([key, value]) => <Card key={key} data={value}/>)}

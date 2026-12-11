@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { drizzle } from 'drizzle-orm/d1'
 import * as schema from '../db/schema'
 import { eq, sql } from 'drizzle-orm'
-import { dbFormatedResponse, fetchMedia } from './mediaHelpers'
+import { dbFormatedResponse, fetchMedia, updateMedia } from './mediaHelpers'
 const mediaApi = new Hono()
 
 mediaApi.get('/api/media', async(c)=> {
@@ -39,27 +39,17 @@ mediaApi.get('/api/media/:id', async(c)=> {
             }
         })
         if(result) { 
-            if(Object.hasOwn(result, 'originCountry') && result.originCountry === 'origin_country'){
+            const columnName = updateMedia(result)
+            if(columnName) {
+                console.log('update ', columnName);
                 const media = await fetchMedia(id, options)
                 if(!media) return c.json({success: false}, 400)
                 const {mediaObj, response} = media
+
                 await db.update(schema.media)
-                .set({originCountry: mediaObj.originCountry})
+                .set({[columnName]: mediaObj[columnName]})
                 .where(eq(schema.media.id, result.id))
                 return c.json(response, 201)
-
-            } else if(!result.releaseDate || result.inProduction == 'true' || result.inProduction == '1.0' || !result.status){
-                console.log('update');
-                const media = await fetchMedia(id, options)
-                if(!media) return c.json({success: false}, 400)
-                const {mediaObj, response} = media
-                if(!mediaObj.releaseDate || mediaObj.inProduction == true || !mediaObj.status) return c.json(response, 200)
-                await db.update(schema.media)
-                .set({releaseDate: mediaObj.releaseDate, inProduction: `${mediaObj.inProduction}`, status: mediaObj.status})
-                .where(eq(schema.media.id, result.id))
-                
-                return c.json(response, 201)
-
             } else{
                 console.log('idk');
                 

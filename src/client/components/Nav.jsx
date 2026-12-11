@@ -50,8 +50,8 @@ function Nav() {
     setOpenMenu(true)
   }
   return (
-    <nav className="flex  justify-start gap-2 w-full p-1 sm:p-3 items-center bg-white h-16">
-        <Link to={`/`} className="flex items-center md:w-fit md:min-w-40 lg:ml-15">
+    <nav className="flex justify-evenly md:justify-start gap-2 w-full p-1 sm:p-3 items-center bg-white h-16 xl:px-20">
+        <Link to={`/`} className="flex items-center md:w-fit md:min-w-40 ">
           <Icon title={'tv'}  style={'fill-(--color-bg) w-8 sm:w-10'}/>
           <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2 focus:outline-none">Watch List</h1>
         </Link>
@@ -66,7 +66,7 @@ function Nav() {
 
         </div>
 
-        <div className="w-160 flex items-center justify-center sm:block">
+        <div className="md:w-160 xl:w-200 flex items-center justify-center sm:block">
           <Search/>
         </div>
 

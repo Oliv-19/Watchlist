@@ -9,7 +9,7 @@ const UserMedia = () => {
     const {media}= useProfileData()
     return(
         <>
-        <div className="flex flex-wrap sm:justify-start justify-center items-center xl:w-[94%] 2xl:w-[90%] md:gap-3.5 lg:gap-5
+        <div className="flex flex-wrap justify-center items-center md:w-[90%] md:gap-3.5 lg:gap-5
             lg:py-4 xl:gap-2 2xl:gap-7">
             {media.map((serie) => 
                 <MediaCard serie={serie}
