@@ -47,14 +47,15 @@ mediaApi.get('/api/media/:id', async(c)=> {
                 const {mediaObj, response} = media
                 if(columnName == 'fullUpdate'){
                     console.log(columnName);
+                    mediaObj.updatedAt = new Date(Date.now())
                     
                     await db.update(schema.media)
-                    mediaObj.updatedAt = Date.now()
                     .set(mediaObj)
                     .where(eq(schema.media.id, result.id))
+                    return c.json(response, 201)
                 }else {
                     await db.update(schema.media)
-                    .set({[columnName]: mediaObj[columnName], updatedAt: Date.now()})
+                    .set({[columnName]: mediaObj[columnName], updatedAt: new Date(Date.now())})
                     .where(eq(schema.media.id, result.id))
                     return c.json(response, 201)
                 }
