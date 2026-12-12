@@ -45,11 +45,19 @@ mediaApi.get('/api/media/:id', async(c)=> {
                 const media = await fetchMedia(id, options)
                 if(!media) return c.json({success: false}, 400)
                 const {mediaObj, response} = media
-
-                await db.update(schema.media)
-                .set({[columnName]: mediaObj[columnName]})
-                .where(eq(schema.media.id, result.id))
-                return c.json(response, 201)
+                if(columnName == 'fullUpdate'){
+                    console.log(columnName);
+                    
+                    await db.update(schema.media)
+                    mediaObj.updatedAt = Date.now()
+                    .set(mediaObj)
+                    .where(eq(schema.media.id, result.id))
+                }else {
+                    await db.update(schema.media)
+                    .set({[columnName]: mediaObj[columnName], updatedAt: Date.now()})
+                    .where(eq(schema.media.id, result.id))
+                    return c.json(response, 201)
+                }
             } else{
                 console.log('idk');
                 
@@ -63,6 +71,9 @@ mediaApi.get('/api/media/:id', async(c)=> {
             if(mediaObj.overview == ''){
                 return c.json(response, 201)
             } else {
+                mediaObj.createdAt = new Date(Date.now())
+                mediaObj.updatedAt = new Date(Date.now())
+                
                 await  db.insert(schema.media).values(mediaObj).onConflictDoNothing()
                 if(genreMedia?.length > 0){
                     await db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing()

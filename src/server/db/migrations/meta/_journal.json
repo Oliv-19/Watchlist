@@ -533,6 +533,20 @@
       "when": 1796765994070,
       "tag": "0075_blue_black_tom",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "6",
+      "when": 1797085670934,
+      "tag": "0076_regular_hiroim",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1797085868598,
+      "tag": "0077_numerous_bloodscream",
+      "breakpoints": true
     }
   ]
 }

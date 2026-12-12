@@ -111,12 +111,17 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
 }
 
 export const updateMedia = (data) => {
+    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const lastUpdated = data.updatedAt ? new Date(data.updatedAt).getTime() : 0
+    
     if(Object.hasOwn(data, 'originCountry') && data.originCountry === 'origin_country') {
         return 'originCountry'
     }else if(data.releaseDate == null) {
         return 'releaseDate'
     }else if(data.inProduction == null) {
         return 'inProduction'
+    }else if (data.inProduction == true && lastUpdated < sevenDaysAgo) {
+        return 'fullUpdate'
     }else if(data.status == null) {
         return 'status'
     }else {
