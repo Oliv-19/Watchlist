@@ -91,4 +91,16 @@ userApi.put('/api/user/media/:id', auth, async(c)=> {
     }
 })
 
+userApi.delete('/api/user/media', async(c)=> {
+    const db = drizzle(c.env.DB, {schema})
+    try{
+        const result = await db
+        .delete(schema.userMedia)
+        return c.json({success:true}, 200)
+    } catch (error){
+        console.error(error.cause);
+        return c.json({success:false}, 400)
+    }
+})
+
 export default userApi

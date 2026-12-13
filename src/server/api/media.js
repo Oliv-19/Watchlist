@@ -18,7 +18,7 @@ mediaApi.get('/api/media', async(c)=> {
 })
 
 mediaApi.get('/api/media/:id', async(c)=> {
-    const id = await c.req.param('id')
+    const id = await c.req.param('id').split('_')[0]
     const db = drizzle(c.env.DB, {schema})
     const options = {
         method: 'GET',
@@ -30,7 +30,7 @@ mediaApi.get('/api/media/:id', async(c)=> {
     const user = c.get('user')
     try{
         const result = await db.query.media.findFirst({
-            where: eq(schema.media.id, id),
+            where: eq(schema.media.id, `${id}_series`),
             with: { mediaGenres: { with: { genre: { columns: { name:true}}}},
                 userMedia: {
                     where: (userMedia, { eq }) => user && eq(userMedia.userId, user.sub),
@@ -51,12 +51,19 @@ mediaApi.get('/api/media/:id', async(c)=> {
                     
                     await db.update(schema.media)
                     .set(mediaObj)
-                    .where(eq(schema.media.id, result.id))
+                    .where(eq(schema.media.id, `${result.id}_series`))
+                    return c.json(response, 201)
+                }else if(columnName == 'mediaType'){
+                    console.log(columnName);
+                    
+                    await db.update(schema.media)
+                    .set({mediaType: 'series', updatedAt: new Date(Date.now())})
+                    .where(eq(schema.media.id, `${result.id}_series`))
                     return c.json(response, 201)
                 }else {
                     await db.update(schema.media)
                     .set({[columnName]: mediaObj[columnName], updatedAt: new Date(Date.now())})
-                    .where(eq(schema.media.id, result.id))
+                    .where(eq(schema.media.id, `${result.id}_series`))
                     return c.json(response, 201)
                 }
             } else{
@@ -74,6 +81,7 @@ mediaApi.get('/api/media/:id', async(c)=> {
             } else {
                 mediaObj.createdAt = new Date(Date.now())
                 mediaObj.updatedAt = new Date(Date.now())
+                console.log('creating');
                 
                 await  db.insert(schema.media).values(mediaObj).onConflictDoNothing()
                 if(genreMedia?.length > 0){

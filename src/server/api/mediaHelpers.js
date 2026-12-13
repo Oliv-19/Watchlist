@@ -9,6 +9,60 @@ export const fetchMedia = async (id, options) => {
         
         if(Object.hasOwn(body, 'success') && !body.success ) return null
         const mediaObj = {
+        id: `${body.id}_series`,
+        mediaType: 'series',
+        backdropPath : body.backdrop_path,
+        creators: body.created_by,
+        title: body.name,
+        runtime: null,
+        originalTitle: body.original_name,
+        posterPath:  body.poster_path,
+        overview:  body.overview || '',
+        rating:  body.vote_average,
+        seasons: body.number_of_seasons,
+        episodes: body.number_of_episodes,
+        episodeRunTime: body.episode_run_time,
+        releaseDate: body.first_air_date,
+        finishedDate: body.last_air_date,
+        originCountry: body.origin_country[0],
+        inProduction: body.in_production,
+        status: body.status,
+        cast: body.credits.cast.slice(0, 20).map((p) => ({
+            id: p.id,
+            name: p.original_name,
+            profilePath: p.profile_path,
+            order: p.order,
+            character: p.character
+
+            })),
+        }
+        
+        const genreMedia = body.genres.map((genre) => ({
+            mediaId: mediaObj.id,
+            genreId: Number(genre.id)
+        }))
+        
+        const response = await apiFormatedResponse(mediaObj, body.genres, media, imagesObj)
+        
+        return {mediaObj, genreMedia, response}
+    } catch (error) {
+        console.error(error);
+        
+        return null
+    }
+}
+
+export const fetchMovie = async (id, options) => {
+    try {
+        const fetchedData = await fetch(`https://api.themoviedb.org/3/tv/${id}?append_to_response=credits&language=en-US`, options)
+        const similarMedia = await fetch(`https://api.themoviedb.org/3/tv/${id}/recommendations?language=en-US&page=1`, options)       
+        const body = await fetchedData.json()
+        const media = await similarMedia.json()
+        const images = await fetch(`https://api.themoviedb.org/3/tv/${id}/images`, options)       
+        const imagesObj = await images.json()
+        
+        if(Object.hasOwn(body, 'success') && !body.success ) return null
+        const mediaObj = {
         id: Number(body.id),
         backdropPath : body.backdrop_path,
         creators: body.created_by,
@@ -116,6 +170,8 @@ export const updateMedia = (data) => {
     
     if(Object.hasOwn(data, 'originCountry') && data.originCountry === 'origin_country') {
         return 'originCountry'
+    }else if(data.mediaType == null) {
+        return 'mediaType'
     }else if(data.releaseDate == null) {
         return 'releaseDate'
     }else if(data.inProduction == null) {

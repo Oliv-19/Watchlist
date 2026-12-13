@@ -46,7 +46,8 @@ export const genres = sqliteTable('genres', {
 )
 
 export const media = sqliteTable('media', {
-        id: integer('id').primaryKey(),
+        id: text('id').primaryKey(),
+        mediaType : text('media_type').notNull().default('series'),
         title: text('title').notNull(),
         originalTitle: text('original_title').notNull(),
         overview: text('overview').notNull(),
@@ -57,6 +58,7 @@ export const media = sqliteTable('media', {
         seasons: integer('seasons'),
         episodes: integer('episodes'),
         episodeRunTime: integer('episode_run_time'),
+        runtime: integer('runtime'),
         releaseDate: text('release_date'),
         finishedDate: text('finished_date'),
         originCountry: text('origin_country'),
