@@ -6,7 +6,7 @@ export const useFilterMedia = (initialData = []) => {
     const [filtersGenre, setFiltersGenre] = useState(JSON.parse(sessionStorage.getItem('filters_genre')) || [])
     const [filtersStatus, setFiltersStatus] = useState(JSON.parse(sessionStorage.getItem('filters_status')) || [])
     const [filtersCountry, setFiltersCountry] = useState(JSON.parse(sessionStorage.getItem('filters_country') )|| [])
-    const [filtersOrder, setFiltersOrder] = useState(JSON.parse(sessionStorage.getItem('filters_order') )|| [])
+    const [filtersOrder, setFiltersOrder] = useState(JSON.parse(sessionStorage.getItem('filters_order') )|| ['added'])
     const [order, setOrder] = useState('desc')
     const statusOptions = ['watchlist', 'finished', 'dropped']
     const orderOptions = ['a-z', 'release date', 'audience rating', 'rating', 'added']
@@ -18,7 +18,7 @@ export const useFilterMedia = (initialData = []) => {
     const clearFilters = () => {
         setFiltersCountry([])
         setFiltersGenre([])
-        setFiltersOrder([])
+        setFiltersOrder(['added'])
         setFiltersStatus([])
     }
     useEffect(()=> {

@@ -22,14 +22,14 @@ const genresObj = {
     "War & Politics" :10768,
 }
 
-export const GenreFilter = ({onSelect, initFilters}) => {
+export const GenreFilter = ({onSelect, initFilters, isCleared}) => {
     const {genres}= useDataInfo()
     const [filtersGenre, setFiltersGenre] = useState(initFilters || [])
     useEffect(() => {
-        if(initFilters?.length == 0 && filtersGenre.length > 0){
+        if((initFilters?.length == 0 && filtersGenre.length > 0) || isCleared){
             setFiltersGenre([])
         }
-    }, [initFilters])
+    }, [initFilters, isCleared])
 
     const onClick = (f) => {
         const filters = f()

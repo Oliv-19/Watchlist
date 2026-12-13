@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { discoverSeries, getAiringToday, getMedia, getOnAir, search } from "../../services/media";
+import { discoverMovies, discoverSeries, getAiringToday, getMedia, getOnAir, search } from "../../services/media";
 import { getPerson } from "../../services/people";
 
 export const useData = (payload)=>{
@@ -30,6 +30,9 @@ export const useData = (payload)=>{
                             break
                         case 'discoverSeries':
                             response = await discoverSeries(filters, page)
+                            break
+                        case 'discoverMovies':
+                            response = await discoverMovies(filters, page)
                             break
                     }
                     setData(response)

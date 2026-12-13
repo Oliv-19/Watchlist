@@ -78,8 +78,8 @@ export const RightInfo = () => {
                 <Details title='episodes' info={`${data.episodes && data.episodes} Episodes`}/>
 
                 {times > 0 && <Details title='episodes' info={`${times >1 
-                    ? (min == max ? `${min} min`:`${min}-${max} min`) 
-                    : `${data.episodeRunTime[0]} min`}`}/>}
+                    ? (min == max ? `${min} min/ep`:`${min}-${max} min/ep`) 
+                    : `${data.episodeRunTime[0]} min/ep`}`}/>}
                 
                 {data.genres?.map((g) => <Details key={g} title='Genres' info={g}/>)}
                 <Details title='calendar' info={`${release} - ${finished}`}/> 

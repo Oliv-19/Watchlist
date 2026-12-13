@@ -28,8 +28,8 @@ function App() {
           <Route path="/loading" element={<LoadingWatchList />} errorElement={<LoadingWatchList />}/>
           <Route path="/media/:id" element={<Media />}  errorElement={<ErrorPage />}/>
           <Route path="/search/:query" element={<SearchResults type={'search'}/>} errorElement={<ErrorPage />}/>
-          <Route path="/series" element={<SearchResults type={'onAir'} />} errorElement={<ErrorPage />}/>
-          <Route path="/movies" element={<SearchResults type={''}/>} errorElement={<ErrorPage />}/>
+          <Route path="/series" element={<SearchResults type={'series'} />} errorElement={<ErrorPage />}/>
+          <Route path="/movies" element={<SearchResults type={'movies'}/>} errorElement={<ErrorPage />}/>
           <Route path="/actor/:id" element={<Person />} errorElement={<ErrorPage />}/>
           <Route path="/author/:id" element={<Person />} errorElement={<ErrorPage />}/>
           <Route path="/profile" element={<Profile />} errorElement={<ErrorPage />}/>

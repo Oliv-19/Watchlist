@@ -111,7 +111,7 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
 }
 
 export const updateMedia = (data) => {
-    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000)
     const lastUpdated = data.updatedAt ? new Date(data.updatedAt).getTime() : 0
     
     if(Object.hasOwn(data, 'originCountry') && data.originCountry === 'origin_country') {
@@ -120,7 +120,7 @@ export const updateMedia = (data) => {
         return 'releaseDate'
     }else if(data.inProduction == null) {
         return 'inProduction'
-    }else if (data.inProduction == true && lastUpdated < sevenDaysAgo) {
+    }else if ((data.inProduction == true || data.inProduction == '1.0' )&& lastUpdated < sevenDaysAgo) {
         return 'fullUpdate'
     }else if(data.status == null) {
         return 'status'
@@ -144,12 +144,13 @@ export const searchMedia= async(query, page, options)=> {
     return search
 }
 
-export const discoverMedia= async(options, filters = {})=> {
+export const discoverMedia= async(type= 'series',options, filters = {})=> {
     const {page = 1, sortBy = 'first_air_date.desc', genres , country} = filters
     
-    const url = `https://api.themoviedb.org/3/discover/tv?language=en-US&include_adult=false&include_null_first_air_dates=false&page=${page}&sort_by=${sortBy}${genres ? `&with_genres=${genres?.replaceAll(',', '|')}`: ''}${country ? `&with_origin_country=${country?.replaceAll(',', '|')}`:''} `
+    const urlSeries = `https://api.themoviedb.org/3/discover/tv?language=en-US&include_adult=false&include_null_first_air_dates=false&page=${page}&sort_by=${sortBy}${genres ? `&with_genres=${genres?.replaceAll(',', '|')}`: ''}${country ? `&with_origin_country=${country?.replaceAll(',', '|')}`:''} `
+    const urlMovies = `https://api.themoviedb.org/3/discover/movie?language=en-US&include_video=false&include_adult=false&include_null_first_air_dates=false&page=${page}&sort_by=${sortBy}${genres ? `&with_genres=${genres?.replaceAll(',', '|')}`: ''}${country ? `&with_origin_country=${country?.replaceAll(',', '|')}`:''} `
     
-    const result = await fetch(url, options)
+    const result = await fetch(type== 'series' ? urlSeries : urlMovies, options)
     const data = await result.json()
     
     return data

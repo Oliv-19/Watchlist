@@ -56,3 +56,17 @@ export const discoverSeries = async(filters, page) => {
     return null
   }
 }
+
+
+export const discoverMovies = async(filters, page) => {
+  const {sortBy, genres , country} = filters
+  
+  try{
+    const search = await fetch(`/api/discoverMovies?${sortBy && `sortBy=${sortBy}`}${genres && `&genres=${genres}`}${country&& `&country=${country}`}${page && `&page=${page}`}`)
+    const data = await search.json()
+    
+    return data
+  } catch {
+    return null
+  }
+}

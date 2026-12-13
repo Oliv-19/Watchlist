@@ -11,7 +11,8 @@ function SearchResults({type}) {
     const [pageNum, setPageNum] = useState(1)
     const [filters, setFilters] = useState({sortBy: 'vote_count.desc', genres: '', country: ''})
     const series = type == 'search' ? useData({type: type, query, page: pageNum}) 
-    : useData({type: 'discoverSeries', filters, page: pageNum})
+    : (type == 'series' ? useData({type: 'discoverSeries', filters, page: pageNum})
+    : (type == 'movies' && useData({type: 'discoverMovies', filters, page: pageNum})))
     
     if(series == null){
         return <LoadingSearchResults />

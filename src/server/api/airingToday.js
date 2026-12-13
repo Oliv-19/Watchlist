@@ -69,7 +69,32 @@ todayApi.get('/api/discoverSeries', async(c)=> {
     }
     if(filters){
         try{
-            const media = await discoverMedia(options, filters)
+            const media = await discoverMedia('series', options, filters)
+            return c.json(media, 200)
+            
+        } catch (error){
+            console.error(error);
+            return c.json({success:false}, 400)
+        }
+
+    }
+})
+
+todayApi.get('/api/discoverMovies', async(c)=> {
+    const filters = c.req.query()
+    
+    const options = {
+        method: 'GET',
+        headers: {
+            accept: 'application/json',
+            Authorization: `Bearer ${c.env.TMDB_API_KEY}`
+        }
+    }
+    if(filters){
+        try{
+            const media = await discoverMedia('movies',options, filters)
+            console.log(media);
+            
             return c.json(media, 200)
             
         } catch (error){
