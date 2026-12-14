@@ -13,6 +13,7 @@ function SearchResults({type}) {
     const series = type == 'search' ? useData({type: type, query, page: pageNum}) 
     : (type == 'series' ? useData({type: 'discoverSeries', filters, page: pageNum})
     : (type == 'movies' && useData({type: 'discoverMovies', filters, page: pageNum})))
+    console.log(series);
     
     if(series == null){
         return <LoadingSearchResults />

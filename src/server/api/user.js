@@ -16,7 +16,7 @@ userApi.get('/api/user/media', auth, async(c)=> {
             where: eq(schema.userMedia.userId, user.sub),
             with: {
                 media: {
-                    columns:{id:true, title:true, posterPath:true, originCountry: true, releaseDate: true, rating: true},
+                    columns:{id:true, title:true, posterPath:true, originCountry: true, releaseDate: true, rating: true, mediaType: true},
                     with: {
                         mediaGenres: {
                             with:{genre:{
@@ -28,17 +28,18 @@ userApi.get('/api/user/media', auth, async(c)=> {
                 }
             }
         })
-        const formattedResult = result.map(item => ({
+        const formattedResult = result
+        .map(item => ({
             ...item,
             mediaGenres: null,
             media: {
                 ...item.media,
-                genres: item.media.mediaGenres.map(mg => mg.genre.name)
+                genres: item.media.mediaGenres.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
             }
-        }));
+        }))
         return c.json(formattedResult, 200)
     } catch (error) {
-        console.error(error.cause);
+        console.error(error);
         
         return c.json({success: false}, 400)
     }

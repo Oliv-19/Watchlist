@@ -26,7 +26,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home/>} errorElement={<ErrorPage />}/>
           <Route path="/loading" element={<LoadingWatchList />} errorElement={<LoadingWatchList />}/>
-          <Route path="/media/:id" element={<Media />}  errorElement={<ErrorPage />}/>
+          <Route path="/media/:type/:id" element={<Media />}  errorElement={<ErrorPage />}/>
           <Route path="/search/:query" element={<SearchResults type={'search'}/>} errorElement={<ErrorPage />}/>
           <Route path="/series" element={<SearchResults type={'series'} />} errorElement={<ErrorPage />}/>
           <Route path="/movies" element={<SearchResults type={'movies'}/>} errorElement={<ErrorPage />}/>

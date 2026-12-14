@@ -1,5 +1,4 @@
 PRAGMA foreign_keys=OFF;--> statement-breakpoint
-BEGIN TRANSACTION;
 
 CREATE TABLE `__new_media` (
     `id` text NOT NULL PRIMARY KEY,
@@ -74,5 +73,3 @@ DROP TABLE `media`;
 ALTER TABLE `__new_media` RENAME TO `media`;
 ALTER TABLE `__new_media_user` RENAME TO `media_user`;
 ALTER TABLE `__new_media_genres` RENAME TO `media_genres`;
-
-COMMIT;

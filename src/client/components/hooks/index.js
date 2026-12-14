@@ -8,6 +8,7 @@ export const useData = (payload)=>{
     const filters = payload.filters
     const page = payload.page
     const id = payload.id
+    const mediaType = payload.mediaType
     const [data, setData] = useState(null) 
     useEffect(()=>{ 
             async function fetchData(){
@@ -20,7 +21,7 @@ export const useData = (payload)=>{
                             response = {onAir, airingToday}
                             break
                         case 'media':
-                            response = await getMedia(id)
+                            response = await getMedia(id, mediaType)
                             break
                         case 'person':
                             response = await getPerson(id)
@@ -41,6 +42,6 @@ export const useData = (payload)=>{
                 }
             }
             fetchData()
-        },[type, id, query, filters, page])
+        },[type, id, query, filters, page, mediaType])
     return data
 }

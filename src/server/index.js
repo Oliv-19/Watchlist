@@ -1,15 +1,10 @@
 import { Hono } from 'hono'
-import { drizzle } from 'drizzle-orm/d1'
-import { eq } from 'drizzle-orm'
-import { format } from 'date-fns'
 import mediaApi from './api/media'
 import genresApi from './api/genres'
 import peopleApi from './api/people'
 import authApi from './api/auth'
 import { searchMedia } from './api/mediaHelpers'
 import todayApi from './api/airingToday'
-import * as schema from './db/schema'
-import { fetchAiringToday, fetchOnAir } from './api/onAirHelper'
 import userApi from './api/user'
 const app = new Hono()
 

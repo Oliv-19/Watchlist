@@ -2,7 +2,6 @@ import { useState } from "react"
 import Card from "./Card"
 import {  useData } from "./hooks"
 import { useEffect } from "react"
-import { getOnAir } from "../services/media"
 import { Icon } from "./Icons"
 import { Link } from "react-router-dom"
 import { useMemo } from "react"
@@ -45,7 +44,7 @@ function Slider({airingToday}){
           <button className="relative" onClick={() => {changeInfo('L')}}>
             <Icon style={style} title={'prev'}/>
           </button>
-          <Link to={`/media/${info.id}`} className="relative z-1 w-200 ">
+          <Link to={`/media/${info.mediaType}/${info.id}`} className="relative z-1 w-200 ">
             <div className="h-full flex items-center justify-center m-auto ">
               <h1 className="text-center text-2xl sm:text-5xl font-medium">{info.name}</h1>
             </div>
@@ -62,6 +61,8 @@ function Slider({airingToday}){
 function Home() {
   const data = useData({type:'onAir'})
   const {onAir, airingToday} = {...data}
+  console.log(data);
+  
   if(onAir == null || airingToday == null){
       return <div>
         <LoadingHome/>

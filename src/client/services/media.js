@@ -1,8 +1,8 @@
 const baseUrl = '/api/media'
 
-export const getMedia = async(id) => {
+export const getMedia = async(id, mediaType) => {
   try{
-    const dbData = await fetch(`${baseUrl}/${id}`)
+    const dbData = await fetch(`${baseUrl}/${mediaType}/${id}`)
     const data = await dbData.json()
 
     return data

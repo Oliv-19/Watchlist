@@ -12,9 +12,10 @@ export const MediaCard = ({serie})=> {
       `${IMAGE_BASE_URL}${POSTER_SIZE}${media.posterPath}`
       
     const stars = Array(5).fill(0)
+    const [id, mediaType] = media.id.split('_')
     return (
     <>
-    <Link to={`/media/${media.id.split('_')[0]}`} className="w-40 h-65 sm:w-55 sm:h-75">
+    <Link to={`/media/${mediaType}/${id}`} className="w-40 h-65 sm:w-55 sm:h-75">
     <div title={media.title} className=" w-full h-full
         relative flex hover:scale-[1.1] transition-transform duration-300 p-2 ">
         <div className={`${status == 'saved' && 'hidden'} absolute bg-(--color-input-bg) 

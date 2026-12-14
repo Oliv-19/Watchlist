@@ -10,7 +10,8 @@ export const fetchAiringToday = async(options) => {
         .map((item)=> ({
             id: item.id,
             name : item.name,
-            backdropPath : item.backdrop_path
+            backdropPath : item.backdrop_path,
+            mediaType:'series'
         }))
     return airingTodayObj
 }
@@ -23,7 +24,8 @@ export const fetchOnAir= async(options)=> {
     const onAirObj = data.results.map((item)=> ({
         id: item.id,
         name : item.name,
-        posterPath : item.poster_path
+        posterPath : item.poster_path,
+        mediaType:'series'
     }))
     return onAirObj 
 }

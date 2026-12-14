@@ -17,8 +17,11 @@ mediaApi.get('/api/media', async(c)=> {
     }
 })
 
-mediaApi.get('/api/media/:id', async(c)=> {
-    const id = await c.req.param('id').split('_')[0]
+mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
+    const id =  c.req.param('id').split('_')[0]
+    const mediaType =  c.req.param('mediaType')
+    console.log(mediaType);
+    
     const db = drizzle(c.env.DB, {schema})
     const options = {
         method: 'GET',
@@ -28,67 +31,73 @@ mediaApi.get('/api/media/:id', async(c)=> {
         }
     }
     const user = c.get('user')
+    
     try{
-        const result = await db.query.media.findFirst({
-            where: eq(schema.media.id, `${id}_series`),
-            with: { mediaGenres: { with: { genre: { columns: { name:true}}}},
-                userMedia: {
-                    where: (userMedia, { eq }) => user && eq(userMedia.userId, user.sub),
-                    columns: { userRating: true, userReview:true, status:true}
+        if(mediaType == 'series' || mediaType == 'movie'){
+            const result = await db.query.media.findFirst({
+                where: eq(schema.media.id, `${id}_${mediaType}`),
+                with: { mediaGenres: { with: { genre: { columns: { name:true}}}},
+                    userMedia: {
+                        where: (userMedia, { eq }) => user && eq(userMedia.userId, user.sub),
+                        columns: { userRating: true, userReview:true, status:true}
+                    }
                 }
-            }
-        })
-        if(result) { 
-            const columnName = updateMedia(result)
-            if(columnName) {
-                console.log('update ', columnName);
-                const media = await fetchMedia(id, options)
+            })
+            
+            if(result) { 
+                const columnName = updateMedia(result)
+                if(columnName) {
+                    console.log('update ', columnName);
+                    const media = await fetchMedia(id, options, mediaType)
+                    if(!media) return c.json({success: false}, 400)
+                    const {mediaObj, response} = media
+                    if(columnName == 'fullUpdate'){
+                        console.log(columnName);
+                        mediaObj.updatedAt = new Date(Date.now())
+                        
+                        await db.update(schema.media)
+                        .set(mediaObj)
+                        .where(eq(schema.media.id, `${result.id}_series`))
+                        return c.json(response, 201)
+                    }else if(columnName == 'mediaType'){
+                        console.log(columnName);
+                        
+                        await db.update(schema.media)
+                        .set({mediaType: 'series', updatedAt: new Date(Date.now())})
+                        .where(eq(schema.media.id, `${result.id}_series`))
+                        return c.json(response, 201)
+                    }else {
+                        await db.update(schema.media)
+                        .set({[columnName]: mediaObj[columnName], updatedAt: new Date(Date.now())})
+                        .where(eq(schema.media.id, `${result.id}_series`))
+                        return c.json(response, 201)
+                    }
+                } else{
+                    console.log('idk');
+                    
+                    const response = await dbFormatedResponse(id, options, result, mediaType)
+                    return c.json(response, 200)  
+                }
+            }else {
+                const media = await fetchMedia(id, options, mediaType)
                 if(!media) return c.json({success: false}, 400)
-                const {mediaObj, response} = media
-                if(columnName == 'fullUpdate'){
-                    console.log(columnName);
+                const {mediaObj, genreMedia, response} = media
+                if(mediaObj.overview == ''){
+                    return c.json(response, 201)
+                } else {
+                    mediaObj.createdAt = new Date(Date.now())
                     mediaObj.updatedAt = new Date(Date.now())
+                    console.log('creating');
                     
-                    await db.update(schema.media)
-                    .set(mediaObj)
-                    .where(eq(schema.media.id, `${result.id}_series`))
-                    return c.json(response, 201)
-                }else if(columnName == 'mediaType'){
-                    console.log(columnName);
-                    
-                    await db.update(schema.media)
-                    .set({mediaType: 'series', updatedAt: new Date(Date.now())})
-                    .where(eq(schema.media.id, `${result.id}_series`))
-                    return c.json(response, 201)
-                }else {
-                    await db.update(schema.media)
-                    .set({[columnName]: mediaObj[columnName], updatedAt: new Date(Date.now())})
-                    .where(eq(schema.media.id, `${result.id}_series`))
+                    await  db.insert(schema.media).values(mediaObj).onConflictDoNothing()
+                    if(genreMedia?.length > 0){
+                        await db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing()
+                    }
                     return c.json(response, 201)
                 }
-            } else{
-                console.log('idk');
-                
-                const response = await dbFormatedResponse(id, options, result)
-                return c.json(response, 200)  
             }
-        }else {
-            const media = await fetchMedia(id, options)
-            if(!media) return c.json({success: false}, 400)
-            const {mediaObj, genreMedia, response} = media
-            if(mediaObj.overview == ''){
-                return c.json(response, 201)
-            } else {
-                mediaObj.createdAt = new Date(Date.now())
-                mediaObj.updatedAt = new Date(Date.now())
-                console.log('creating');
-                
-                await  db.insert(schema.media).values(mediaObj).onConflictDoNothing()
-                if(genreMedia?.length > 0){
-                    await db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing()
-                }
-                return c.json(response, 201)
-            }
+        } else {
+            return c.json({success: false, message: 'Media Type Not Found'}, 400)
         }
     } catch (error){
         console.error(error)
