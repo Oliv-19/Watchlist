@@ -161,11 +161,15 @@ export const searchMedia= async(query, page, options)=> {
 export const discoverMedia= async(type= 'series',options, filters = {})=> {
     const {page = 1, sortBy = 'first_air_date.desc', genres , country} = filters
     
+    const mediaType = type ? (type == 'series' ? 'tv' : 'movie') : null
     const urlSeries = `https://api.themoviedb.org/3/discover/tv?language=en-US&include_adult=false&include_null_first_air_dates=false&page=${page}&sort_by=${sortBy}${genres ? `&with_genres=${genres?.replaceAll(',', '|')}`: ''}${country ? `&with_origin_country=${country?.replaceAll(',', '|')}`:''} `
     const urlMovies = `https://api.themoviedb.org/3/discover/movie?language=en-US&include_video=false&include_adult=false&include_null_first_air_dates=false&page=${page}&sort_by=${sortBy}${genres ? `&with_genres=${genres?.replaceAll(',', '|')}`: ''}${country ? `&with_origin_country=${country?.replaceAll(',', '|')}`:''} `
-    
-    const result = await fetch(type== 'series' ? urlSeries : urlMovies, options)
-    const data = await result.json()
-    
-    return data
+    if(type == 'series' || type == 'movie'){
+        const result = await fetch(type== 'series' ? urlSeries : urlMovies, options)
+        const data = await result.json()
+        
+        const formattedData = {...data, results: data?.results?.map(item => ({...item, mediaType: type}))}
+        return formattedData
+    }
+    return null
 }

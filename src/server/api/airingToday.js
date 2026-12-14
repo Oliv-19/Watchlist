@@ -92,8 +92,7 @@ todayApi.get('/api/discoverMovies', async(c)=> {
     }
     if(filters){
         try{
-            const media = await discoverMedia('movies',options, filters)
-            console.log(media);
+            const media = await discoverMedia('movie',options, filters)
             
             return c.json(media, 200)
             

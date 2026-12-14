@@ -12,7 +12,6 @@ function Card({data}) {
   const {searchUserMedia}= useDataInfo()
   
   const saved = searchUserMedia(`${data.id}_series`)
-  console.log(data);
   
   return (
     <Link to={`/media/${data.mediaType}/${data.id}`}>
