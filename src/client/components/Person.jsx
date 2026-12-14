@@ -58,6 +58,8 @@ function BasicInfo({data}){
 }
 
 function Filmography({data}){
+    console.log(data);
+    
     if(!data) return <div className=""></div>
     const seen = new Set()
     const mediaObj = data.filter((m) => {
@@ -72,7 +74,8 @@ function Filmography({data}){
             posterPath: m.poster_path,
             character : m.character,
             releaseDate: m.first_air_date && format(parseISO(m.first_air_date), 'PP'),
-            title: m.name
+            title: m.name,
+            mediaType: 'series'
         }
         })
     )

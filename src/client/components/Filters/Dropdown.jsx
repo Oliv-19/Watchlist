@@ -60,7 +60,7 @@ const Option = ({option, filters, setFilters, title})=> {
         <div className="h-fit py-1 w-full cursor-pointer px-5 hover:bg-(--color-focus)">
             <label className="flex w-full h-full justify-start gap-2 items-center
                 cursor-pointer relative">
-                    {title == 'Order' ? <>
+                    {(title == 'Order'|| title == 'Type') ? <>
                         <Radio option={option} checked={checkedRadio} setChecked={setCheckedRadio} 
                             setFilters={setFilters} />
                     </> : <>
@@ -138,7 +138,7 @@ const DropdownBtn = ({onClick, title, disabled, selectedFilters}) => {
             justify-center gap-1.5 mx-2 cursor-pointer font-medium">
             <Icon title={title} style={'w-4 fill-(--color-text)'}/>
             
-            <span className={`${(title != 'Order' && selectedFilters > 0) ? 'flex' : 'hidden'} 
+            <span className={`${((title != 'Order' && title != 'Type' )&& selectedFilters > 0) ? 'flex' : 'hidden'} 
                 bg-purple-500/75 w-4 h-5 flex items-center justify-center rounded-4xl text-[0.9rem]`}>
                 {selectedFilters}
             </span>

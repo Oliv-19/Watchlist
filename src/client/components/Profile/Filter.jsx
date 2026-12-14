@@ -4,7 +4,8 @@ import { CountryFilter } from "../Filters/CountryFilter"
 import { GenreFilter } from "../Filters/GenreFilter"
 export const Filter = ()=> {
     const {filtersStatus, setFiltersStatus, setFiltersGenre, setFiltersCountry, filtersOrder, setFiltersOrder, 
-        changeOrder, order, statusOptions, orderOptions, clearFilters, filtersGenre, filtersCountry} = useProfileData()
+        changeOrder, order, statusOptions, orderOptions, clearFilters, filtersGenre, filtersCountry,
+        mediaType, setMediaType, mediaTypeOptions} = useProfileData()
     const filter = (setter, filters, type) =>{
         if(type == 'country'){
             setFiltersCountry(filters)
@@ -23,9 +24,12 @@ export const Filter = ()=> {
                 <GenreFilter onSelect={filter} initFilters={filtersGenre} />
                 <Dropdown options={statusOptions} title={'Status'}
                     filters={filtersStatus} setFilters={setFiltersStatus} />
+                <Dropdown options={mediaTypeOptions} title={'Type'}
+                filters={mediaType} setFilters={setMediaType} />
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
                     filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />
+                    
                 <button onClick={clearFilters} className="text-white font-medium bg-purple-500/40 py-1 px-2 rounded-xl">
                     Clear all
                 </button>

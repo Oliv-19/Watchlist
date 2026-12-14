@@ -22,15 +22,18 @@ genresApi.get('/api/genre', async(c) => {
         if (!result || result.length == 0){
             console.log('fetch');
             
-            const response = await fetch('https://api.themoviedb.org/3/genre/tv/list?language=en', options);
-            const {genres} = await response.json()
+            const responseTV = await fetch('https://api.themoviedb.org/3/genre/tv/list?language=en', options);
+            const genresTV = await responseTV.json()
+            const responseMovies = await fetch('https://api.themoviedb.org/3/genre/movie/list?language=en', options);
+            const genresMovies = await responseMovies.json()
             
             await db.batch([
-                db.insert(schema.genres).values(genres).onConflictDoNothing(),
+                db.insert(schema.genres).values(genresTV.genres).onConflictDoNothing(),
+                db.insert(schema.genres).values(genresMovies.genres).onConflictDoNothing(),
 
             ])
             
-            return c.json(genres, 201)
+            return c.json([...genresTV.genres, ...genresMovies.genres], 201)
         }
         return c.json(result, 200)
 
@@ -47,7 +50,7 @@ genresApi.get('/api/genre/:id', async(c)=> {
     
     try{
         const result = await db.select()
-        .from(genres)
+        .from(schema.genres)
         .where(eq(genres.id), Number(id))
         .limit(1)
         return c.json(result);
@@ -60,7 +63,7 @@ genresApi.delete('/api/genre', async(c) => {
     const db = drizzle(c.env.DB)
     try{
         const deletedMedia = await db
-        .delete(genres)
+        .delete(schema.genres)
         .returning();
         return c.json({success:true}, 200)
     } catch (error){

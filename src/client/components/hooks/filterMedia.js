@@ -7,8 +7,10 @@ export const useFilterMedia = (initialData = []) => {
     const [filtersStatus, setFiltersStatus] = useState(JSON.parse(sessionStorage.getItem('filters_status')) || [])
     const [filtersCountry, setFiltersCountry] = useState(JSON.parse(sessionStorage.getItem('filters_country') )|| [])
     const [filtersOrder, setFiltersOrder] = useState(JSON.parse(sessionStorage.getItem('filters_order') )|| ['added'])
+    const [mediaType, setMediaType] = useState(JSON.parse(sessionStorage.getItem('media_type') )||['all'])
     const [order, setOrder] = useState('desc')
     const statusOptions = ['watchlist', 'finished', 'dropped']
+    const mediaTypeOptions = ['all', 'series', 'movies']
     const orderOptions = ['a-z', 'release date', 'audience rating', 'rating', 'added']
     const changeOrder = (o)=>{
         if(o == 'asc' || o == 'desc'){
@@ -19,6 +21,7 @@ export const useFilterMedia = (initialData = []) => {
         setFiltersCountry([])
         setFiltersGenre([])
         setFiltersOrder(['added'])
+        setMediaType(['all'])
         setFiltersStatus([])
     }
     useEffect(()=> {
@@ -33,6 +36,9 @@ export const useFilterMedia = (initialData = []) => {
     useEffect(()=> {
         filtersStatus && sessionStorage.setItem('filters_status', JSON.stringify(filtersStatus))
     }, [filtersStatus])
+    useEffect(()=> {
+        mediaType && sessionStorage.setItem('media_type', JSON.stringify(mediaType))
+    }, [mediaType])
     
     const filteredMedia = useMemo(() => {
         if(!initialData){
@@ -49,6 +55,13 @@ export const useFilterMedia = (initialData = []) => {
         if(filtersCountry.length > 0){
             result = result.filter(media => filtersCountry.includes(media.media.originCountry)) 
             
+        }
+        if(mediaType[0] == 'all'){
+            result = initialData
+        }else if (mediaType[0] == 'series'){
+            result = result.filter(media => media.media.mediaType == 'series')
+        }else if (mediaType[0] == 'movies'){
+            result = result.filter(media => media.media.mediaType == 'movie')
         }
         if(filtersOrder[0]){
             result.sort((a,b)=> {
@@ -86,7 +99,7 @@ export const useFilterMedia = (initialData = []) => {
     
         }
         return result
-    }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder])
+    }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder, mediaType])
     
     return {
         media: filteredMedia,
@@ -98,9 +111,12 @@ export const useFilterMedia = (initialData = []) => {
         setFiltersStatus,
         setFiltersCountry,
         setFiltersOrder,
+        setMediaType,
         changeOrder,
         order,
+        mediaType,
         statusOptions,
+        mediaTypeOptions,
         orderOptions,
         clearFilters
     }
