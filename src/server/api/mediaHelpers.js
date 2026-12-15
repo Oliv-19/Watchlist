@@ -81,7 +81,8 @@ export const dbFormatedResponse = async (id, options, data, mediaType=null) => {
             similar: similarMedia?.results.map((s) => ({
                 id: s.id,
                 title: s.name,
-                posterPath: s.poster_path
+                posterPath: s.poster_path,
+                mediaType: data.mediaType
             })),
             userInfo :  {
                 saved: data.userMedia[0]? true: false,
@@ -108,7 +109,8 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
         similar: similarMedia.results.map((s) => ({
             id: s.id,
             title: s.name,
-            posterPath: s.poster_path
+            posterPath: s.poster_path,
+            mediaType: data.mediaType
         })),
         userInfo :  {
             saved: false
@@ -118,6 +120,7 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
         peopleMedia: undefined,
         characters: undefined
     }
+    
     return response
 }
 

@@ -47,6 +47,7 @@ export const RightInfo = () => {
     const max =times ? Math.max(...times) : null
     const release = data.releaseDate? format(parseISO(data.releaseDate), 'PP'): '?'
     const finished = data.finishedDate? format(parseISO(data.finishedDate), 'PP'): '?'
+    const runtime = data.runtime? `${Math.floor(data.runtime/ 60)}h ${String(data.runtime % 60).padStart(2, '0')}m`  : null
     const add = async() => {
         try{
             await saveUserMedia(data.id)
@@ -55,6 +56,43 @@ export const RightInfo = () => {
             console.error("Couldn't save media");
             
         }
+    }
+    if(data.mediaType == 'movie'){
+        return (
+            <div className="w-full sm:w-70 flex flex-col justify-center text-(--color-text)">
+            <div className="w-full h-20 flex items-center justify-center">
+                {user && 
+                    <button className="h-full cursor-pointer" onClick={add}>
+                        <Icon title={'add'} style={`stroke-3 stroke-(--color-text)
+                        hover:fill-(--color-text) focus:fill-(--color-text)
+                        w-8 ${!saved ? 
+                            'fill-transparent': 
+                            'fill-(--color-text)'} `} />
+                    </button>
+                }
+            </div>
+            <div className="text-(--color-text) p-8 sm:p-0 w-full text-center flex flex-row flex-wrap 
+                sm:flex-col gap-4 text-[1rem] justify-center sm:items-start ">
+               
+                <Details title='rating' info={`${data.rating && data.rating.toFixed(1)}`}/>
+                <Details title={'Countries'} info={data.originCountry}/>
+
+                {(data?.runtime && data.runtime > 0) && <Details title='episodes' info={`${runtime}`}/>}
+                
+                {data.genres?.map((g) => <Details key={g} title='Genres' info={g}/>)}
+                <Details title='calendar' info={release}/> 
+                {data.status && 
+                <div className="w-full flex items-center justify-center">
+                    <div className="gap-1.5  text-(--color-bg) bg-(--color-bg-light)
+                    p-3 rounded-xl font-bold min:w-35 tracking-wide">
+                        {data.status}
+                    </div>
+
+                </div>
+                }
+            </div>
+        </div>
+        )
     }
     
     return(

@@ -14,7 +14,7 @@ function Card({data}) {
   const saved = searchUserMedia(`${data.id}_series`)
   
   return (
-    <Link to={`/media/${data.mediaType}/${data.id}`}>
+    <Link to={`/media/${data.mediaType || 'series'}/${data.id}`}>
       <div title={data.name} className="h-60 sm:h-87.5 relative w-35 sm:w-50 flex justify-between items-center flex-col hover:scale-[1.1] transition-transform duration-300">
           {saved && 
             <div className={`absolute left-0 bg-(--color-bg-2)/80 flex items-center justify-center w-10 sm:w-13 
