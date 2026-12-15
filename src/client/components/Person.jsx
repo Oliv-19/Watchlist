@@ -2,9 +2,12 @@ import { useParams } from "react-router-dom"
 import { format, parseISO } from "date-fns"
 import Card from "./Card"
 import { useData } from "./hooks"
-import { PersonLoading } from "./Loading"
+import { LoadingSearchResults, PersonLoading } from "./Loading"
 import { useFilterMedia } from "./hooks/filterMedia"
 import { Dropdown } from "./Filters/Dropdown"
+import { Pagination } from "./Pagination"
+import { useState } from "react"
+import { useEffect } from "react"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
@@ -58,10 +61,13 @@ function BasicInfo({data}){
 }
 
 function Filmography({data}){
-    console.log(data);
-    
-    if(!data) return <div className=""></div>
+    const [pageNum, setPageNum] = useState(1)
+    if(!data) return <LoadingSearchResults/>
     const seen = new Set()
+    if(data.length > 20 ){
+        console.log(data.length);
+        
+    }
     const mediaObj = data.filter((m) => {
         const isDuplicate = seen.has(m.id)
         seen.add(m.id)
@@ -81,6 +87,8 @@ function Filmography({data}){
     )
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj)
     const orderOptions = ['a-z', 'release date', 'audience rating']
+    const totalPages = Math.ceil((media?.length || 0) / 20)
+    const paginatedMedia = media.slice((pageNum - 1)* 20, pageNum * 20)
     
     return (
         <div className="w-full flex flex-col justify-center items-center mt-5">
@@ -88,12 +96,15 @@ function Filmography({data}){
                     filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />
             <div className="w-fit md:w-290 flex flex-row flex-wrap justify-center md:justify-start gap-5 sm:gap-8 px-2.5 py-10">
-                {media?.map((serie)=> {
+                {paginatedMedia?.map((serie)=> {
                     const string = serie.media.character
                     if(!string.includes('Self'))
                         return <Card key={serie.media.id+serie.media.title} data={serie.media}/> 
                     }
                 )}
+            </div>
+            <div className="p-6">
+                <Pagination actualPage={pageNum} setPageNum={setPageNum} length={totalPages}/>
             </div>
         </div>
     )
