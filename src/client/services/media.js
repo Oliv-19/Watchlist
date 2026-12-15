@@ -33,9 +33,9 @@ export const getAiringToday = async () => {
   }
 }
 
-export const search = async(query, page) => {
+export const search = async(query, page, mediaType) => {
   try{
-    const search = await fetch(`/api/search/${query}/${page}`)
+    const search = await fetch(`/api/search/${mediaType}/${query}/${page}`)
     const data = await search.json()
     
     return data

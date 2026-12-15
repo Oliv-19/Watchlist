@@ -11,10 +11,12 @@ function Card({data}) {
   `${IMAGE_BASE_URL}${POSTER_SIZE}${poster}`
   const {searchUserMedia}= useDataInfo()
   
-  const saved = searchUserMedia(`${data.id}_series`)
+  const saved = searchUserMedia(`${data.id}_${data.mediaType}`)
   
+  const linkTo = data.mediaType == 'person' ? `/actor/${data.id}` 
+    : `/media/${data.mediaType || 'series'}/${data.id}`
   return (
-    <Link to={`/media/${data.mediaType || 'series'}/${data.id}`}>
+    <Link to={linkTo}>
       <div title={data.name} className="h-60 sm:h-87.5 relative w-35 sm:w-50 flex justify-between items-center flex-col hover:scale-[1.1] transition-transform duration-300">
           {saved && 
             <div className={`absolute left-0 bg-(--color-bg-2)/80 flex items-center justify-center w-10 sm:w-13 

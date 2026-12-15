@@ -27,7 +27,7 @@ export const useData = (payload)=>{
                             response = await getPerson(id)
                             break
                         case 'search':
-                            response = await search(query, page)
+                            response = await search(query, page, mediaType)
                             break
                         case 'discoverSeries':
                             response = await discoverSeries(filters, page)

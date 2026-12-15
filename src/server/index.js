@@ -15,10 +15,10 @@ app.route('/', peopleApi)
 app.route('/', todayApi)
 app.route('/', userApi)
 
-app.get('/api/search/:query/:page', async(c)=> {
+app.get('/api/search/:mediaType/:query/:page', async(c)=> {
     const query = c.req.param('query')
     const page = c.req.param('page')
-    console.log(query);
+    const mediaType = c.req.param('mediaType')
     
     const options = {
         method: 'GET',
@@ -28,10 +28,10 @@ app.get('/api/search/:query/:page', async(c)=> {
         }
     }
     try{
-        const result = await searchMedia(query, page, options)
+        const result = await searchMedia(query, page, options, mediaType)
         return c.json(result, 200)
     } catch (error){
-        console.error(error.cause);
+        console.error(error);
         return c.json({success:false}, 400)
     }
 })

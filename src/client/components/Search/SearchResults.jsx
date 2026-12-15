@@ -5,26 +5,39 @@ import { useState } from "react";
 import { Pagination } from "../Pagination";
 import { LoadingSearchResults } from "../Loading";
 import Series from "./Series";
+import { Dropdown } from "../Filters/Dropdown";
+import { useFilterMedia } from "../hooks/filterMedia";
+import { useEffect } from "react";
 
 function SearchResults({type}) {
     const {query} = useParams()
     const [pageNum, setPageNum] = useState(1)
+    const [mediaType, setMediaType] = useState(JSON.parse(sessionStorage.getItem('media_type_search') )||['all'])
+    const {mediaTypeOptions} = useFilterMedia()
     const [filters, setFilters] = useState({sortBy: 'vote_count.desc', genres: '', country: ''})
-    const series = type == 'search' ? useData({type: type, query, page: pageNum}) 
+    const series = type == 'search' ? useData({type: type, query, page: pageNum, mediaType}) 
     : (type == 'series' ? useData({type: 'discoverSeries', filters, page: pageNum})
     : (type == 'movies' && useData({type: 'discoverMovies', filters, page: pageNum})))
-    
+    useEffect(()=> {
+        mediaType && sessionStorage.setItem('media_type_search', JSON.stringify(mediaType))
+    }, [mediaType])
     if(series == null){
         return <LoadingSearchResults />
     }
+    const totalResults = (series.totalPages || series.total_pages) == 1 ? 
+        `${series.data.length} ${(series.data.length > 1)? 'results' : 'result'}` 
+        : ((series.totalPages || series.total_pages) > 0 ? 
+        `${(series.totalPages || series.total_pages)} pages`
+        :'No media found')
     
     return (
         <div className="flex flex-col min-h-fit h-full items-center bg-(--color-bg-2) py-5">
             {type == 'search' ? (
                 <>
+                    <Dropdown options={[...mediaTypeOptions, 'person']} title={'Type'}
+                        filters={mediaType} setFilters={setMediaType} />
                     <div className="h-fit text-white/70 text-[0.93rem] font-medium">
-                        {series.totalPages || series.total_pages > 0 ? `${series.totalPages || series.total_pages}  ${series.totalPages || series.total_pages > 1 ? 'results' : 'result'}` 
-                            : 'No media found'}
+                        {totalResults}
                     </div>
                     <div className="w-full min-h-130 h-fit flex flex-row flex-wrap justify-evenly gap-5 p-2.5">
                     {series?.data?.map((serie) => <Card data={serie} key={serie.id}></Card>)}

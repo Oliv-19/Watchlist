@@ -145,20 +145,34 @@ export const updateMedia = (data) => {
     }
 }
 
-export const searchMedia= async(query, page, options)=> {
-    const result = await fetch(`https://api.themoviedb.org/3/search/multi?query=${query}&include_adult=false&language=en-US&page=${page}`, options)
-    const data = await result.json()
-    const search = {
-        data: data.results.map((item)=> ({
-                id: item.id,
-                name : item.name,
-                posterPath : item.poster_path,
-                mediaType: item.media_type == 'tv' ? 'series' : item.media_type 
-            })),
-        totalPages:data.total_pages
+export const searchMedia= async(query, page, options, mediaType)=> {
+    const searchType = mediaType == 'all'? 'multi'
+    : (mediaType == 'series' ? 'tv'
+        : (mediaType == 'movies' ? 'movie' 
+            : (mediaType == 'person' ? 'person' : null)))
+    if(searchType) {
+        const url = `https://api.themoviedb.org/3/search/${searchType}?query=${query}&include_adult=false&language=en-US&page=${page}`
+        const result = await fetch(url, options)
+        const data = await result.json()
+        
+        if(data){
+            const search = {
+                data: data.results?.map((item)=> ({
+                        id: item.id,
+                        name : item.name,
+                        posterPath : item.poster_path || item.profile_path,
+                        mediaType: mediaType == 'all' 
+                            ? (item.media_type == 'tv' ? 'series' : item.media_type ) 
+                            : (mediaType == 'movies' ? 'movie': mediaType)
+                    })),
+                totalPages:data.total_pages
+            }
+            
+            return search
+        }
+        return {}
     }
-    
-    return search
+    return {}
 }
 
 export const discoverMedia= async(type= 'series',options, filters = {})=> {

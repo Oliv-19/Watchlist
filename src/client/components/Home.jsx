@@ -61,7 +61,6 @@ function Slider({airingToday}){
 function Home() {
   const data = useData({type:'onAir'})
   const {onAir, airingToday} = {...data}
-  console.log(data);
   
   if(onAir == null || airingToday == null){
       return <div>
