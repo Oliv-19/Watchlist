@@ -2,11 +2,11 @@ import { useEffect } from "react"
 import { useMemo } from "react"
 import { useState } from "react"
 
-export const useFilterMedia = (initialData = []) => {
+export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
     const [filtersGenre, setFiltersGenre] = useState(JSON.parse(sessionStorage.getItem('filters_genre')) || [])
     const [filtersStatus, setFiltersStatus] = useState(JSON.parse(sessionStorage.getItem('filters_status')) || [])
     const [filtersCountry, setFiltersCountry] = useState(JSON.parse(sessionStorage.getItem('filters_country') )|| [])
-    const [filtersOrder, setFiltersOrder] = useState(JSON.parse(sessionStorage.getItem('filters_order') )|| ['added'])
+    const [filtersOrder, setFiltersOrder] = useState(JSON.parse(sessionStorage.getItem('filters_order') )|| defaultOrder)
     const [mediaType, setMediaType] = useState(JSON.parse(sessionStorage.getItem('media_type') )||['all'])
     const [order, setOrder] = useState('desc')
     const statusOptions = ['watchlist', 'finished', 'dropped']
@@ -20,7 +20,7 @@ export const useFilterMedia = (initialData = []) => {
     const clearFilters = () => {
         setFiltersCountry([])
         setFiltersGenre([])
-        setFiltersOrder(['added'])
+        setFiltersOrder(defaultOrder)
         setMediaType(['all'])
         setFiltersStatus([])
     }
@@ -39,15 +39,12 @@ export const useFilterMedia = (initialData = []) => {
     useEffect(()=> {
         mediaType && sessionStorage.setItem('media_type', JSON.stringify(mediaType))
     }, [mediaType])
-    console.log('init ',initialData);
     
     const filteredMedia = useMemo(() => {
         if(!initialData){
-            console.log('No initial data');
             return []
         } 
         let result = [...initialData]
-        console.log(result);
         
         if(filtersStatus.length > 0){
             result = result.filter(media => filtersStatus.includes(media.status))
@@ -103,6 +100,7 @@ export const useFilterMedia = (initialData = []) => {
         }
         return result
     }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder, mediaType])
+    console.log(filteredMedia);
     
     return {
         media: filteredMedia,
