@@ -66,7 +66,6 @@ function BasicInfo({data}){
 
 function Filmography({data}){
     const [pageNum, setPageNum] = useState(1)
-    console.log(data);
     
     if(!data) return <LoadingSearchResults/>
     const seen = new Set()
@@ -88,7 +87,6 @@ function Filmography({data}){
         }
         })
     )
-    console.log(mediaObj);
     
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj)
     const orderOptions = ['a-z', 'release date', 'audience rating']

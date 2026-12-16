@@ -39,13 +39,16 @@ export const useFilterMedia = (initialData = []) => {
     useEffect(()=> {
         mediaType && sessionStorage.setItem('media_type', JSON.stringify(mediaType))
     }, [mediaType])
+    console.log('init ',initialData);
     
     const filteredMedia = useMemo(() => {
         if(!initialData){
+            console.log('No initial data');
             return []
         } 
         let result = [...initialData]
-
+        console.log(result);
+        
         if(filtersStatus.length > 0){
             result = result.filter(media => filtersStatus.includes(media.status))
         }
