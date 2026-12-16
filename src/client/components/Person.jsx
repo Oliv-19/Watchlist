@@ -23,20 +23,18 @@ function Detail({title, info}){
 function Biography({data}){
     return (
         <div className=" flex flex-col justify-center gap-8 ">
-            {data.biography && <>
-                <div className=" sm:w-200 h-fit sm:max-h-70 bg-(--color-text-bg) mx-5 sm:mt-10  sm:mx-0 p-4 sm:p-8 rounded-xl">
-                    <div className="w-full h-full max-h-90 text-[1rem] sm:text-[1.1rem] overflow-y-auto
-                    [&::-webkit-scrollbar]:w-2
-                    [&::-webkit-scrollbar-track]:rounded-full
-                    [&::-webkit-scrollbar-thumb]:rounded-full
-                    dark:[&::-webkit-scrollbar-track]:bg-neutral-700
-                    dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
-                        <p>{data.biography}</p>
-                    </div>
+            <div className=" sm:w-225 h-fit sm:h-90 sm:max-h-70 bg-(--color-text-bg) mx-5 sm:mt-10  sm:mx-0 p-4 
+                sm:p-8 rounded-xl">
+                <div className="w-full h-full max-h-90 text-[1rem] sm:text-[1.1rem] overflow-y-auto pr-2
+                [&::-webkit-scrollbar]:w-2
+                [&::-webkit-scrollbar-track]:rounded-full
+                [&::-webkit-scrollbar-thumb]:rounded-full
+                dark:[&::-webkit-scrollbar-track]:bg-neutral-700
+                dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
+                    <p>{data.biography && data.biography}</p>
                 </div>
-            </> 
-            }
-            <div className={`w-full flex flex-col ${!data.biography ? 'sm:flex-col' : 'sm:flex-row'} justify-center px-5 gap-3 `}>
+            </div>
+            <div className={`w-full flex flex-col sm:flex-row justify-center px-5 gap-3 `}>
                 <Detail title='Known for' info={data.knownFor && data.knownFor} />
                 <Detail title='Birthplace' info={data.birthplace && data.birthplace} />
                 <Detail title='Birthday' info={data.birthday && format(parseISO(data.birthday), 'PP')} />
@@ -90,7 +88,6 @@ function Filmography({data}){
     
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj, 'a-z')
     const orderOptions = ['a-z', 'release date', 'audience rating']
-    console.log(media);
     
     if(!media || media.length == 0) return (
         <div className="w-full h-fit p-20 flex flex-col justify-center items-center my-2">
@@ -102,7 +99,6 @@ function Filmography({data}){
     )
     const totalPages = Math.ceil((media?.length || 0) / 20)
     const paginatedMedia = media.slice((pageNum - 1)* 20, pageNum * 20)
-    console.log(paginatedMedia);
     
     return (
         <div className="w-full flex flex-col justify-center items-center mt-2">
@@ -140,7 +136,7 @@ function Person() {
     return (
         <>
             <div className="w-full h-fit bg-(--color-bg) text-(--color-text) ">
-                <div className={` h-fit sm:flex ${!data.biography && 'justify-center'}   gap-5  py-10`}>
+                <div className={` h-fit sm:flex sm:justify-center  gap-5  py-10`}>
                     <BasicInfo data={data}/>
                     <Biography data={data}/>
                 </div>

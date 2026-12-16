@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { useMemo } from "react"
 import { useState } from "react"
+import { useLocation } from "react-router-dom"
 
 export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
     const [filtersGenre, setFiltersGenre] = useState(JSON.parse(sessionStorage.getItem('filters_genre')) || [])
@@ -39,29 +40,30 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
     useEffect(()=> {
         mediaType && sessionStorage.setItem('media_type', JSON.stringify(mediaType))
     }, [mediaType])
-    
+    const location = useLocation()
     const filteredMedia = useMemo(() => {
         if(!initialData){
             return []
         } 
         let result = [...initialData]
-        
-        if(filtersStatus.length > 0){
-            result = result.filter(media => filtersStatus.includes(media.status))
-        }
-        if(filtersGenre.length > 0){
-            result = result.filter(media => filtersGenre.every((g => media.media.genres.includes(g)) )) 
-        }
-        if(filtersCountry.length > 0){
-            result = result.filter(media => filtersCountry.includes(media.media.originCountry)) 
-            
-        }
-        if(mediaType[0] == 'all'){
-            result = initialData
-        }else if (mediaType[0] == 'series'){
-            result = result.filter(media => media.media.mediaType == 'series')
-        }else if (mediaType[0] == 'movies'){
-            result = result.filter(media => media.media.mediaType == 'movie')
+        if(location.pathname == '/profile'){
+            if(filtersStatus.length > 0){
+                result = result.filter(media => filtersStatus.includes(media.status))
+            }
+            if(filtersGenre.length > 0){
+                result = result.filter(media => filtersGenre.every((g => media.media.genres.includes(g)) )) 
+            }
+            if(filtersCountry.length > 0){
+                result = result.filter(media => filtersCountry.includes(media.media.originCountry)) 
+                
+            }
+            if(mediaType[0] == 'all'){
+                result = initialData
+            }else if (mediaType[0] == 'series'){
+                result = result.filter(media => media.media.mediaType == 'series')
+            }else if (mediaType[0] == 'movies'){
+                result = result.filter(media => media.media.mediaType == 'movie')
+            }
         }
         if(filtersOrder[0]){
             result.sort((a,b)=> {
@@ -98,11 +100,9 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
             })
     
         }
-        console.log('before memo ', result);
         
         return result
     }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder, mediaType])
-    console.log('after memo ',filteredMedia);
     
     return {
         media: filteredMedia,
