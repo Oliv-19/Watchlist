@@ -18,11 +18,15 @@ export const getPerson = async(id, options) => {
 }
 
 export const responseFormat = async (data, id, options) => {
-    const personMedia = await fetch(`https://api.themoviedb.org/3/person/${id}/tv_credits`, options)
-    const res = await personMedia.json()
+    const personSeries = await fetch(`https://api.themoviedb.org/3/person/${id}/tv_credits`, options)
+    const personMovies = await fetch(`https://api.themoviedb.org/3/person/${id}/movie_credits`, options)
+    const resSeries = await personSeries.json()
+    const resMovies = await personMovies.json()
+    
     return {
         ...data,
-        media: res.cast,
+        media: resSeries.cast,
+        movies: resMovies.cast,
         createdAt: undefined,
         updatedAt: undefined,
     }

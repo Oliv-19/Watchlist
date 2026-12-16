@@ -20,17 +20,19 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
         e.preventDefault()
         const form = new FormData(e.target)
         const page =form.get('page')
-        page <= length ? changePage(page) : null
+        page <= length ? changePage(page, true) : null
     }
-    const changePage = (dir) => {
-        if(dir == 'prev'){
+    const changePage = (dir, isInput = false) => {
+        if(dir == 'prev' && actualPage > 1 ){
             setPageNum((prev)=> prev-1)
-        }else if( dir == 'next'){
+            window.scrollTo({top: 0, behavior:'smooth'})
+        }else if( dir == 'next' && actualPage < length){
             setPageNum((prev)=> prev+1)
-        }else {
+            window.scrollTo({top: 0, behavior:'smooth'})
+        }else if (isInput) {
             setPageNum(dir)
+            window.scrollTo({top: 0, behavior:'smooth'})
         }
-        window.scrollTo({top: 0, behavior:'smooth'})
     }
     return (
         <form id="page" className="flex justify-center text-(--color-text)" role="group" onSubmit={inputChangePage}>

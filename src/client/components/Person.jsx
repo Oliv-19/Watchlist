@@ -64,14 +64,11 @@ function Filmography({data}){
     const [pageNum, setPageNum] = useState(1)
     if(!data) return <LoadingSearchResults/>
     const seen = new Set()
-    if(data.length > 20 ){
-        console.log(data.length);
-        
-    }
     const mediaObj = data.filter((m) => {
         const isDuplicate = seen.has(m.id)
         seen.add(m.id)
-        return !isDuplicate
+        const string = m.character
+        return !isDuplicate && !string.includes('Self')
     })
     .map((m) => ({
         media: {
@@ -80,27 +77,33 @@ function Filmography({data}){
             posterPath: m.poster_path,
             character : m.character,
             releaseDate: m.first_air_date && format(parseISO(m.first_air_date), 'PP'),
-            title: m.name,
+            title: m.name || m.title,
             mediaType: 'series'
         }
         })
     )
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj)
     const orderOptions = ['a-z', 'release date', 'audience rating']
+    if(!media || media.length == 0) return (
+        <div className="w-full h-fit p-20 flex flex-col justify-center items-center my-2">
+            <div className="h-fit text-white/70 text-[0.93rem] font-medium">
+                No media found
+            </div>
+
+        </div>
+    )
     const totalPages = Math.ceil((media?.length || 0) / 20)
     const paginatedMedia = media.slice((pageNum - 1)* 20, pageNum * 20)
     
     return (
-        <div className="w-full flex flex-col justify-center items-center mt-5">
+        <div className="w-full flex flex-col justify-center items-center mt-2">
                 <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
                     filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
                     />
-            <div className="w-fit md:w-290 flex flex-row flex-wrap justify-center md:justify-start gap-5 sm:gap-8 px-2.5 py-10">
-                {paginatedMedia?.map((serie)=> {
-                    const string = serie.media.character
-                    if(!string.includes('Self'))
-                        return <Card key={serie.media.id+serie.media.title} data={serie.media}/> 
-                    }
+            <div className="w-fit md:w-290 flex flex-row flex-wrap justify-center md:justify-start gap-5
+                 sm:gap-8 px-2.5 py-3 md:py-10">
+                {paginatedMedia?.map((m)=> 
+                    <Card key={m.media.id+m.media.title} data={m.media}/>  
                 )}
             </div>
             <div className="p-6">
@@ -112,10 +115,18 @@ function Filmography({data}){
 
 function Person() {
     const {id} = useParams()
+    const [block, setBlock] = useState('TV')
     const data = useData({type: 'person', id})
     
     if(data == null){
         return <PersonLoading/>
+    }
+    const blocks = {
+        TV: <Filmography data={data.media} />,
+        Movies: <Filmography data={data.movies} />,
+    }
+    const changeBlock = (e)=> {
+        block != e.target.name && setBlock(e.target.name)
     }
     return (
         <>
@@ -124,8 +135,18 @@ function Person() {
                     <BasicInfo data={data}/>
                     <Biography data={data}/>
                 </div>
-                <div className="bg-indigo-300 w-[93%] m-auto h-0.5"></div>
-                <Filmography data={data.media}/>
+                <div className="bg-indigo-300 w-[93%] m-auto h-0.5"/>
+                <nav className="text-center flex justify-evenly gap-3 pt-5">
+                    {Object.keys(blocks).map((key)=> 
+                        <button key={key} name={key} onClick={changeBlock}  
+                            className={`${block == key && 'underline'} text-(--color-text) 
+                                cursor-pointer hover:text-gray-400 font-bold text-center 
+                                text-[1rem] sm:text-2xl`}>
+                            {key}
+                        </button>
+                    )}
+                </nav>
+                {blocks[block]}
             </div>
             
         </>
