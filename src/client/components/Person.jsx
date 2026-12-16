@@ -88,7 +88,7 @@ function Filmography({data}){
         })
     )
     
-    const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj, 'release date')
+    const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj, 'a-z')
     const orderOptions = ['a-z', 'release date', 'audience rating']
     console.log(media);
     

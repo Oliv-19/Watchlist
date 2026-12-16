@@ -98,9 +98,11 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
             })
     
         }
+        console.log('before memo ', result);
+        
         return result
     }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder, mediaType])
-    console.log(filteredMedia);
+    console.log('after memo ',filteredMedia);
     
     return {
         media: filteredMedia,
