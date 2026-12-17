@@ -1,9 +1,5 @@
-import { Link, useParams } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import { Icon } from "../Icons"
-import { useState } from "react"
-import Card from "../Card"
-import { getMedia } from "../../services/media"
-import { useEffect } from "react"
 import { useData } from "../hooks"
 import { LeftInfo, RightInfo } from "./MediaInfo"
 import { MediaNav } from "./MediaNav"
@@ -65,7 +61,7 @@ function Content(){
 
 function Media() {
     const {id, type} = useParams()
-    const data = useData({type: 'media', id, mediaType: type})
+    const data = (id && (type == 'series' || type == 'movie')) ? useData({type: 'media', id, mediaType: type}) : null
     
     return (
         <MediaProvider data={data}>

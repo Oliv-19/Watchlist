@@ -159,7 +159,7 @@ export const searchMedia= async(query, page, options, mediaType)=> {
             const search = {
                 data: data.results?.map((item)=> ({
                         id: item.id,
-                        name : item.name,
+                        name : item.name || item.title,
                         posterPath : item.poster_path || item.profile_path,
                         mediaType: mediaType == 'all' 
                             ? (item.media_type == 'tv' ? 'series' : item.media_type ) 

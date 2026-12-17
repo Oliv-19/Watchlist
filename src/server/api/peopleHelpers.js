@@ -1,6 +1,6 @@
 
 export const getPerson = async(id, options) => {
-    const person = await fetch(`https://api.themoviedb.org/3/person/${id}?language=en-US&append_to_response=tv_credits`, options) 
+    const person = await fetch(`https://api.themoviedb.org/3/person/${id}?language=en-US&append_to_response=movie_credits%2Ctv_credits`, options) 
     const data = await person.json()
     const updates = {
         id: data.id,
@@ -13,6 +13,7 @@ export const getPerson = async(id, options) => {
         birthday: data.birthday,
         birthplace: data.place_of_birth,
         media: data.tv_credits.cast,
+        movies: data.movie_credits.cast
     } 
     return updates
 }

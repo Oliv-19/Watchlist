@@ -7,13 +7,12 @@ import { useFilterMedia } from "./hooks/filterMedia"
 import { Dropdown } from "./Filters/Dropdown"
 import { Pagination } from "./Pagination"
 import { useState } from "react"
-import { useEffect } from "react"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
 function Detail({title, info}){
     return (
-        <div className="bg-(--color-text-bg) p-2 rounded-xl w-full sm:w-50">
+        <div className="bg-(--color-text-bg) p-2 rounded-xl w-full">
             <h1 className="text-[1rem] font-medium border-b-2 border-b-indigo-300">{title}</h1>
             <p className="text-[0.9rem] ">{info}</p>
         </div>
@@ -22,19 +21,24 @@ function Detail({title, info}){
 
 function Biography({data}){
     return (
-        <div className=" flex flex-col justify-center gap-8 ">
-            <div className=" sm:w-225 h-fit sm:h-90 sm:max-h-70 bg-(--color-text-bg) mx-5 sm:mt-10  sm:mx-0 p-4 
-                sm:p-8 rounded-xl">
-                <div className="w-full h-full max-h-90 text-[1rem] sm:text-[1.1rem] overflow-y-auto pr-2
-                [&::-webkit-scrollbar]:w-2
-                [&::-webkit-scrollbar-track]:rounded-full
-                [&::-webkit-scrollbar-thumb]:rounded-full
-                dark:[&::-webkit-scrollbar-track]:bg-neutral-700
-                dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
-                    <p>{data.biography && data.biography}</p>
+        <div className=" w-full flex flex-col justify-center items-center gap-5  h-fit py-5 px-5">
+            <h1 className="hidden sm:block text-3xl underline underline-offset-5 decoration-indigo-300 text-start w-full px-3">
+                {data.name && data.name}
+            </h1>
+            {data.biography &&
+                <div className="w-full h-fit sm:max-h-70 bg-(--color-text-bg) mx-5 sm:mx-0 p-4 
+                    sm:p-8 rounded-xl">
+                    <div className="w-full h-full max-h-90 text-[1rem] sm:text-[1.1rem] overflow-y-auto pr-2
+                    [&::-webkit-scrollbar]:w-2
+                    [&::-webkit-scrollbar-track]:rounded-full
+                    [&::-webkit-scrollbar-thumb]:rounded-full
+                    dark:[&::-webkit-scrollbar-track]:bg-neutral-700
+                    dark:[&::-webkit-scrollbar-thumb]:bg-neutral-400">
+                        <p>{data.biography}</p>
+                    </div>
                 </div>
-            </div>
-            <div className={`w-full flex flex-col sm:flex-row justify-center px-5 gap-3 `}>
+            }
+            <div className={`w-full sm:hidden flex flex-col sm:flex-row justify-center px-5 gap-3 `}>
                 <Detail title='Known for' info={data.knownFor && data.knownFor} />
                 <Detail title='Birthplace' info={data.birthplace && data.birthplace} />
                 <Detail title='Birthday' info={data.birthday && format(parseISO(data.birthday), 'PP')} />
@@ -45,27 +49,31 @@ function Biography({data}){
 function BasicInfo({data}){
     const fullImageUrl = `${IMAGE_BASE_URL}${POSTER_SIZE}${data.profilePath && data.profilePath}`
     return (
-        <div className={`w-full sm:w-100 h-full flex flex-col items-center  justify-center gap-4 
+        <div className={`w-full md:w-50 lg:w-100 h-full flex flex-col items-center  justify-center gap-4 
             py-4 text-center`}> 
-            <img className="h-70 rounded-2xl" src={fullImageUrl} alt={data.name && data.name} />
-            <h1 className="text-2xl underline underline-offset-5 decoration-indigo-300">{data.name && data.name}</h1>
+            <img className="h-70 lg:h-100 rounded-2xl" src={fullImageUrl} alt={data.name && data.name} />
+             <h1 className=" sm:hidden text-3xl underline underline-offset-5 decoration-indigo-300 px-3">
+                {data.name && data.name}
+            </h1>
             {data.alsoKnownAs && data.alsoKnownAs.length >= 1 && (
-                <ul className="bg-(--color-text-bg) p-2 px-4 rounded-xl w-40 text-start">
+                 <div className="bg-(--color-text-bg) p-2 rounded-xl w-fit sm:w-full">
                     <h1 className="text-[1rem] font-medium border-b-2 border-b-indigo-300">Also known as</h1>
-                    {data.alsoKnownAs.map((name)=>
-                        <li key={name} className="text-[0.8rem]">{name}</li>) 
-                    }
-                </ul>
+                    {data.alsoKnownAs.map((name)=> 
+                        <p className="text-[0.9rem] ">{name}</p>
+                    )}
+                </div>
             ) 
             }
+            <div className="w-full hidden sm:flex flex-col justify-center gap-3">
+                <Detail title='Birthday' info={data.birthday && format(parseISO(data.birthday), 'PP')} />
+                <Detail title='Known for' info={data.knownFor && data.knownFor} />
+                <Detail title='Birthplace' info={data.birthplace && data.birthplace} />
+
+            </div>
         </div>
     )
 }
-
-function Filmography({data}){
-    const [pageNum, setPageNum] = useState(1)
-    
-    if(!data) return <LoadingSearchResults/>
+const filterMedia = (data, mediaType) => {
     const seen = new Set()
     const mediaObj = data.filter((m) => {
         const isDuplicate = seen.has(m.id)
@@ -81,32 +89,25 @@ function Filmography({data}){
             character : m.character,
             releaseDate: m.first_air_date && format(parseISO(m.first_air_date), 'PP'),
             title: m.name || m.title,
-            mediaType: 'series'
+            mediaType: mediaType
         }
         })
     )
-    
-    const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(mediaObj, 'a-z')
-    const orderOptions = ['a-z', 'release date', 'audience rating']
-    
-    if(!media || media.length == 0) return (
-        <div className="w-full h-fit p-20 flex flex-col justify-center items-center my-2">
-            <div className="h-fit text-white/70 text-[0.93rem] font-medium">
-                No media found
-            </div>
+    return mediaObj
+}
 
-        </div>
-    )
-    const totalPages = Math.ceil((media?.length || 0) / 20)
-    const paginatedMedia = media.slice((pageNum - 1)* 20, pageNum * 20)
+function Filmography({data}){
+    const [pageNum, setPageNum] = useState(1)
+    
+    if(!data) return <LoadingSearchResults/>
+
+    const totalPages = Math.ceil((data?.length || 0) / 20)
+    const paginatedMedia = data.slice((pageNum - 1)* 20, pageNum * 20)
     
     return (
-        <div className="w-full flex flex-col justify-center items-center mt-2">
-                <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
-                    filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
-                    />
-            <div className="w-fit md:w-290 flex flex-row flex-wrap justify-center md:justify-start gap-5
-                 sm:gap-8 px-2.5 py-3 md:py-10">
+        <div className="w-full flex flex-col justify-center items-center ">
+            <div className="w-fit xl:w-230 flex flex-row flex-wrap justify-center gap-5
+                 sm:gap-8 px-2.5 py-3">
                 {paginatedMedia?.map((m)=> 
                     <Card key={m.media.id+m.media.title} data={m.media}/>  
                 )}
@@ -118,40 +119,78 @@ function Filmography({data}){
     )
 }
 
+
 function Person() {
     const {id} = useParams()
     const [block, setBlock] = useState('TV')
     const data = useData({type: 'person', id})
-    
+    const filteredMedia = (data && data.media )? filterMedia(data?.media, 'series') : null
+    const filteredMovies = (data && data.movies )? filterMedia(data?.movies, 'series') : null
+    const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(block == 'TV'? filteredMedia : filteredMovies , 'a-z')
+    const orderOptions = ['a-z', 'release date', 'audience rating']
     if(data == null){
         return <PersonLoading/>
     }
     const blocks = {
-        TV: <Filmography data={data.media} />,
-        Movies: <Filmography data={data.movies} />,
+        TV: <Filmography data={media} mediaType={'series'}/>,
+        Movies: <Filmography data={media} mediaType={'movie'} />,
     }
     const changeBlock = (e)=> {
         block != e.target.name && setBlock(e.target.name)
     }
     return (
         <>
-            <div className="w-full h-fit bg-(--color-bg) text-(--color-text) ">
-                <div className={` h-fit sm:flex sm:justify-center  gap-5  py-10`}>
+            <div className="w-full h-fit bg-(--color-bg) text-(--color-text) md:px-3">
+                <div className={`hidden h-fit sm:flex sm:justify-center  gap-5 px-5  py-10`}>
                     <BasicInfo data={data}/>
-                    <Biography data={data}/>
+                    <div className="flex flex-col w-[75%]">
+                        <Biography data={data}/>
+
+                        <div className="bg-indigo-300 w-full m-auto h-0.5"/>
+
+                        <div className="flex items-center justify-between p-5">
+                            <nav className="text-center flex justify-evenly gap-5  w-fit">
+                                {Object.keys(blocks).map((key)=> 
+                                    <button key={key} name={key} onClick={changeBlock}  
+                                        className={`${block == key && 'underline'} text-(--color-text) 
+                                            cursor-pointer hover:text-gray-400 font-bold text-center 
+                                            text-[1rem] sm:text-2xl`}>
+                                        {key}
+                                    </button>
+                                )}
+                            </nav>
+                            <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
+                                filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
+                                />
+                        </div>
+                        {blocks[block]}
+                    </div>
                 </div>
-                <div className="bg-indigo-300 w-[93%] m-auto h-0.5"/>
-                <nav className="text-center flex justify-evenly gap-3 pt-5">
-                    {Object.keys(blocks).map((key)=> 
-                        <button key={key} name={key} onClick={changeBlock}  
-                            className={`${block == key && 'underline'} text-(--color-text) 
-                                cursor-pointer hover:text-gray-400 font-bold text-center 
-                                text-[1rem] sm:text-2xl`}>
-                            {key}
-                        </button>
-                    )}
-                </nav>
-                {blocks[block]}
+
+                <div className="sm:hidden w-full h-fit bg-(--color-bg) text-(--color-text) ">
+                    <div className={` h-fit sm:flex sm:justify-center  gap-5  py-10`}>
+                        <BasicInfo data={data}/>
+                        <Biography data={data}/>
+                    </div>
+                    <div className="bg-indigo-300 w-[93%] m-auto h-0.5"/>
+                    <div className="flex items-center justify-center flex-col">
+                        <nav className="text-center flex justify-evenly gap-10 pt-5">
+                            {Object.keys(blocks).map((key)=> 
+                                <button key={key} name={key} onClick={changeBlock}  
+                                    className={`${block == key && 'underline'} text-(--color-text) 
+                                        cursor-pointer hover:text-gray-400 font-bold text-center 
+                                        text-[1rem] sm:text-2xl`}>
+                                    {key}
+                                </button>
+                            )}
+                        </nav>
+                        <Dropdown options={orderOptions} title={'Order'} type="order" changeOrder={changeOrder}
+                            filters={filtersOrder} setFilters={setFiltersOrder} inputType={'radio'} order={order}
+                            />
+                    </div>
+                    {blocks[block]}
+                </div>
+
             </div>
             
         </>
