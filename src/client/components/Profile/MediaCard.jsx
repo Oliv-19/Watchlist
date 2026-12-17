@@ -5,7 +5,7 @@ const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
 export const MediaCard = ({serie})=> {
-    const {media, userRating, userReview, status}= serie
+    const {media, userRating, status}= serie
     
     if(!media) return null
     const fullImageUrl = media.posterPath &&

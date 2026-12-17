@@ -59,7 +59,7 @@ function BasicInfo({data}){
                  <div className="bg-(--color-text-bg) p-2 rounded-xl w-fit sm:w-full">
                     <h1 className="text-[1rem] font-medium border-b-2 border-b-indigo-300">Also known as</h1>
                     {data.alsoKnownAs.map((name)=> 
-                        <p className="text-[0.9rem] ">{name}</p>
+                        <p key={name} className="text-[0.9rem] ">{name}</p>
                     )}
                 </div>
             ) 
@@ -84,7 +84,7 @@ const filterMedia = (data, mediaType) => {
     .map((m) => ({
         media: {
             id: m.id,
-            rating: m.voteAverage,
+            rating: m.voteAverage || m.vote_average,
             posterPath: m.poster_path,
             character : m.character,
             releaseDate: m.first_air_date && format(parseISO(m.first_air_date), 'PP'),
@@ -125,7 +125,7 @@ function Person() {
     const [block, setBlock] = useState('TV')
     const data = useData({type: 'person', id})
     const filteredMedia = (data && data.media )? filterMedia(data?.media, 'series') : null
-    const filteredMovies = (data && data.movies )? filterMedia(data?.movies, 'series') : null
+    const filteredMovies = (data && data.movies )? filterMedia(data?.movies, 'movie') : null
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(block == 'TV'? filteredMedia : filteredMovies , 'a-z')
     const orderOptions = ['a-z', 'release date', 'audience rating']
     if(data == null){

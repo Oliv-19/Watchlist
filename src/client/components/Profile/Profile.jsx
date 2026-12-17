@@ -5,11 +5,10 @@ import { ProfileProvider, useProfileData } from "./ProfileContext"
 import { LoadingWatchList } from "../Loading"
 import { useDataInfo } from "../DataContext"
 
-const UserMedia = () => {
-    const {media}= useProfileData()
+const UserMedia = ({media}) => {
     return(
         <>
-        <div className="flex flex-wrap justify-center items-center md:w-[90%] md:gap-3.5 lg:gap-5
+        <div className="flex flex-wrap justify-center items-center md:gap-3.5 lg:gap-5
             lg:py-4 xl:gap-2 2xl:gap-7">
             {media.map((serie) => 
                 <MediaCard serie={serie}
@@ -31,7 +30,7 @@ const Content = () => {
                     {media.length > 0 ? `${media.length}  ${media.length > 1 ? 'results' : 'result'}` 
                         : 'No media found'}
                 </div>
-                <UserMedia />
+                <UserMedia media={media} />
             </div>
         </>
     )

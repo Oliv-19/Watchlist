@@ -45,7 +45,7 @@ function Menu(){
   )
 }
 function Nav() {
-  const {user, setOpenMenu, userLogout, isOpen, setIsOpen} = useAuth()
+  const {user, setOpenMenu, userLogout, setIsOpen} = useAuth()
   const openMenuModal = ()=> {
     setOpenMenu(true)
   }
@@ -53,25 +53,30 @@ function Nav() {
     <nav className="flex justify-evenly md:justify-start gap-2 w-full p-1 sm:p-3 items-center bg-white h-16 xl:px-20">
         <Link to={`/`} className="flex items-center md:w-fit md:min-w-40 ">
           <Icon title={'tv'}  style={'fill-(--color-bg) w-8 sm:w-10'}/>
-          <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2 focus:outline-none">Watch List</h1>
+          <h1 className=" hidden sm:block text-(--color-bg) sm:font-bold sm:text-2xl sm:mt-2 focus:outline-none">
+            Watch List
+          </h1>
         </Link>
-        <div className="text-[1rem] hidden sm:flex  justify-start px-2 items-end gap-2 h-full w-30
+        <div className="text-[1rem] hidden sm:flex  justify-start px-2 items-end gap-5 h-full w-30
           font-medium text-(--color-bg) lg:mr-30 ">
-          <Link to={`/series`} >
+          <Link to={`/series`} className="flex gap-2 items-center" >
+            <Icon title={'series'} style={'fill-(--color-bg) w-5.5'} />
             Series
           </Link>
-          <Link to={`/movies`}>
+          <Link to={`/movies`} className="flex gap-2 items-center">
+            <Icon title={'movie'} style={'fill-(--color-bg) w-5.5'} />
             Movies
           </Link>
 
         </div>
 
-        <div className="md:w-160 xl:w-200 flex items-center justify-center sm:block">
+        <div className="md:w-160 xl:w-200 flex items-center justify-center ">
           <Search/>
         </div>
 
         {user ? (
           <>
+          <div className="md:w-160 flex justify-end sm:gap-5 items-center h-full">
             <Link to={'/profile'} className="hidden sm:block ">
               <Icon title={'watchList'} style={'fill-(--color-bg) w-6 sm:w-8 '} /> 
             </Link>
@@ -87,6 +92,8 @@ function Nav() {
               <Menu />
 
             </div>
+
+          </div>
           </>
         ): (
           <>

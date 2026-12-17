@@ -41,6 +41,7 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
         mediaType && sessionStorage.setItem('media_type', JSON.stringify(mediaType))
     }, [mediaType])
     const location = useLocation()
+    
     const filteredMedia = useMemo(() => {
         if(!initialData){
             return []
@@ -58,13 +59,14 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
                 
             }
             if(mediaType[0] == 'all'){
-                result = initialData
+                result = result
             }else if (mediaType[0] == 'series'){
                 result = result.filter(media => media.media.mediaType == 'series')
             }else if (mediaType[0] == 'movies'){
                 result = result.filter(media => media.media.mediaType == 'movie')
             }
         }
+        
         if(filtersOrder[0]){
             result.sort((a,b)=> {
                 switch (filtersOrder[0]){
@@ -82,7 +84,7 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
                         ? dateA - dateB
                         : dateB - dateA
                     }
-                    case 'audience rating' : {
+                    case 'audience rating' : { 
                         return (order == 'asc' && Object.hasOwn(b.media, 'rating') && Object.hasOwn(a.media, 'rating'))
                         ? a?.media?.rating - b?.media?.rating
                         : b?.media?.rating - a?.media?.rating  

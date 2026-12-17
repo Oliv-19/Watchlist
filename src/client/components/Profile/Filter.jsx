@@ -18,8 +18,8 @@ export const Filter = ()=> {
     }
     return (
         <>
-            <div className="w-full md:w-[85%] flex items-center justify-center lg:justify-end gap-x-5
-                md:gap-8 lg:py-2 flex-wrap">
+            <div className="w-full md:w-[85%] flex items-center  sm:justify-center lg:justify-end sm:gap-x-5
+                md:gap-8 lg:py-2 flex-wrap justify-evenly gap-x-3">
                 <CountryFilter onSelect={filter} initFilters={filtersCountry} />
                 <GenreFilter onSelect={filter} initFilters={filtersGenre} />
                 <Dropdown options={statusOptions} title={'Status'}

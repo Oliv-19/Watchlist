@@ -16,8 +16,8 @@ function Card({data}) {
   const linkTo = data.mediaType == 'person' ? `/actor/${data.id}` 
     : `/media/${data.mediaType || 'series'}/${data.id}`
   return (
-    <Link to={linkTo}>
-      <div title={data.name} className="h-60 sm:h-87.5 relative w-35 sm:w-50 flex justify-between items-center flex-col hover:scale-[1.1] transition-transform duration-300">
+    <Link to={linkTo} title={data.name}>
+      <div  className="h-60 sm:h-87.5 relative w-35 sm:w-50 flex justify-between items-center flex-col hover:scale-[1.1] transition-transform duration-300">
           {saved && 
             <div className={`absolute left-0 bg-(--color-bg-2)/80 flex items-center justify-center w-10 sm:w-13 
               h-10 sm:h-13 rounded-4xl`}>
