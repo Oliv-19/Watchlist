@@ -8,6 +8,12 @@ const peopleApi = new Hono()
 peopleApi.get('/api/people/:id', async(c)=> {
     const id = await c.req.param('id')
     const db = drizzle(c.env.DB, {schema})
+    const KV = c.env.CACHE_PEOPLE
+    const cached = await KV.get(`people_${id}`, {type: 'json'})
+    if(cached){
+        console.log('from cache');
+        return c.json(cached, 200)  
+    }
     const options = {
         method: 'GET',
         headers: {
@@ -21,6 +27,7 @@ peopleApi.get('/api/people/:id', async(c)=> {
         })
         if(result){
             const res = await responseFormat(result, id, options)
+            await KV.put(`people_${id}`, JSON.stringify(res), {expirationTtl: 86400})
             return c.json(res, 200)  
         }else{
 
@@ -28,6 +35,7 @@ peopleApi.get('/api/people/:id', async(c)=> {
             const [response] = await db.insert(schema.people)
             .values(person)
             .returning()
+            await KV.put(`people_${id}`, JSON.stringify(res), {expirationTtl: 86400})
             return c.json(person, 201)
         }
     

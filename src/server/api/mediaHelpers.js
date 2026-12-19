@@ -72,7 +72,8 @@ export const dbFormatedResponse = async (id, options, data, mediaType=null) => {
             genres: data.mediaGenres?.filter(g => g?.genre?.name).map((g) => g.genre.name),
             cast: cast?.map((p) => ({
                 id: p.id,
-                name: p.original_name,
+                name: p.name,
+                originalName: p.original_name,
                 profilePath: p.profile_path,
                 order: p.order,
                 character: p.character
@@ -108,7 +109,7 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
         genres: genres.filter(g => g?.name).map((g) => g.name),
         similar: similarMedia.results.map((s) => ({
             id: s.id,
-            title: s.name,
+            title: s.name || s.title,
             posterPath: s.poster_path,
             mediaType: data.mediaType
         })),

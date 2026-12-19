@@ -20,7 +20,13 @@ mediaApi.get('/api/media', async(c)=> {
 mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
     const id =  c.req.param('id').split('_')[0]
     const mediaType =  c.req.param('mediaType')
-    console.log(mediaType);
+    const KV = c.env.CACHE_MEDIA
+    const cached = await KV.get(`media_${id}_${mediaType}`, {type: 'json'})
+    if(cached){
+        console.log('from cache');
+        
+        return c.json(cached, 200)  
+    }
     
     const db = drizzle(c.env.DB, {schema})
     const options = {
@@ -76,6 +82,7 @@ mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
                     console.log('idk');
                     
                     const response = await dbFormatedResponse(id, options, result, mediaType)
+                    await KV.put(`media_${id}_${mediaType}`, JSON.stringify(response), {expirationTtl: 86400})
                     return c.json(response, 200)  
                 }
             }else {
@@ -83,6 +90,7 @@ mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
                 if(!media) return c.json({success: false}, 400)
                 const {mediaObj, genreMedia, response} = media
                 if(mediaObj.overview == ''){
+                    await KV.put(`media_${id}_${mediaType}`, JSON.stringify(response), {expirationTtl: 86400})
                     return c.json(response, 201)
                 } else {
                     mediaObj.createdAt = new Date(Date.now())
@@ -93,6 +101,7 @@ mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
                     if(genreMedia?.length > 0){
                         await db.insert(schema.mediaGenres).values(genreMedia).onConflictDoNothing()
                     }
+                    await KV.put(`media_${id}_${mediaType}`, JSON.stringify(response), {expirationTtl: 86400})
                     return c.json(response, 201)
                 }
             }

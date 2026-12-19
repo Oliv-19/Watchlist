@@ -23,7 +23,7 @@
 		"head_sampling_rate": 1,
 		"logs": {
 			"enabled": true
-		} 
+		}
 	},
 	"kv_namespaces": [
 		{
@@ -33,6 +33,14 @@
 		{
 			"binding": "ON_AIR",
 			"id": "cb4550e87e364a6bbbea6b242cd22209"
+		},
+		{
+			"binding": "CACHE_PEOPLE",
+			"id": "73337971a3354b4aa96137968a02f08e"
+		},
+		{
+			"binding": "CACHE_MEDIA",
+			"id": "79eba5c055d442dd88dfa2ead34daec2"
 		}
-	]	
+	]
 }
