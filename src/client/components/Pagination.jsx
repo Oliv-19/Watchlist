@@ -1,3 +1,5 @@
+import { useState } from "react"
+
 const PagButton = ({direction, changePage}) => {
     const directions = {
         prev: <svg className="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 19-7-7 7-7"/></svg>,
@@ -16,11 +18,11 @@ const PagButton = ({direction, changePage}) => {
 }
 
 export const Pagination = ({length, actualPage, setPageNum}) => {
+    const [input, setInput] = useState('')
     const inputChangePage = (e)=> {
         e.preventDefault()
-        const form = new FormData(e.target)
-        const page =form.get('page')
-        page <= length ? changePage(page, true) : null
+        input <= length ? changePage(input, true) : null
+        setInput('')
     }
     const changePage = (dir, isInput = false) => {
         if(dir == 'prev' && actualPage > 1 ){
@@ -30,7 +32,7 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
             setPageNum((prev)=> prev+1)
             window.scrollTo({top: 0, behavior:'smooth'})
         }else if (isInput) {
-            setPageNum(dir)
+            setPageNum((prev) => dir)
             window.scrollTo({top: 0, behavior:'smooth'})
         }
     }
@@ -41,7 +43,7 @@ export const Pagination = ({length, actualPage, setPageNum}) => {
                 className="inline-flex text-sm items-center justify-center box-border 
                 outline outline-(--color-bg-light) px-3 h-9 w-20 placeholder:text-(--color-text)
                 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none 
-                [&::-webkit-inner-spin-button]:appearance-none"/>
+                [&::-webkit-inner-spin-button]:appearance-none" value={input} onChange={(e)=> {setInput(e.target.value)}}/>
             <button type="submit" form="page" className="invisible"></button>
             <PagButton direction={'next'} changePage={changePage}/>
         </form>

@@ -59,10 +59,10 @@ function Slider({airingToday}){
 }
 
 function Home() {
-  const data = useData({type:'onAir'})
+  const [data, isLoading] = useData({type:'onAir'})
   const {onAir, airingToday} = {...data}
   
-  if(onAir == null || airingToday == null){
+  if(onAir == null || airingToday == null || isLoading){
       return <div>
         <LoadingHome/>
       </div>

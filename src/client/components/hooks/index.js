@@ -10,10 +10,11 @@ export const useData = (payload)=>{
     const id = payload.id
     const mediaType = payload.mediaType
     const [data, setData] = useState(null) 
+    const [isLoading, setIsLoading] = useState(true)
     useEffect(()=>{ 
             async function fetchData(){
                 try{
-                    let response
+                    let response = null
                     switch(type ){
                         case 'onAir':
                             let onAir = await getOnAir()
@@ -38,10 +39,13 @@ export const useData = (payload)=>{
                     }
                     setData(response)
                 }catch (error){
-                    console.error('error', error.message);  
+                    console.error('error', error.message)
+                }finally {
+                    setIsLoading(false)
                 }
             }
             fetchData()
-        },[type, id, query, filters, page, mediaType])
-    return data
+            
+        },[type, id, query, filters?.sortBy, filters?.genres, filters?.country, page, mediaType])
+    return [data, isLoading]
 }

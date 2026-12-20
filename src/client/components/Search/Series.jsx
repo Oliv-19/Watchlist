@@ -1,4 +1,3 @@
-import { LoadingSearchResults } from "../Loading"
 import Card from "../Card"
 import { CountryFilter } from "../Filters/CountryFilter"
 import { GenreFilter } from "../Filters/GenreFilter"
@@ -18,8 +17,8 @@ function Series({ series, setFilters}) {
         setIsCleared(true)
         setFilters({sortBy: 'vote_count.desc', genres: '', country: ''})
     }
-    if(series?.results == null){
-        return <LoadingSearchResults />
+    if(series == null || series?.results == null){
+        return <ErrorMessage message='No data found'/>
     }
     
     return (

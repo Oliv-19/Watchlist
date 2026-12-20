@@ -32,10 +32,10 @@ peopleApi.get('/api/people/:id', async(c)=> {
         }else{
 
             const person = await getPerson(id, options)
-            const [response] = await db.insert(schema.people)
+            await db.insert(schema.people)
             .values(person)
             .returning()
-            await KV.put(`people_${id}`, JSON.stringify(res), {expirationTtl: 86400})
+            await KV.put(`people_${id}`, JSON.stringify(person), {expirationTtl: 86400})
             return c.json(person, 201)
         }
     

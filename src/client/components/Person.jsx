@@ -7,6 +7,7 @@ import { useFilterMedia } from "./hooks/filterMedia"
 import { Dropdown } from "./Filters/Dropdown"
 import { Pagination } from "./Pagination"
 import { useState } from "react"
+import { useEffect } from "react"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
@@ -98,6 +99,9 @@ const filterMedia = (data, mediaType) => {
 
 function Filmography({data}){
     const [pageNum, setPageNum] = useState(1)
+    useEffect(()=>{
+        setPageNum(()=> 1)
+    }, [data])
     
     if(!data) return <LoadingSearchResults/>
 
@@ -123,12 +127,12 @@ function Filmography({data}){
 function Person() {
     const {id} = useParams()
     const [block, setBlock] = useState('TV')
-    const data = useData({type: 'person', id})
+    const [data, isLoading] = useData({type: 'person', id})
     const filteredMedia = (data && data.media )? filterMedia(data?.media, 'series') : null
     const filteredMovies = (data && data.movies )? filterMedia(data?.movies, 'movie') : null
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(block == 'TV'? filteredMedia : filteredMovies , 'a-z')
     const orderOptions = ['a-z', 'release date', 'audience rating']
-    if(data == null){
+    if(isLoading){
         return <PersonLoading/>
     }
     const blocks = {

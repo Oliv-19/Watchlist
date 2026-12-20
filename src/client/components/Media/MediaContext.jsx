@@ -6,12 +6,12 @@ import { useEffect } from 'react';
 
 const MediaContext = createContext(null)
 
-export const MediaProvider = ({data, children }) => {
+export const MediaProvider = ({data, isLoading, children }) => {
     const [isSaved, setIsSaved] = useState(false)
     
     useEffect(()=> setIsSaved(data?.userInfo?.saved),[data])
     return (
-        <MediaContext value={{data, saved: isSaved, setIsSaved}}>
+        <MediaContext value={{data, saved: isSaved, setIsSaved, isLoading}}>
             {children}
         </MediaContext>
     )

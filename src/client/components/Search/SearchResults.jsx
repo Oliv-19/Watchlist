@@ -6,23 +6,29 @@ import { Pagination } from "../Pagination";
 import { LoadingSearchResults } from "../Loading";
 import Series from "./Series";
 import { Dropdown } from "../Filters/Dropdown";
-import { useFilterMedia } from "../hooks/filterMedia";
 import { useEffect } from "react";
+import { ErrorMessage } from "../ErrorPage";
 
 function SearchResults({type}) {
     const {query} = useParams()
+    const mediaTypeOptions = ['all', 'series', 'movies']
     const [pageNum, setPageNum] = useState(1)
     const [mediaType, setMediaType] = useState(JSON.parse(sessionStorage.getItem('media_type_search') )||['all'])
-    const {mediaTypeOptions} = useFilterMedia()
     const [filters, setFilters] = useState({sortBy: 'vote_count.desc', genres: '', country: ''})
-    const series = type == 'search' ? useData({type: type, query, page: pageNum, mediaType}) 
+    const [series, isLoading] = type == 'search' ? useData({type: type, query, page: pageNum, mediaType}) 
     : (type == 'series' ? useData({type: 'discoverSeries', filters, page: pageNum})
     : (type == 'movies' && useData({type: 'discoverMovies', filters, page: pageNum})))
     useEffect(()=> {
         mediaType && sessionStorage.setItem('media_type_search', JSON.stringify(mediaType))
     }, [mediaType])
-    if(series == null){
+    useEffect(()=>{
+        setPageNum(()=> 1)
+    }, [filters.country, filters.genres, filters.sortBy])
+    if(isLoading){
         return <LoadingSearchResults />
+    }
+    if(series == null){
+        return <ErrorMessage message={'No data found'}/>
     }
     const totalResults = (series.totalPages || series.total_pages) == 1 ? 
         `${series.data.length} ${(series.data.length > 1)? 'results' : 'result'}` 

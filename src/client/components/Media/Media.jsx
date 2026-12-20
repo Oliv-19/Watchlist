@@ -12,8 +12,8 @@ const POSTER_SIZE = "w342"
 const BG_SIZE = "original"
 
 function Content(){
-    const {data} = useMediaData()
-    if(data == null){
+    const {data, isLoading} = useMediaData()
+    if(isLoading){
         return <LoadingMedia />
     }
     const fullImageUrl = data?.posterPath && `${IMAGE_BASE_URL}${POSTER_SIZE}${data.posterPath}`
@@ -61,10 +61,10 @@ function Content(){
 
 function Media() {
     const {id, type} = useParams()
-    const data = (id && (type == 'series' || type == 'movie')) ? useData({type: 'media', id, mediaType: type}) : null
+    const [data, isLoading] = (id && (type == 'series' || type == 'movie')) ? useData({type: 'media', id, mediaType: type}) : null
     
     return (
-        <MediaProvider data={data}>
+        <MediaProvider data={data} isLoading={isLoading}>
             <Content/>
         </MediaProvider>
         
