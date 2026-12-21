@@ -20,7 +20,7 @@ function Search() {
       <div className="relative">
         {query ? (
           <>
-            <button className="absolute inset-y-0 -inset-s-1 flex items-center ps-3 cursor-pointer" 
+            <button type="button" className="absolute inset-y-0 -inset-s-1 flex items-center ps-3 cursor-pointer" 
               onClick={deleteSearch}>
               <Icon title='deleteSearch' style={'fill-(--color-bg-2) w-6'}/>
             </button>

@@ -8,6 +8,7 @@ import { Dropdown } from "./Filters/Dropdown"
 import { Pagination } from "./Pagination"
 import { useState } from "react"
 import { useEffect } from "react"
+import { getPerson } from "../services/people"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
@@ -74,7 +75,7 @@ function BasicInfo({data}){
         </div>
     )
 }
-const filterMedia = (data, mediaType) => {
+const transformMedia = (data, mediaType) => {
     const seen = new Set()
     const mediaObj = data.filter((m) => {
         const isDuplicate = seen.has(m.id)
@@ -125,11 +126,11 @@ function Filmography({data}){
 
 
 function Person() {
-    const {id} = useParams()
+    let {id} = useParams()
     const [block, setBlock] = useState('TV')
-    const [data, isLoading] = useData({type: 'person', id})
-    const filteredMedia = (data && data.media )? filterMedia(data?.media, 'series') : null
-    const filteredMovies = (data && data.movies )? filterMedia(data?.movies, 'movie') : null
+    const [data, isLoading] = useData(async()=>{return await getPerson(id)}, [id]) 
+    const filteredMedia = (data && data.media )? transformMedia(data?.media, 'series') : null
+    const filteredMovies = (data && data.movies )? transformMedia(data?.movies, 'movie') : null
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(block == 'TV'? filteredMedia : filteredMovies , 'a-z')
     const orderOptions = ['a-z', 'release date', 'audience rating']
     if(isLoading){

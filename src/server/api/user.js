@@ -49,6 +49,9 @@ userApi.get('/api/user/media', auth, async(c)=> {
 userApi.get('/api/user/media/:id', auth, async(c)=> {
     const id = await c.req.param('id')
     console.log(id);
+    const KV = c.env.CACHE_MEDIA
+    const cached = await KV.get(`media_${id}`, {type: 'json'})
+    console.log(cached?.userInfo);
     
     const db = drizzle(c.env.DB, {schema})
     const user = c.get('user')
@@ -60,6 +63,9 @@ userApi.get('/api/user/media/:id', auth, async(c)=> {
             mediaId: id,
             userId: user.sub
         })
+        if(cached) {
+            await KV.put(`media_${id}`, JSON.stringify({...cached, userInfo: { saved: true, userRating: null, userReview: null, status: 'saved' }}), {expirationTtl: 86400})
+        }
         return c.json({success: true}, 201)
     } catch (error) {
         console.error(error);
@@ -71,7 +77,8 @@ userApi.get('/api/user/media/:id', auth, async(c)=> {
 
 userApi.put('/api/user/media/:id', auth, async(c)=> {
     const body = await c.req.json()
-    
+    const KV = c.env.CACHE_MEDIA
+    const cached = await KV.get(`media_${body.id}`, {type: 'json'})
     const db = drizzle(c.env.DB, {schema})
     const user = c.get('user')
     
@@ -83,7 +90,9 @@ userApi.put('/api/user/media/:id', auth, async(c)=> {
             eq(schema.userMedia.userId, user.sub),
         ))
         .returning()
-
+        if(cached) {
+            await KV.put(`media_${body.id}`, JSON.stringify({...cached, userInfo: { saved: true, userRating: body.rating, userReview: body.review, status:body.status}}), {expirationTtl: 86400})
+        }
         return c.json({success: true}, 201)
     } catch (error) {
         console.error(error);

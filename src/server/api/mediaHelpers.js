@@ -128,6 +128,7 @@ export const apiFormatedResponse = async (data, genres, similarMedia, images) =>
 export const updateMedia = (data) => {
     const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000)
     const lastUpdated = data.updatedAt ? new Date(data.updatedAt).getTime() : 0
+    console.log(data.inProduction, new Date(data.updatedAt).toLocaleDateString() , new Date(sevenDaysAgo).toLocaleDateString());
     
     if(Object.hasOwn(data, 'originCountry') && data.originCountry === 'origin_country') {
         return 'originCountry'

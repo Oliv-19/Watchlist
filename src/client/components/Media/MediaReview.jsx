@@ -187,11 +187,10 @@ const Status = () => {
 
 export const MediaReview = () => {
     const {user} = useAuth()
-    const {saved} = useMediaData()
+    const {saved, isLoading} = useMediaData()
     const reviewData = useMediaReviewData()
-    console.log(saved);
     
-    if(!reviewData || !user || !saved) return null
+    if(!reviewData || !user || !saved || isLoading) return null
     
     return (
         <div className="w-full h-fit flex items-center 

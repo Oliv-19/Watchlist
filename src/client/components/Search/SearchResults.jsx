@@ -8,6 +8,7 @@ import Series from "./Series";
 import { Dropdown } from "../Filters/Dropdown";
 import { useEffect } from "react";
 import { ErrorMessage } from "../ErrorPage";
+import { discoverMovies, discoverSeries, search } from "../../services/media";
 
 function SearchResults({type}) {
     const {query} = useParams()
@@ -15,9 +16,13 @@ function SearchResults({type}) {
     const [pageNum, setPageNum] = useState(1)
     const [mediaType, setMediaType] = useState(JSON.parse(sessionStorage.getItem('media_type_search') )||['all'])
     const [filters, setFilters] = useState({sortBy: 'vote_count.desc', genres: '', country: ''})
-    const [series, isLoading] = type == 'search' ? useData({type: type, query, page: pageNum, mediaType}) 
-    : (type == 'series' ? useData({type: 'discoverSeries', filters, page: pageNum})
-    : (type == 'movies' && useData({type: 'discoverMovies', filters, page: pageNum})))
+    
+    const [series, isLoading] = useData(() => {
+        if(type == 'search') return search(query, pageNum, mediaType)
+        if(type == 'series') return discoverSeries(filters, pageNum)
+        if(type == 'movies') return discoverMovies(filters, pageNum)
+    }, [type, query, pageNum, mediaType, filters.country, filters.sortBy, filters.genres])
+
     useEffect(()=> {
         mediaType && sessionStorage.setItem('media_type_search', JSON.stringify(mediaType))
     }, [mediaType])

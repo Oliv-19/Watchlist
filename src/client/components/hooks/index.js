@@ -1,51 +1,38 @@
 import { useEffect, useState } from "react";
-import { discoverMovies, discoverSeries, getAiringToday, getMedia, getOnAir, search } from "../../services/media";
-import { getPerson } from "../../services/people";
 
-export const useData = (payload)=>{
-    const type = payload.type
-    const query = payload.query
-    const filters = payload.filters
-    const page = payload.page
-    const id = payload.id
-    const mediaType = payload.mediaType
+export const useData = (fetcher, deps = [])=>{
     const [data, setData] = useState(null) 
     const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState(null)
     useEffect(()=>{ 
+        
+        let cancelled = false
             async function fetchData(){
+                setIsLoading(true)
+                setError(null)
                 try{
-                    let response = null
-                    switch(type ){
-                        case 'onAir':
-                            let onAir = await getOnAir()
-                            let airingToday = await getAiringToday()
-                            response = {onAir, airingToday}
-                            break
-                        case 'media':
-                            response = await getMedia(id, mediaType)
-                            break
-                        case 'person':
-                            response = await getPerson(id)
-                            break
-                        case 'search':
-                            response = await search(query, page, mediaType)
-                            break
-                        case 'discoverSeries':
-                            response = await discoverSeries(filters, page)
-                            break
-                        case 'discoverMovies':
-                            response = await discoverMovies(filters, page)
-                            break
+                    const response = await fetcher()
+                    if(!cancelled){
+                        setData(response)
                     }
-                    setData(response)
-                }catch (error){
-                    console.error('error', error.message)
-                }finally {
-                    setIsLoading(false)
+                }catch (err) {
+                    if(!cancelled){
+                        console.error('error', error.message);
+                        setError(error)
+                        setData(null)
+                        
+                    }
+                } finally {
+                    if(!cancelled) {
+                        setIsLoading(false)
+                    }
                 }
             }
             fetchData()
-            
-        },[type, id, query, filters?.sortBy, filters?.genres, filters?.country, page, mediaType])
-    return [data, isLoading]
+            return () => {
+                cancelled = true
+            }
+
+        }, deps)
+    return [data, isLoading, error]
 }
