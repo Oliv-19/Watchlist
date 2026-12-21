@@ -52,6 +52,12 @@ mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
             
             if(result) { 
                 const columnName = updateMedia(result)
+                const userInfo = {
+                    saved: result.userMedia[0]? true: false,
+                    userRating : result.userMedia[0]?.userRating,
+                    userReview : result.userMedia[0]?.userReview,
+                    status: result.userMedia[0]?.status
+                }
                 if(columnName) {
                     console.log('update ', columnName);
                     const media = await fetchMedia(id, options, mediaType)
@@ -61,23 +67,23 @@ mediaApi.get('/api/media/:mediaType/:id', async(c)=> {
                         console.log(columnName);
                         await db.update(schema.media)
                         .set({...mediaObj, updatedAt: new Date(Date.now())})
-                        .where(eq(schema.media.id, `${result.id}_${result.mediaType}`))
-                        return c.json(response, 201)
+                        .where(eq(schema.media.id, result.id))
+                        return c.json({...response, userInfo : userInfo}, 201)
                     }else if(columnName == 'mediaType'){
                         console.log(columnName);
                         
                         await db.update(schema.media)
                         .set({mediaType: 'series', updatedAt: new Date(Date.now())})
-                        .where(eq(schema.media.id, `${result.id}_${result.mediaType}`))
-                        return c.json(response, 201)
+                        .where(eq(schema.media.id, result.id))
+                        return c.json({...response, userInfo : userInfo}, 201)
                     }else {
                         await db.update(schema.media)
                         .set({[columnName]: mediaObj[columnName], updatedAt: new Date(Date.now())})
-                        .where(eq(schema.media.id, `${result.id}_${result.mediaType}`))
-                        return c.json(response, 201)
+                        .where(eq(schema.media.id, result.id))
+                        return c.json({...response, userInfo : userInfo}, 201)
                     }
                 } else{
-                    console.log('idk');
+                    console.log('from DB');
                     
                     const response = await dbFormatedResponse(id, options, result, mediaType)
                     await KV.put(`media_${id}_${mediaType}`, JSON.stringify(response), {expirationTtl: 86400})
