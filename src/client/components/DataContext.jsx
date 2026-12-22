@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { useState } from "react"
 import { createContext } from "react"
-import { getUserMedia } from "../services/user"
+import { getUserMediaIds } from "../services/user"
 import { getAllGenres } from "../services/genre"
 import { useContext } from "react"
 import { useAuth } from "./AuthContext"
@@ -17,7 +17,7 @@ export const DataProvider = ({children}) => {
     const {user} = useAuth()
     const location = useLocation()
     const fetchUserMedia = async() => {    
-        const media= await getUserMedia()
+        const media= await getUserMediaIds()
         setUserMedia(media)
     }
     useEffect(()=> {

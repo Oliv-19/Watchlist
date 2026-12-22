@@ -130,9 +130,9 @@ export function LoadingWatchList(){
     return (
         <>
             <div className={`bg-(--color-bg) w-full min-h-fit h-full p-2 sm:p-10 flex flex-col items-center`}>
-                <LoadingDropdown />
-                <div className="w-full md:w-[90%] flex flex-row flex-wrap items-center justify-center
-                    lg:justify-start lg:gap-8 lg:py-4">
+                {/* <LoadingDropdown /> */}
+                <div className="flex flex-wrap justify-center items-center md:gap-3.5 lg:gap-5
+            lg:py-4 xl:gap-2 2xl:gap-7">
                     <LoadingUserMediaCard/>
                     <LoadingUserMediaCard/>
                     <LoadingUserMediaCard/>

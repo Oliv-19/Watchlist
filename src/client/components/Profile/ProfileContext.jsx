@@ -4,9 +4,9 @@ import { useFilterMedia } from '../hooks/filterMedia';
 
 const ProfileContext = createContext(null)
 
-export const ProfileProvider = ({children}) => {
-    const {userMedia} = useDataInfo()
-    const filters = useFilterMedia(userMedia)
+export const ProfileProvider = ({data, isLoading, children}) => {
+    // const {userMedia} = useDataInfo()
+    const filters = useFilterMedia(data)
     
     
     return (

@@ -62,3 +62,11 @@ export const getUserMedia = async()=> {
   const data = await response.json()
   return data
 }
+
+export const getUserMediaIds = async()=> {
+  const response = await fetch(`/api/user/mediaIDs`)
+  const data = await response.json()
+  console.log(data);
+  
+  return data
+}

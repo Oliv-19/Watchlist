@@ -45,6 +45,24 @@ userApi.get('/api/user/media', auth, async(c)=> {
     }
 })
 
+userApi.get('/api/user/mediaIDs', auth, async(c)=> {
+    const db = drizzle(c.env.DB, {schema})
+    const user = c.get('user')
+    
+    
+    try{
+        const result = await db.query.userMedia.findMany({
+            where: eq(schema.userMedia.userId, user.sub)
+        })
+    
+        return c.json(result, 200)
+    } catch (error) {
+        console.error(error);
+        
+        return c.json({success: false}, 400)
+    }
+})
+
 
 userApi.get('/api/user/media/:id', auth, async(c)=> {
     const id = await c.req.param('id')

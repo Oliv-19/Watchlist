@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react"
 import { MediaCard } from "./MediaCard"
 import { Filter } from "./Filter"
 import { ProfileProvider, useProfileData } from "./ProfileContext"
 import { LoadingWatchList } from "../Loading"
-import { useDataInfo } from "../DataContext"
+import { useData } from "../hooks/index"
+import { getUserMedia } from "../../services/user"
+import { ErrorMessage } from "../ErrorPage";
 
 const UserMedia = () => {
-    const {media}= useProfileData()
-    if(media == null) return <LoadingWatchList />
+    let {media, isLoading}= useProfileData()
+    if(isLoading || media?.length == 0) return <LoadingWatchList />
+    if(media == null) return <ErrorMessage message={'No media found'}/>
     return(
         <>
         <div className="h-fit text-white/70 text-[0.93rem] font-medium">
@@ -38,13 +40,10 @@ const Content = () => {
 
 
 export const Profile = () => {
-    const {fetchUserMedia} = useDataInfo()
-    useEffect(() => {
-        fetchUserMedia()
-    }, [])
+    const [data, isLoading] = useData(async()=>{return await getUserMedia()}, [])
     return (
         <>
-        <ProfileProvider>
+        <ProfileProvider data={data} isLoading={isLoading}>
             <Content/>
         </ProfileProvider>
         </>
