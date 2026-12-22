@@ -46,6 +46,8 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
         if(!initialData || initialData.length == 0){
             return []
         } 
+        console.log(initialData);
+        
         let result = [...initialData]
         if(location.pathname == '/profile'){
             if(filtersStatus.length > 0){
@@ -102,6 +104,7 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
             })
     
         }
+        console.log(result);
         
         return result
     }, [order, initialData, filtersCountry, filtersGenre, filtersStatus, filtersOrder, mediaType])
