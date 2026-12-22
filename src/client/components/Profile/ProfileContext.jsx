@@ -1,17 +1,14 @@
-import { useState, createContext, useContext, useMemo} from 'react';
-import { useDataInfo } from '../DataContext';
+import { createContext, useContext} from 'react';
 import { useFilterMedia } from '../hooks/filterMedia';
 
 const ProfileContext = createContext(null)
 
 export const ProfileProvider = ({data, isLoading, children}) => {
-    // const {userMedia} = useDataInfo()
     const filters = useFilterMedia(data)
-    
-    
     return (
         <ProfileContext value={{
-            ...filters
+            ...filters,
+            isLoading
             }}>
             {children}
         </ProfileContext>

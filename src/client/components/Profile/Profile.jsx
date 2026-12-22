@@ -10,7 +10,7 @@ import { useEffect } from "react"
 import { Pagination } from "../Pagination"
 
 const UserMedia = () => {
-    let {media, isLoading}= useProfileData()
+    const {media, isLoading}= useProfileData()
     const [pageNum, setPageNum] = useState(1)
     useEffect(()=>{
         setPageNum(()=> 1)

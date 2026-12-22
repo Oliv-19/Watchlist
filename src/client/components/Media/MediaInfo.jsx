@@ -102,13 +102,25 @@ export const RightInfo = () => {
             <div className="w-full sm:w-70 flex flex-col justify-center text-(--color-text)">
             <div className="w-full h-20 flex items-center justify-center">
                 {user && 
-                    <button className="h-full cursor-pointer" onClick={add}>
-                        <Icon title={'add'} style={`stroke-3 stroke-(--color-text)
-                        hover:fill-(--color-text) focus:fill-(--color-text)
-                        w-8 ${!saved ? 
-                            'fill-transparent': 
-                            'fill-(--color-text)'} `} />
-                    </button>
+                <>
+                    <Dialog isOpen={openModal} close={() => setOpenModal(false)} deleteMedia={deleteMedia} />
+                    {saved? (
+                        <>
+                        <Icon title={'savedMedia'} style={`fill-(--color-text) w-10 `} />
+                        <button className="h-full cursor-pointer" onClick={() => setOpenModal(true)}>
+                            <Icon title={'deleteMedia'} style={`
+                            w-10 fill-(--color-text) hover:fill-red-400 focus:fill-red-400`} />
+                        </button>
+                        </>
+                    ):(
+                        <button className="h-full cursor-pointer" onClick={add}>
+                            <Icon title={'add'} style={`stroke-3 stroke-(--color-text)
+                            hover:fill-(--color-text) focus:fill-(--color-text)
+                            w-8 fill-transparent `} />
+                        </button>
+
+                    )}
+                </>
                 }
             </div>
             <div className="text-(--color-text) p-8 sm:p-0 w-full text-center flex flex-row flex-wrap 

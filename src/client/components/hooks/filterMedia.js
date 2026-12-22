@@ -43,7 +43,7 @@ export const useFilterMedia = (initialData = [], defaultOrder = ['added']) => {
     const location = useLocation()
     
     const filteredMedia = useMemo(() => {
-        if(!initialData){
+        if(!initialData || initialData.length == 0){
             return []
         } 
         let result = [...initialData]
