@@ -28,7 +28,7 @@ function Card({data}) {
           {fullImageUrl ? 
           (
             <>
-            <img src={fullImageUrl} alt={data.name}
+            <img src={fullImageUrl} alt={data.name} loading='lazy'
             className='w-full h-60 sm:h-80 rounded border border-(--color-bg-light)/30'/>
             </>
           ): (

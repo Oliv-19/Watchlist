@@ -29,7 +29,7 @@ export const MediaCard = ({serie})=> {
              rounded-xl`}>
                 {fullImageUrl ? (
                 <>
-                <img src={fullImageUrl} alt="" className={`h-40 sm:h-55 rounded-xl`}/>
+                <img src={fullImageUrl} alt="" className={`h-40 sm:h-55 rounded-xl`} loading="lazy"/>
                 </>
                 ):(
                 <>
