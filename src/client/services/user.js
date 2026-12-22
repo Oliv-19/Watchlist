@@ -70,3 +70,9 @@ export const getUserMediaIds = async()=> {
   
   return data
 }
+
+export const deleteUserMedia = async(id)=> {
+  const response = await fetch(`/api/user/media/delete/${id}`)
+  const data = await response.json()
+  return data
+}

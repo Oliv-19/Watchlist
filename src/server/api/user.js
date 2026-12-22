@@ -121,12 +121,42 @@ userApi.put('/api/user/media/:id', auth, async(c)=> {
 
 userApi.delete('/api/user/media', async(c)=> {
     const db = drizzle(c.env.DB, {schema})
+    const user = c.get('user')
     try{
         const result = await db
         .delete(schema.userMedia)
+        .where(eq(schema.userMedia.userId, user.sub))
         return c.json({success:true}, 200)
     } catch (error){
         console.error(error.cause);
+        return c.json({success:false}, 400)
+    }
+})
+userApi.get('/api/user/media/delete/:id', auth, async(c)=> {
+    const id = await c.req.param('id')
+    const user = c.get('user')
+    const db = drizzle(c.env.DB, {schema})
+    const KV = c.env.CACHE_MEDIA
+    const cached = await KV.get(`media_${id}`, {type: 'json'})
+    
+    try{
+        if(id && user){
+            const result = await db
+            .delete(schema.userMedia)
+            .where(and(
+                eq(schema.userMedia.userId, user.sub), 
+                eq(schema.userMedia.mediaId, id)
+            ))
+            .returning();
+            if(cached) {
+                await KV.put(`media_${id}`, JSON.stringify({...cached, userInfo: { saved: false}}), {expirationTtl: 86400})
+            }
+            return c.json({success:true, deleted: `id: ${id}`}, 200)
+
+        }
+        return c.json({success:false, message: 'No media id or User found'}, 400)
+    } catch (error){
+        console.error(error);
         return c.json({success:false}, 400)
     }
 })

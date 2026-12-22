@@ -1,9 +1,10 @@
 import { format, parseISO } from "date-fns"
 import { Icon } from "../Icons"
 import { Link } from "react-router-dom"
-import { saveUserMedia } from "../../services/user"
+import { saveUserMedia, deleteUserMedia } from "../../services/user"
 import { useAuth } from "../AuthContext"
 import { useMediaData } from "./MediaContext"
+import { useState } from "react"
 
 const Details = ({title, info}) => {
     return(
@@ -36,10 +37,37 @@ export const LeftInfo = () => {
         </div>
     )
 }
+const Dialog = ({isOpen, close, deleteMedia}) => {
+    return (
+        <>
+        {isOpen && <>
+           <div className={`overflow-hidden  ${!isOpen && 'pointer-events-none' } absolute 
+             top-0 z-5 right-0  h-full w-full flex items-center justify-center`}>
+                <div onClick={close} className={`fixed ${isOpen && 'bg-black/50'} inset-0`} />
+                <div className="fixed top-50 sm:top-auto bg-(--color-bg-light) w-fit h-fit p-5 text-(--color-bg) 
+                    rounded-2xl font-medium">
+                    <p>Are you sure you want to delete this media?</p>
+                    <div className="flex w-full justify-evenly mt-4">
+                        <button onClick={close} className="border-2 cursor-pointer 
+                            border-(--color-bg)/70 p-1 rounded">
+                            Cancel
+                        </button>
+                        <button onClick={deleteMedia} className="border-2 cursor-pointer  
+                            border-red-700 p-1 rounded bg-red-700 text-(--color-text)">
+                            Delete
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </>}
+        </>
+    )
+}
 
 export const RightInfo = () => {
     const {data, saved, setIsSaved} = useMediaData()
-    
+    const [openModal, setOpenModal] = useState(false)
     const {user} = useAuth()
     if(!data) return null
     const times = data?.episodeRunTime && data.episodeRunTime;
@@ -52,6 +80,18 @@ export const RightInfo = () => {
         try{
             await saveUserMedia(data.id)
             setIsSaved(true)
+        }catch{
+            console.error("Couldn't save media");
+            
+        }
+    }
+    const deleteMedia = async() => {
+        try{
+            await deleteUserMedia(data.id)
+            setIsSaved(false)
+            setOpenModal(false)
+            console.log('media deleted ', data.id);
+            
         }catch{
             console.error("Couldn't save media");
             
@@ -99,13 +139,25 @@ export const RightInfo = () => {
         <div className="w-full sm:w-80 flex flex-col justify-center text-(--color-text)">
             <div className="w-full h-20 flex items-center justify-center">
                 {user && 
-                    <button className="h-full cursor-pointer" onClick={add}>
-                        <Icon title={'add'} style={`stroke-3 stroke-(--color-text)
-                        hover:fill-(--color-text) focus:fill-(--color-text)
-                        w-8 ${!saved ? 
-                            'fill-transparent': 
-                            'fill-(--color-text)'} `} />
-                    </button>
+                <>
+                    <Dialog isOpen={openModal} close={() => setOpenModal(false)} deleteMedia={deleteMedia} />
+                    {saved? (
+                        <>
+                        <Icon title={'savedMedia'} style={`fill-(--color-text) w-10 `} />
+                        <button className="h-full cursor-pointer" onClick={() => setOpenModal(true)}>
+                            <Icon title={'deleteMedia'} style={`
+                            w-10 fill-(--color-text) hover:fill-red-400 focus:fill-red-400`} />
+                        </button>
+                        </>
+                    ):(
+                        <button className="h-full cursor-pointer" onClick={add}>
+                            <Icon title={'add'} style={`stroke-3 stroke-(--color-text)
+                            hover:fill-(--color-text) focus:fill-(--color-text)
+                            w-8 fill-transparent `} />
+                        </button>
+
+                    )}
+                </>
                 }
             </div>
             <div className="text-(--color-text) p-8 sm:p-0 w-full text-center flex flex-row flex-wrap sm:flex-col gap-4 text-[1rem] justify-center sm:items-start">
