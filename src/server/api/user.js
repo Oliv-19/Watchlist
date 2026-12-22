@@ -37,9 +37,11 @@ userApi.get('/api/user/media', auth, async(c)=> {
                     mediaGenres: null,
                     media: {
                         ...item.media,
-                        genres: item.media.mediaGenres.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
+                        genres: item.media?.mediaGenres?.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
                     }
                 }))
+                console.log(formattedResult);
+                
                 return c.json(formattedResult, 200)
 
             }
