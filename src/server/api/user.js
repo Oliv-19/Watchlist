@@ -10,42 +10,50 @@ userApi.get('/api/user/media', auth, async(c)=> {
     const db = drizzle(c.env.DB, {schema})
     const user = c.get('user')
     
-    
-    try{
-        const result = await db.query.userMedia.findMany({
-            where: eq(schema.userMedia.userId, user.sub),
-            with: {
-                media: {
-                    columns:{id:true, title:true, posterPath:true, originCountry: true, releaseDate: true, rating: true, mediaType: true},
-                    with: {
-                        mediaGenres: {
-                            with:{genre:{
-                                columns:{name:true}
+    if(user){
+        try{
+            const result = await db.query.userMedia.findMany({
+                where: eq(schema.userMedia.userId, user.sub),
+                with: {
+                    media: {
+                        columns:{id:true, title:true, posterPath:true, originCountry: true, releaseDate: true, rating: true, mediaType: true},
+                        with: {
+                            mediaGenres: {
+                                with:{genre:{
+                                    columns:{name:true}
+                                    }
                                 }
                             }
                         }
                     }
                 }
+            })
+            if(result){
+                console.log('found');
+                
+                const formattedResult = result
+                .map(item => ({
+                    ...item,
+                    mediaGenres: null,
+                    media: {
+                        ...item.media,
+                        genres: item.media.mediaGenres.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
+                    }
+                }))
+                return c.json(formattedResult, 200)
+
             }
-        })
-        const formattedResult = result
-        .map(item => ({
-            ...item,
-            mediaGenres: null,
-            media: {
-                ...item.media,
-                genres: item.media.mediaGenres.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
-            }
-        }))
-        return c.json(formattedResult, 200)
-    } catch (error) {
-        console.error(error);
-        
-        return c.json({success: false}, 400)
+            return c.json({success: false, message: 'No media found'}, 400)
+        } catch (error) {
+            console.error(error);
+            
+            return c.json({success: false}, 400)
+        }
     }
+    
 })
 
-userApi.get('/api/user/mediaIDs', auth, async(c)=> {
+userApi.get('/api/user/media/ids', auth, async(c)=> {
     const db = drizzle(c.env.DB, {schema})
     const user = c.get('user')
     
@@ -132,7 +140,7 @@ userApi.delete('/api/user/media', async(c)=> {
         return c.json({success:false}, 400)
     }
 })
-userApi.get('/api/user/media/delete/:id', auth, async(c)=> {
+userApi.get('/api/user/media/remove/:id', auth, async(c)=> {
     const id = await c.req.param('id')
     const user = c.get('user')
     const db = drizzle(c.env.DB, {schema})
