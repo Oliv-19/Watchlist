@@ -29,7 +29,6 @@ userApi.get('/api/user/media', auth, async(c)=> {
                 }
             })
             if(result){
-                console.log('found');
                 
                 const formattedResult = result
                 .map(item => ({
@@ -40,7 +39,6 @@ userApi.get('/api/user/media', auth, async(c)=> {
                         genres: item.media?.mediaGenres?.filter(mg=> mg?.genre?.name).map(mg => mg.genre.name)
                     }
                 }))
-                console.log(formattedResult);
                 
                 return c.json(formattedResult, 200)
 

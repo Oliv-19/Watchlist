@@ -59,7 +59,6 @@ export const updateUserMedia = async(review)=> {
 
 export const getUserMedia = async()=> {
   const response = await fetch(`/api/user/media`)
-  console.log(response);
   
   const data = await response.json()
   return data
@@ -68,7 +67,6 @@ export const getUserMedia = async()=> {
 export const getUserMediaIds = async()=> {
   const response = await fetch(`/api/user/media/ids`)
   const data = await response.json()
-  console.log(data);
   
   return data
 }

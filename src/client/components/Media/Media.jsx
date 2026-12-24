@@ -29,7 +29,7 @@ function Content(){
                         alt="" />
                 }
                 <div className="pt-8 pb-2 w-full h-fit flex flex-col sm:flex-row 
-                justify-evenly relative z-1 text-(--color-text)">
+                justify-evenly relative z-1 text-(--color-text) ">
                     <LeftInfo />
                     {fullImageUrl ? 
                     (
