@@ -6,7 +6,6 @@ import { Icon } from "./Icons"
 import { Link } from "react-router-dom"
 import { useMemo } from "react"
 import { LoadingHome } from "./Loading"
-import { getAiringToday, getOnAir } from "../services/media"
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const BG_SIZE = "original"
@@ -60,16 +59,10 @@ function Slider({airingToday}){
 }
 
 function Home() {
-  const [data, isLoading] = useData(async()=>{
-    const [onAir, airingToday] = await Promise.all([
-      getOnAir(),
-      getAiringToday()
-    ])
-    return {onAir, airingToday}
-    })
-  const {onAir, airingToday} = {...data}
+  const [onAir, isLoadingOnAir] = useData(`onAir`)
+  const [airingToday, isLoadingToday] = useData(`today`)
   
-  if(onAir == null || airingToday == null || isLoading){
+  if(onAir == null || airingToday == null || isLoadingOnAir || isLoadingToday){
       return <div>
         <LoadingHome/>
       </div>

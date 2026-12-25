@@ -22,11 +22,11 @@ const Details = ({title, info}) => {
 export const LeftInfo = () => {
     const {data} = useMediaData()
     if(!data) return null
-    const titlesize = data.title?.length > 60 ? '2xl' : '4xl'
+    const titlesize = data.title?.length > 60 ? 'text-2xl' : 'text-4xl'
     return(
         <div className="text-(--color-text) sm:w-90 text-center flex flex-col gap-4
             text-[18px] mt-5 justify-center max-h-130 ">
-            <h1 className={`text-${titlesize} `}>{data.title && data.title}</h1>
+            <h1 className={`${titlesize} font-medium px-2 `}>{data.title && data.title}</h1>
             {data.originalTitle != data.title && (<h5>{data.originalTitle}</h5>)  }
             <div className="max-h-80 sm:px-5 w-full overflow-y-auto
                 [&::-webkit-scrollbar]:w-2

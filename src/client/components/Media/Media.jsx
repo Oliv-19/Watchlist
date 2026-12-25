@@ -7,7 +7,6 @@ import { MediaProvider, useMediaData } from "./MediaContext"
 import { MediaReviewProvider } from "./MediaReviewContext"
 import { MediaReview } from "./MediaReview"
 import {LoadingMedia} from "../Loading"
-import { getMedia } from "../../services/media"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 const BG_SIZE = "original"
@@ -62,7 +61,8 @@ function Content(){
 
 function Media() {
     const {id, type} = useParams()
-    const [data, isLoading] =  useData(async()=>{return await getMedia(id, type)}, [id, type]) 
+    const [data, isLoading] =  useData(`media/${type}/${id}`, [id, type]) 
+
     
     return (
         <MediaProvider data={data} isLoading={isLoading}>

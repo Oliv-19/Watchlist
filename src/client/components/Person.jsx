@@ -8,7 +8,6 @@ import { Dropdown } from "./Filters/Dropdown"
 import { Pagination } from "./Pagination"
 import { useState } from "react"
 import { useEffect } from "react"
-import { getPerson } from "../services/people"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/"
 const POSTER_SIZE = "w342"
 
@@ -128,7 +127,7 @@ function Filmography({data}){
 function Person() {
     let {id} = useParams()
     const [block, setBlock] = useState('TV')
-    const [data, isLoading] = useData(async()=>{return await getPerson(id)}, [id]) 
+    const [data, isLoading] = useData(`people/${id}`, [id]) 
     const filteredMedia = (data && data.media )? transformMedia(data?.media, 'series') : null
     const filteredMovies = (data && data.movies )? transformMedia(data?.movies, 'movie') : null
     const {filtersOrder, setFiltersOrder, changeOrder, media, order} = useFilterMedia(block == 'TV'? filteredMedia : filteredMovies , 'a-z')

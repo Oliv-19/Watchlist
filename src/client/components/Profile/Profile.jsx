@@ -3,7 +3,6 @@ import { Filter } from "./Filter"
 import { ProfileProvider, useProfileData } from "./ProfileContext"
 import { LoadingWatchList } from "../Loading"
 import { useData } from "../hooks/index"
-import { getUserMedia } from "../../services/user"
 import { ErrorMessage } from "../ErrorPage";
 import { useState } from "react"
 import { useEffect } from "react"
@@ -54,7 +53,7 @@ const Content = () => {
 
 
 export const Profile = () => {
-    const [data, isLoading] = useData(async()=>{return await getUserMedia()}, [])
+    const [data, isLoading] = useData(`user/media`, [])
     return (
         <>
         <ProfileProvider data={data} isLoading={isLoading}>

@@ -18,8 +18,11 @@ export const fetchAiringToday = async(options) => {
 
 export const fetchOnAir= async(options)=> {
     const url = 'https://api.themoviedb.org/3/trending/tv/week?language=en-US'
+    const urlMovies = 'https://api.themoviedb.org/3/movie/upcoming?language=en-US&page=1'
     const onAir = await fetch(url, options)
+    const onAirMovies = await fetch(urlMovies, options)
     const data = await onAir.json()
+    const dataMovies = await onAirMovies.json()
 
     const onAirObj = data.results.map((item)=> ({
         id: item.id,
@@ -27,5 +30,11 @@ export const fetchOnAir= async(options)=> {
         posterPath : item.poster_path,
         mediaType:'series'
     }))
-    return onAirObj 
+    const onAirMoviesObj = dataMovies.results.map((item)=> ({
+        id: item.id,
+        name : item.title,
+        posterPath : item.poster_path,
+        mediaType:'movie'
+    }))
+    return [...onAirObj, ...onAirMoviesObj] 
 }
